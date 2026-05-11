@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ZILO Looks | Product Feature Proposal</title>
+<link rel="preconnect" href="https://api.fontshare.com">
+<link href="https://api.fontshare.com/v2/css?f[]=nohemi@400,500,600,700,800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --k:#000; --w:#fff; --p:#DC7ADD; --pl:#FBE5FB; --pd:#B344B5;
+  --g50:#FAFAFA; --g100:#F2F2F2; --g200:#E5E5E5; --g400:#999; --g500:#666; --g700:#333;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Instrument Sans',-apple-system,sans-serif;background:var(--w);color:var(--k);line-height:1.55;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,.disp{font-family:'Nohemi','Instrument Sans',sans-serif;letter-spacing:-.02em}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);z-index:100;height:56px;display:flex;align-items:center;padding:0 28px;border-bottom:1px solid var(--g200)}
+nav .logo{font-family:'Nohemi';font-weight:800;font-size:22px;letter-spacing:-.03em}
+nav .logo em{font-style:normal;color:var(--p)}
+nav ul{list-style:none;display:flex;gap:28px;margin-left:auto}
+nav a{color:var(--k);text-decoration:none;font-size:13px;font-weight:500;opacity:.7;transition:opacity .2s}
+nav a:hover{opacity:1}
+@media(max-width:700px){nav ul{display:none}}
+
+/* LAYOUT */
+.sec{padding:88px 28px;max-width:1120px;margin:0 auto}
+.sec-k{background:var(--k);color:var(--w)}
+.sec-k h2,.sec-k h3{color:var(--w)}
+.tag{display:inline-block;font-size:10px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--p);padding:6px 14px;border:1px solid var(--p);border-radius:20px;margin-bottom:20px}
+h2{font-size:44px;line-height:1.05;font-weight:700;margin-bottom:16px;letter-spacing:-.025em}
+.d{font-size:16px;color:var(--g500);max-width:640px;margin-bottom:40px;line-height:1.6}
+.sec-k .d{color:#bbb}
+hr.div{border:none;height:1px;background:var(--g200);max-width:1120px;margin:0 auto}
+
+/* HERO */
+.hero{padding:150px 28px 96px;max-width:1120px;margin:0 auto;position:relative}
+.hero .badge{display:inline-block;font-size:10px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--g500);margin-bottom:28px}
+.hero h1{font-size:88px;line-height:.95;font-weight:800;letter-spacing:-.04em;margin-bottom:24px}
+.hero h1 em{font-style:normal;color:var(--p);font-weight:700}
+.hero .sub{font-size:20px;color:var(--g500);max-width:620px;line-height:1.5;margin-bottom:12px}
+.hero .by{font-size:13px;color:var(--g500);margin-top:32px}
+.hero .by b{color:var(--k);font-weight:600}
+@media(max-width:700px){.hero h1{font-size:56px}.hero .sub{font-size:17px}.sec{padding:64px 22px}h2{font-size:32px}}
+
+/* DATA STRIP */
+.data{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--g200);border-bottom:1px solid var(--g200);margin-top:32px}
+.data-cell{padding:28px 22px;border-right:1px solid var(--g200)}
+.data-cell:last-child{border-right:none}
+.data-cell .val{font-family:'Nohemi';font-size:34px;font-weight:700;letter-spacing:-.03em;color:var(--k);margin-bottom:6px}
+.data-cell .lbl{font-size:12px;color:var(--g500);line-height:1.5;margin-bottom:6px}
+.data-cell .src{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--g400);font-weight:600}
+@media(max-width:760px){.data{grid-template-columns:repeat(2,1fr)}.data-cell{border-right:none;border-bottom:1px solid var(--g200)}}
+
+/* GAP / INSIGHT */
+.story{background:var(--g50);border-radius:16px;padding:32px;margin-top:36px;display:grid;grid-template-columns:1fr 2fr;gap:32px}
+.story-l .lbl{font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--p);margin-bottom:8px}
+.story-l .ti{font-family:'Nohemi';font-size:22px;font-weight:700;line-height:1.15;letter-spacing:-.02em;margin-bottom:8px}
+.story-l .su{font-size:13px;color:var(--g500);line-height:1.5}
+.tl-step{padding:10px 14px;border-left:2px solid var(--g200);margin-bottom:6px;font-size:13px;line-height:1.5}
+.tl-step .time{font-family:'Nohemi';font-weight:700;font-size:11px;color:var(--p);margin-right:10px;letter-spacing:.03em}
+.tl-step b{font-weight:600}
+.tl-step.bad{border-left-color:var(--p)}
+.tl-step.good{border-left-color:#0C831F}
+@media(max-width:760px){.story{grid-template-columns:1fr;padding:22px}}
+
+/* THREE-UP */
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:20px}
+.ins{border:1px solid var(--g200);border-radius:14px;padding:24px;transition:all .25s}
+.ins:hover{border-color:var(--p);transform:translateY(-2px)}
+.ins .ic{font-size:24px;margin-bottom:14px}
+.ins h4{font-family:'Nohemi';font-size:16px;font-weight:700;margin-bottom:8px;letter-spacing:-.015em}
+.ins p{font-size:13px;color:var(--g500);line-height:1.55}
+@media(max-width:760px){.three{grid-template-columns:1fr}}
+
+/* SOLUTION / PROPOSAL */
+.prop{background:var(--k);color:var(--w);border-radius:20px;padding:56px 44px;margin-top:32px;position:relative;overflow:hidden}
+.prop::before{content:"";position:absolute;right:-80px;top:-80px;width:280px;height:280px;background:var(--p);border-radius:50%;opacity:.18;filter:blur(40px)}
+.prop h3{font-family:'Nohemi';font-size:36px;font-weight:800;margin-bottom:14px;letter-spacing:-.03em;position:relative}
+.prop h3 em{font-style:normal;color:var(--p)}
+.prop .plead{font-size:16px;color:#ccc;max-width:620px;line-height:1.55;position:relative;margin-bottom:28px}
+.prop .quote{border-left:3px solid var(--p);padding:4px 0 4px 18px;font-family:'Nohemi';font-size:17px;font-weight:500;color:var(--w);max-width:620px;line-height:1.4;position:relative}
+
+/* STEPS */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px}
+.step{background:var(--w);border:1px solid var(--g200);border-radius:14px;padding:26px 24px;position:relative}
+.step .n{position:absolute;top:22px;right:22px;font-family:'Nohemi';font-size:36px;font-weight:800;color:var(--pl);line-height:1;letter-spacing:-.04em}
+.step h4{font-family:'Nohemi';font-size:17px;font-weight:700;margin-bottom:8px;letter-spacing:-.015em}
+.step p{font-size:13px;color:var(--g500);line-height:1.55}
+@media(max-width:760px){.steps{grid-template-columns:1fr}}
+
+/* METRICS */
+.mx{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:24px}
+.m{border:1px solid var(--g200);border-radius:14px;padding:24px}
+.m .lb{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--g400);margin-bottom:10px}
+.m .v{font-family:'Nohemi';font-size:28px;font-weight:700;letter-spacing:-.02em;margin-bottom:8px}
+.m .v em{font-style:normal;color:var(--p)}
+.m .no{font-size:13px;color:var(--g500);line-height:1.55}
+.ns{background:var(--pl);border-radius:16px;padding:28px;display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center;margin-top:20px}
+.ns-ic{font-family:'Nohemi';font-size:42px;font-weight:800;color:var(--pd);letter-spacing:-.04em;line-height:1}
+.ns p{font-size:14px;color:var(--k);line-height:1.55}
+.ns p strong{font-weight:600}
+@media(max-width:760px){.mx{grid-template-columns:1fr}.ns{grid-template-columns:1fr;text-align:left}}
+
+/* ROADMAP */
+.rm{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:24px}
+.ph{border:1px solid var(--g200);border-radius:14px;overflow:hidden}
+.ph-t{padding:18px 20px;background:var(--g50);border-bottom:1px solid var(--g200)}
+.ph-w{font-family:'Nohemi';font-size:10px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--p);margin-bottom:4px}
+.ph-t h4{font-family:'Nohemi';font-size:16px;font-weight:700;letter-spacing:-.015em}
+.ph-b{padding:18px 20px}
+.ph-b ul{list-style:none}
+.ph-b li{font-size:13px;color:var(--g500);padding:7px 0 7px 16px;position:relative;line-height:1.5}
+.ph-b li::before{content:"";position:absolute;left:0;top:14px;width:6px;height:6px;background:var(--p);border-radius:50%}
+@media(max-width:760px){.rm{grid-template-columns:1fr}}
+
+/* RISK TABLE */
+.risk{width:100%;border-collapse:collapse;margin-top:16px}
+.risk th,.risk td{padding:14px 16px;text-align:left;border-bottom:1px solid var(--g200);font-size:13px;vertical-align:top}
+.risk th{font-family:'Nohemi';font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--g500);background:var(--g50)}
+.risk td strong{font-weight:600}
+.pill{display:inline-block;padding:3px 10px;border-radius:10px;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.pill.l{background:#E8F5E9;color:#0C831F}
+.pill.m{background:var(--pl);color:var(--pd)}
+.pill.h{background:#FFE5E5;color:#B00020}
+
+/* FOOTER */
+footer{background:var(--k);color:#888;text-align:center;padding:30px 24px;font-size:12px;letter-spacing:.02em}
+footer b{color:var(--w);font-weight:600}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">ZILO<em>.</em></div>
+  <ul>
+    <li><a href="#problem">Gap</a></li>
+    <li><a href="#proposal">Proposal</a></li>
+    <li><a href="#how">How</a></li>
+    <li><a href="#metrics">Metrics</a></li>
+    <li><a href="#roadmap">Roadmap</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="badge">Product Feature Proposal</div>
+  <h1>ZILO <em>Looks.</em><br>Don't shop clothes.<br>Shop outfits.</h1>
+  <p class="sub">Same-day outfit bundles for the occasions men already dress up for. Built on the 30-minute try-on window ZILO already runs.</p>
+  <p class="by">By <b>Gaurav</b> &middot; Product &amp; Strategy Intern Application &middot; April 2026</p>
+</div>
+
+<hr class="div">
+
+<!-- PROBLEM -->
+<section class="sec" id="problem">
+  <div class="tag">The Gap</div>
+  <h2>ZILO's biggest unlock isn't faster delivery. It's fewer decisions.</h2>
+  <p class="d">Women drive fashion e-commerce in India. Men don't because browsing 200 brands for a single outfit is friction, not fun. ZILO's try-at-home solves fit risk. It does not solve decision risk.</p>
+
+  <!-- Data strip -->
+  <div class="data">
+    <div class="data-cell">
+      <div class="val">200+</div>
+      <div class="lbl">Brands live on ZILO. Great for browsers. Overwhelming for decision-averse buyers.</div>
+      <div class="src">zilo.one</div>
+    </div>
+    <div class="data-cell">
+      <div class="val">30 min</div>
+      <div class="lbl">Current try-on window. Perfect for 2-3 items. Wasted on 1 item at a time.</div>
+      <div class="src">zilo.one</div>
+    </div>
+    <div class="data-cell">
+      <div class="val">60-120 min</div>
+      <div class="lbl">Current delivery SLA. Already a moat vs next-day fashion. Leverage it for bundles.</div>
+      <div class="src">zilo.one</div>
+    </div>
+    <div class="data-cell">
+      <div class="val">Mumbai</div>
+      <div class="lbl">Single city today. Any proposal must be testable in one city before scaling.</div>
+      <div class="src">zilo.one</div>
+    </div>
+  </div>
+
+  <!-- Story -->
+  <div class="story">
+    <div class="story-l">
+      <div class="lbl">Real Test</div>
+      <div class="ti">I tried ZILO for a friend's wedding reception.</div>
+      <div class="su">Goal: one outfit. Walked through the app like a user would, timed every step.</div>
+    </div>
+    <div class="story-r">
+      <div class="tl-step good"><span class="time">0:00</span> Opened Men section. Clean grid, fast load.</div>
+      <div class="tl-step"><span class="time">1:40</span> Started filtering. Kurta? Shirt? Bandhgala? No category for <b>"wedding guest."</b></div>
+      <div class="tl-step"><span class="time">7:10</span> Picked a kurta. Now need bottoms. New search. Different brand. Won't match.</div>
+      <div class="tl-step"><span class="time">14:00</span> Found pants. Need a stole or jacket. Scrolling accessories.</div>
+      <div class="tl-step bad"><span class="time">23:00</span> Gave up. Asked my sister. She sent 3 Instagram screenshots in 40 seconds.</div>
+    </div>
+  </div>
+
+  <div class="three" style="margin-top:36px">
+    <div class="ins">
+      <div class="ic">&#128269;</div>
+      <h4>Men shop by occasion, not category</h4>
+      <p>Nobody wakes up wanting "a kurta." They want "something for Diwali at my in-laws'." The occasion is the search query. Current apps force men to translate that into categories, brands, and colors.</p>
+    </div>
+    <div class="ins">
+      <div class="ic">&#128188;</div>
+      <h4>Try-at-home is wasted on one item</h4>
+      <p>A 30-minute rider wait costs the same whether I try one shirt or a full outfit. Bundle economics make the model work harder. Same rider cost spread across 4 items is a different per-unit number.</p>
+    </div>
+    <div class="ins">
+      <div class="ic">&#9889;</div>
+      <h4>The try-on moment is the funnel</h4>
+      <p>Once the bag is at my door, conversion is higher than any digital browsing session. More items in the bag means more chances to keep something. Current model leaves that upside on the table.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="div">
+
+<!-- PROPOSAL -->
+<section class="sec" id="proposal">
+  <div class="tag">The Proposal</div>
+  <h2>Pick the occasion. We pick the outfit.</h2>
+  <p class="d">A new top-level tab in the app called <b>Looks</b>. Browse by occasion, not by category. Each Look is a 3-5 piece outfit put together by ZILO's styling team. Delivered together. Try everything in one 30-minute window. Keep what works.</p>
+
+  <div class="prop">
+    <h3>ZILO <em>Looks</em></h3>
+    <p class="plead">Occasion-first outfit bundles, delivered to try. Launching with men because that's where the decision-pain is highest and the category is most underpenetrated.</p>
+    <div class="quote">"I need something for Rohan's wedding reception on Saturday."<br>One tap. Rider arrives in 90 minutes with 4 curated Looks. Keep one. Done.</div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="sec sec-k" id="how">
+  <div class="tag">How it works</div>
+  <h2 style="color:#fff">Three taps, one delivery, one try-on.</h2>
+  <p class="d">No new tech required. Merchandising, not engineering.</p>
+
+  <div class="steps">
+    <div class="step">
+      <div class="n">1</div>
+      <h4>Pick the occasion</h4>
+      <p>Wedding guest, first day at work, meeting the parents, Diwali, date night, festive cousin reunion, gym-to-brunch. Launch with 12 occasions built from the top Mumbai search queries.</p>
+    </div>
+    <div class="step">
+      <div class="n">2</div>
+      <h4>See 3-5 Looks</h4>
+      <p>Each Look is a full outfit from one or two matched brands. Budget tiers: ₹2,500 / ₹5,000 / ₹10,000+. Stylist-curated. All pieces in your saved size (or two adjacent sizes auto-included).</p>
+    </div>
+    <div class="step">
+      <div class="n">3</div>
+      <h4>Try the whole Look</h4>
+      <p>Rider arrives with 3-12 pieces. Same 30-minute window. Try the full outfits as outfits, not items in isolation. Keep the Look that works. Return the rest to the rider.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="div">
+
+<!-- METRICS -->
+<section class="sec" id="metrics">
+  <div class="tag">Success Metrics</div>
+  <h2>What I'd watch in the first 8 weeks.</h2>
+  <p class="d">One leading indicator, three health checks. Keep it simple. If Looks doesn't move AOV meaningfully in 8 weeks, kill it or rethink the occasion list.</p>
+
+  <div class="mx">
+    <div class="m">
+      <div class="lb">AOV per Look order</div>
+      <div class="v"><em>2.5x</em> single-item AOV</div>
+      <div class="no">The core thesis. A Look should land at 2.5-3x a normal ZILO basket because it's 3-5 matched pieces instead of one. If this doesn't hold, the economics don't work.</div>
+    </div>
+    <div class="m">
+      <div class="lb">Keep rate per Look</div>
+      <div class="v"><em>&ge;35%</em> of Looks have at least one item kept</div>
+      <div class="no">If users try a Look and keep nothing, the styling is off. If they keep one piece from most Looks, we're curating well. Below 35% = bad curation, not bad idea.</div>
+    </div>
+    <div class="m">
+      <div class="lb">Male user share</div>
+      <div class="v"><em>Watch it</em></div>
+      <div class="no">Looks launches for men specifically because men are underpenetrated in Indian fashion apps and most decision-averse. Does this segment's share of ZILO's MAU climb after launch?</div>
+    </div>
+    <div class="m">
+      <div class="lb">Repeat within 60 days</div>
+      <div class="v"><em>Watch it</em></div>
+      <div class="no">Does a Look user return to place a second Look within 60 days? Occasions recur. If the first Look experience is good, the same user should show up for Diwali, anniversary, interview.</div>
+    </div>
+  </div>
+
+  <div class="ns">
+    <div class="ns-ic">&infin;</div>
+    <div><p><strong>North star: Looks GMV as % of Men's GMV.</strong> One number that captures whether outfit-mode is a real behavior or a novelty tab. If it sits above 20% within a quarter, ZILO has found a second way to shop, not just another filter.</p></div>
+  </div>
+</section>
+
+<hr class="div">
+
+<!-- ROADMAP -->
+<section class="sec" id="roadmap">
+  <div class="tag">Roadmap</div>
+  <h2>Ship manually. Automate later.</h2>
+  <p class="d">Phase 1 is a merchandising experiment, not a machine learning project. Prove that men want outfits curated for them before investing in the recommendation engine.</p>
+
+  <div class="rm">
+    <div class="ph">
+      <div class="ph-t">
+        <div class="ph-w">Phase 1 &middot; 4 weeks</div>
+        <h4>Manual Looks, Men's, Mumbai</h4>
+      </div>
+      <div class="ph-b"><ul>
+        <li>12 occasions, 3 Looks each, 3 budget tiers</li>
+        <li>Stylist-curated from existing catalog</li>
+        <li>New tab in the app, no new logistics</li>
+        <li>Budget: one stylist + design sprint</li>
+      </ul></div>
+    </div>
+    <div class="ph">
+      <div class="ph-t">
+        <div class="ph-w">Phase 2 &middot; 8 weeks</div>
+        <h4>Personalization layer</h4>
+      </div>
+      <div class="ph-b"><ul>
+        <li>Size profile auto-populates saved sizes</li>
+        <li>Looks filtered by past purchases and returns</li>
+        <li>"My vibe" quiz (casual vs formal vs streetwear)</li>
+        <li>A/B test curated vs generic Look order</li>
+      </ul></div>
+    </div>
+    <div class="ph">
+      <div class="ph-t">
+        <div class="ph-w">Phase 3 &middot; 12 weeks</div>
+        <h4>Women's + expansion</h4>
+      </div>
+      <div class="ph-b"><ul>
+        <li>Open Looks for women with different occasion set</li>
+        <li>User-generated Looks: keep a ZILO cart, publish it</li>
+        <li>Stylist partnerships with Mumbai influencers</li>
+        <li>Delhi pilot on validated playbook</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<hr class="div">
+
+<!-- RISKS -->
+<section class="sec">
+  <div class="tag">Risks &amp; Trade-offs</div>
+  <h2>What I'd worry about.</h2>
+
+  <table class="risk">
+    <tr><th>Risk</th><th>Severity</th><th>Mitigation</th></tr>
+    <tr>
+      <td><strong>Curation quality</strong> — bad Looks kill the feature</td>
+      <td><span class="pill h">High</span></td>
+      <td>Phase 1 is manual on purpose. One stylist, 36 Looks, reviewed weekly. Keep rate &lt; 35% means redesign the Look, not the feature.</td>
+    </tr>
+    <tr>
+      <td><strong>Rider capacity</strong> — heavier bags, longer handoffs</td>
+      <td><span class="pill m">Medium</span></td>
+      <td>Average Look is 3-5 pieces, similar weight to a typical multi-item ZILO order. Try-on window stays at 30 min. No fleet change required.</td>
+    </tr>
+    <tr>
+      <td><strong>Return logistics</strong> — customer keeps 1, returns 4</td>
+      <td><span class="pill l">Low</span></td>
+      <td>Returns already happen on every try-at-home order. Rider takes them back same-trip. The unit economics get better per delivery, not worse.</td>
+    </tr>
+    <tr>
+      <td><strong>Brand resistance</strong> — merchants don't want their items bundled with competitors</td>
+      <td><span class="pill m">Medium</span></td>
+      <td>Lead with two-brand Looks (one for top, one for bottom) where brand pairings are pre-approved. Single-brand Looks for premium partners as an incentive.</td>
+    </tr>
+    <tr>
+      <td><strong>It's just a filter</strong> — users see it as a search, not a new mode</td>
+      <td><span class="pill m">Medium</span></td>
+      <td>Treat Looks as a first-class tab. Distinct visual language. Editorial layout, not a product grid. This is shopping by feeling, not SKU.</td>
+    </tr>
+  </table>
+</section>
+
+<hr class="div">
+
+<!-- CLOSING -->
+<section class="sec">
+  <div class="tag">Why ZILO, why me</div>
+  <h2 style="max-width:720px">Quick commerce won fast grocery. The next wedge is quick-curated fashion. ZILO is the only app with the right infra.</h2>
+  <p class="d">Myntra can't do this (no 30-min try). Ajio can't do this (no instant delivery). A stylist WhatsApp account can't do this (no logistics). Only ZILO has the three pieces. Looks is the feature that uses all three.</p>
+  <p class="d" style="margin-top:-20px"><b>I'd love to work on this with the team.</b> I spent a week reading Q3 earnings for quick-commerce peers, walked through ZILO, built manual Looks to time the flow, and wrote this. If there's a 2-month sprint worth shipping, I want in.</p>
+</section>
+
+<footer>
+  Made by <b>Gaurav</b> &middot; April 2026 &middot; Built for the ZILO Product &amp; Strategy Internship
+</footer>
+
+</body>
+</html>

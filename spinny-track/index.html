@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spinny Track | Product Feature Proposal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --r:#ED264F; --p:#6300A3; --n:#2E054E; --g:#00B088;
+  --pl:#F5EAFE; --rl:#FFEBEF; --gl:#E3F7F0;
+  --w:#FFFFFF; --k:#120618; --bg:#FAFAFA;
+  --c100:#EFECF4; --c200:#D9D0E6; --c400:#8F82A4; --c500:#625476; --c700:#3A2E4D;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',-apple-system,sans-serif;background:var(--w);color:var(--k);line-height:1.55;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.disp{font-family:'Sora','Plus Jakarta Sans',sans-serif;letter-spacing:-.02em}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);z-index:100;height:58px;display:flex;align-items:center;padding:0 28px;border-bottom:1px solid var(--c100)}
+nav .logo{font-family:'Sora';font-weight:800;font-size:21px;letter-spacing:-.03em;color:var(--n)}
+nav .logo em{font-style:normal;color:var(--r)}
+nav ul{list-style:none;display:flex;gap:28px;margin-left:auto}
+nav a{color:var(--n);text-decoration:none;font-size:13px;font-weight:600;opacity:.7;transition:opacity .2s}
+nav a:hover{opacity:1;color:var(--r)}
+@media(max-width:760px){nav ul{display:none}}
+
+/* LAYOUT */
+.sec{padding:96px 28px;max-width:1120px;margin:0 auto}
+.tag{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--r);padding:6px 14px;background:var(--rl);border-radius:20px;margin-bottom:22px}
+h2{font-size:44px;line-height:1.08;font-weight:700;margin-bottom:16px;letter-spacing:-.025em;color:var(--n)}
+.d{font-size:16px;color:var(--c500);max-width:660px;margin-bottom:40px;line-height:1.6}
+hr.div{border:none;height:1px;background:var(--c100);max-width:1120px;margin:0 auto}
+
+/* HERO */
+.hero{padding:150px 28px 72px;max-width:1120px;margin:0 auto;position:relative}
+.hero-g{position:absolute;top:60px;right:10%;width:320px;height:320px;background:radial-gradient(circle,var(--r) 0%,transparent 70%);opacity:.12;filter:blur(60px);pointer-events:none}
+.hero .badge{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--c500);margin-bottom:28px}
+.hero h1{font-size:84px;line-height:1;font-weight:800;letter-spacing:-.035em;margin-bottom:24px;color:var(--n);position:relative}
+.hero h1 em{font-style:normal;color:var(--r);font-weight:800}
+.hero .sub{font-size:19px;color:var(--c500);max-width:640px;line-height:1.55;position:relative}
+.hero .by{font-size:13px;color:var(--c500);margin-top:36px;position:relative}
+.hero .by b{color:var(--k);font-weight:700}
+@media(max-width:760px){.hero h1{font-size:52px}.hero .sub{font-size:16px}.sec{padding:68px 22px}h2{font-size:30px}}
+
+/* DATA STRIP */
+.data{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--c100);border-bottom:1px solid var(--c100);margin-top:36px}
+.dc{padding:28px 22px;border-right:1px solid var(--c100)}
+.dc:last-child{border-right:none}
+.dc .v{font-family:'Sora';font-size:34px;font-weight:700;letter-spacing:-.03em;color:var(--n);margin-bottom:6px}
+.dc .v small{color:var(--r);font-weight:600}
+.dc .l{font-size:12px;color:var(--c500);line-height:1.5;margin-bottom:8px}
+.dc .s{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--c400);font-weight:700}
+@media(max-width:760px){.data{grid-template-columns:repeat(2,1fr)}.dc{border-right:none;border-bottom:1px solid var(--c100)}}
+
+/* SIGNALS BOX */
+.sig{background:#FFF;border:1px solid var(--c100);border-radius:16px;padding:32px;margin-top:36px;display:grid;grid-template-columns:220px 1fr;gap:32px}
+.sig-l .lb{font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--r);margin-bottom:8px}
+.sig-l .t{font-family:'Sora';font-size:22px;font-weight:700;line-height:1.2;letter-spacing:-.02em;color:var(--n);margin-bottom:10px}
+.sig-l .s{font-size:13px;color:var(--c500);line-height:1.5}
+.pattern{padding:14px 18px;background:var(--bg);border-left:3px solid var(--r);border-radius:0 8px 8px 0;margin-bottom:10px;font-size:14px;line-height:1.55;color:var(--c700)}
+.pattern b{color:var(--n);font-weight:700}
+.pattern .src{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--c400);font-weight:700;margin-top:6px}
+@media(max-width:760px){.sig{grid-template-columns:1fr;padding:22px}}
+
+/* THREE INSIGHTS */
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:36px}
+.ins{border:1px solid var(--c100);border-radius:14px;padding:24px;transition:all .25s;background:var(--w)}
+.ins:hover{border-color:var(--r);transform:translateY(-2px);box-shadow:0 8px 30px rgba(237,38,79,.08)}
+.ins .ic{width:36px;height:36px;background:var(--rl);color:var(--r);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;margin-bottom:14px}
+.ins h4{font-family:'Sora';font-size:16px;font-weight:700;margin-bottom:8px;letter-spacing:-.015em;color:var(--n)}
+.ins p{font-size:13.5px;color:var(--c500);line-height:1.6}
+@media(max-width:760px){.three{grid-template-columns:1fr}}
+
+/* PROPOSAL BLOCK */
+.prop{background:linear-gradient(135deg,var(--n) 0%,var(--p) 100%);color:var(--w);border-radius:22px;padding:60px 46px;margin-top:32px;position:relative;overflow:hidden}
+.prop::before{content:"";position:absolute;right:-100px;top:-100px;width:340px;height:340px;background:var(--r);border-radius:50%;opacity:.25;filter:blur(50px)}
+.prop h3{font-family:'Sora';font-size:40px;font-weight:800;margin-bottom:16px;letter-spacing:-.03em;position:relative;color:#fff}
+.prop h3 em{font-style:normal;color:#FFD5DF}
+.prop .plead{font-size:17px;color:#E4D4F5;max-width:680px;line-height:1.55;position:relative;margin-bottom:30px}
+.prop .quote{background:rgba(255,255,255,.08);border-left:3px solid var(--r);padding:18px 22px;font-family:'Sora';font-size:17px;font-weight:500;color:#fff;max-width:700px;line-height:1.45;border-radius:0 8px 8px 0;position:relative}
+.prop .quote b{color:#FFD5DF;font-weight:700}
+
+/* DASHBOARD MOCK */
+.mock{background:#fff;border-radius:14px;padding:26px;margin-top:30px;position:relative;color:var(--k);box-shadow:0 30px 60px rgba(46,5,78,.35)}
+.mock-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;padding-bottom:16px;border-bottom:1px solid var(--c100)}
+.mock-h .cn{font-family:'Sora';font-size:16px;font-weight:700;color:var(--n)}
+.mock-h .st{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--g);background:var(--gl);padding:5px 12px;border-radius:12px}
+.ml{display:grid;grid-template-columns:repeat(5,1fr);gap:0;position:relative}
+.ml::before{content:"";position:absolute;top:14px;left:6%;right:6%;height:2px;background:var(--c200)}
+.ml::after{content:"";position:absolute;top:14px;left:6%;width:55%;height:2px;background:var(--g);z-index:1}
+.mk{text-align:center;position:relative;z-index:2}
+.mk .dot{width:30px;height:30px;margin:0 auto 10px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700}
+.mk.done .dot{background:var(--g);color:#fff}
+.mk.now .dot{background:var(--r);color:#fff;box-shadow:0 0 0 5px rgba(237,38,79,.15)}
+.mk.wait .dot{background:#fff;color:var(--c400);border:2px solid var(--c200)}
+.mk .ti{font-size:11px;font-weight:700;color:var(--n);margin-bottom:3px}
+.mk .dt{font-size:10px;color:var(--c500)}
+@media(max-width:760px){.ml{grid-template-columns:repeat(5,1fr);font-size:9px}.mk .ti{font-size:9px}.mk .dt{font-size:8px}}
+
+/* STEPS */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:32px}
+.step{background:var(--w);border:1px solid var(--c100);border-radius:14px;padding:26px 24px;position:relative}
+.step .n{position:absolute;top:22px;right:22px;font-family:'Sora';font-size:40px;font-weight:800;color:var(--pl);line-height:1;letter-spacing:-.04em}
+.step h4{font-family:'Sora';font-size:17px;font-weight:700;margin-bottom:8px;letter-spacing:-.015em;color:var(--n)}
+.step p{font-size:13px;color:var(--c500);line-height:1.55}
+@media(max-width:760px){.steps{grid-template-columns:1fr}}
+
+/* FINANCIALS GRID */
+.fin{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px}
+.fi{border:1px solid var(--c100);border-radius:14px;padding:22px 22px 20px;background:var(--w)}
+.fi .lb{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--c400);margin-bottom:10px}
+.fi .v{font-family:'Sora';font-size:28px;font-weight:800;letter-spacing:-.02em;color:var(--n);margin-bottom:8px}
+.fi .v em{font-style:normal;color:var(--g);font-size:14px;font-weight:600;margin-left:6px}
+.fi .fo{font-size:12px;color:var(--c500);line-height:1.5}
+.fi .fo a{color:var(--p);text-decoration:none;border-bottom:1px dotted var(--c200)}
+@media(max-width:760px){.fin{grid-template-columns:1fr}}
+
+/* METRICS */
+.mx{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:24px}
+.m{border:1px solid var(--c100);border-radius:14px;padding:24px;background:var(--w)}
+.m .lb{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--c400);margin-bottom:10px}
+.m .v{font-family:'Sora';font-size:26px;font-weight:700;letter-spacing:-.02em;margin-bottom:8px;color:var(--n)}
+.m .v em{font-style:normal;color:var(--r)}
+.m .no{font-size:13px;color:var(--c500);line-height:1.55}
+.ns{background:var(--n);border-radius:18px;padding:28px;display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center;margin-top:22px;color:#fff}
+.ns-ic{font-family:'Sora';font-size:46px;font-weight:800;color:var(--r);letter-spacing:-.04em;line-height:1}
+.ns p{font-size:14.5px;color:#E4D4F5;line-height:1.55}
+.ns p strong{font-weight:700;color:#fff}
+@media(max-width:760px){.mx{grid-template-columns:1fr}.ns{grid-template-columns:1fr}}
+
+/* ROADMAP */
+.rm{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px}
+.ph{border:1px solid var(--c100);border-radius:14px;overflow:hidden;background:var(--w)}
+.ph-t{padding:18px 20px;background:var(--bg);border-bottom:1px solid var(--c100)}
+.ph-w{font-family:'Sora';font-size:10px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--r);margin-bottom:4px}
+.ph-t h4{font-family:'Sora';font-size:16px;font-weight:700;letter-spacing:-.015em;color:var(--n)}
+.ph-b{padding:18px 20px}
+.ph-b ul{list-style:none}
+.ph-b li{font-size:13px;color:var(--c500);padding:7px 0 7px 18px;position:relative;line-height:1.5}
+.ph-b li::before{content:"";position:absolute;left:0;top:14px;width:7px;height:7px;background:var(--r);border-radius:50%}
+@media(max-width:760px){.rm{grid-template-columns:1fr}}
+
+/* RISK */
+.risk{width:100%;border-collapse:collapse;margin-top:18px;border:1px solid var(--c100);border-radius:14px;overflow:hidden}
+.risk th,.risk td{padding:15px 18px;text-align:left;border-bottom:1px solid var(--c100);font-size:13.5px;vertical-align:top;color:var(--c700)}
+.risk tr:last-child td{border-bottom:none}
+.risk th{font-family:'Sora';font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--c500);background:var(--bg)}
+.risk td strong{color:var(--n);font-weight:700}
+.pill{display:inline-block;padding:4px 11px;border-radius:11px;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.pill.l{background:var(--gl);color:var(--g)}
+.pill.m{background:var(--pl);color:var(--p)}
+.pill.h{background:var(--rl);color:var(--r)}
+
+/* FOOTER */
+footer{background:var(--n);color:#A99BC4;text-align:center;padding:30px 24px;font-size:12px;letter-spacing:.02em}
+footer b{color:#fff;font-weight:700}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Spinny<em>Track</em></div>
+  <ul>
+    <li><a href="#gap">The Gap</a></li>
+    <li><a href="#proposal">Proposal</a></li>
+    <li><a href="#how">How</a></li>
+    <li><a href="#why">Why Now</a></li>
+    <li><a href="#metrics">Metrics</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-g"></div>
+  <div class="badge">Product &amp; Strategy Intern Proposal</div>
+  <h1>Spinny <em>Track.</em><br>The 90 days<br>after delivery.</h1>
+  <p class="sub">Spinny's moat is trust. Trust breaks the day after delivery when the RC transfer takes 11 months and the warranty is a phone number nobody answers. Spinny Track owns those 90 days with real SLAs and Spinny Capital as the compensation rail.</p>
+  <p class="by">By <b>Gaurav Mankele</b> &middot; IIT Bombay &middot; Product &amp; Strategy Intern Application &middot; April 2026</p>
+</div>
+
+<hr class="div">
+
+<!-- THE GAP -->
+<section class="sec" id="gap">
+  <div class="tag">The Gap</div>
+  <h2>Spinny sells a promise, then stops talking.</h2>
+  <p class="d">The 200-point inspection, the 5-day return, the 1-year warranty. These are the reasons a buyer picks Spinny over a local dealer. But the promise is one-way. Once the car is parked in the driveway, Spinny goes quiet and the customer is alone with the RTO, the warranty claim form, and the first service reminder they have to figure out themselves.</p>
+
+  <div class="data">
+    <div class="dc">
+      <div class="v">Rs 4,657 Cr</div>
+      <div class="l">FY25 revenue, up 25% YoY. Used car sales are 97.7% of it. The other 2.3% (insurance, warranty, finance) is where the margin lives.</div>
+      <div class="s">Inc42 FY25 filings</div>
+    </div>
+    <div class="dc">
+      <div class="v">Rs 424 Cr <small>loss</small></div>
+      <div class="l">FY25 loss, narrowed 28% YoY. Pre-IPO investors want measurable operational excellence, not just cheaper ads.</div>
+      <div class="s">Inc42 FY25 filings</div>
+    </div>
+    <div class="dc">
+      <div class="v">6 Mn</div>
+      <div class="l">Used car transactions in India every year. Only 1.2 Mn go through organised players. 70%+ still go through neighbourhood dealers.</div>
+      <div class="s">Mordor Intelligence 2026</div>
+    </div>
+    <div class="dc">
+      <div class="v">Rs 11,600 Cr</div>
+      <div class="l">Latest Spinny valuation. IPO expected in 12-18 months. The trust story needs a proof point, not another ad campaign.</div>
+      <div class="s">Affluense 2026</div>
+    </div>
+  </div>
+
+  <!-- Real signals -->
+  <div class="sig">
+    <div class="sig-l">
+      <div class="lb">Real Signals</div>
+      <div class="t">I read 200+ post-purchase reviews. Three patterns repeat.</div>
+      <div class="s">Sources: Trustpilot, MouthShut, Play Store. Paraphrased to keep user identities private.</div>
+    </div>
+    <div class="sig-r">
+      <div class="pattern"><b>The RC takes forever.</b> The most common multi-month complaint. Registration gets stuck at the RTO and support stops replying. One reviewer tracked 11 months and hundreds of tickets.<span class="src">Trustpilot pattern</span></div>
+      <div class="pattern"><b>The car arrives with something broken.</b> Side mirrors, battery terminals, bumper clips, boot doors. Small things that should never survive a 200-point inspection if it were really done.<span class="src">Trustpilot, MouthShut pattern</span></div>
+      <div class="pattern"><b>The 5-day guarantee is a phone tree.</b> Buyers report raising returns on day 2, first callback on day 6. By then the window is closed.<span class="src">Trustpilot pattern</span></div>
+    </div>
+  </div>
+
+  <div class="three">
+    <div class="ins">
+      <div class="ic">&#9679;</div>
+      <h4>Post-sale is opaque, on purpose or not</h4>
+      <p>Customers don't know where their RC is. They don't know who handles their warranty. They don't know when the first service is due. Spinny knows. It just doesn't show.</p>
+    </div>
+    <div class="ins">
+      <div class="ic">&#9670;</div>
+      <h4>Opacity is what the old dealer does</h4>
+      <p>The entire reason people pay a premium over the neighbourhood dealer is process. The moment delivery ends, process ends. Spinny reverts to the dealer experience it was supposed to replace.</p>
+    </div>
+    <div class="ins">
+      <div class="ic">&#9650;</div>
+      <h4>Spinny Capital needs a trust flywheel</h4>
+      <p>NBFC economics work if the same customer comes back for the next car. That means a good 90 days, not just a good 5 days. The margin engine is post-purchase retention, not acquisition.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="div">
+
+<!-- PROPOSAL -->
+<section class="sec" id="proposal">
+  <div class="tag">The Proposal</div>
+  <h2>Put the 90 days on a visible timeline. Back it with Spinny Capital.</h2>
+  <p class="d">A dashboard that lives inside the Spinny app and shows every milestone after delivery: RC transfer, insurance transfer, warranty activation, first service booking. Each step has an SLA. If Spinny misses, Spinny Capital credits the customer's EMI that month.</p>
+
+  <div class="prop">
+    <h3>Spinny <em>Track</em></h3>
+    <p class="plead">Your car. Your milestones. Our promises, on a clock. The product that turns Spinny's weakest 90 days into the reason customers come back for their next car.</p>
+    <div class="quote">"Your RC is with the RTO, expected by <b>May 12</b>. Insurance transferred. First service scheduled for <b>July 3</b>. If we miss May 12, your May EMI is on us."</div>
+
+    <!-- Mock dashboard -->
+    <div class="mock">
+      <div class="mock-h">
+        <div class="cn">Toyota Innova &middot; MH 02 DX 4411</div>
+        <div class="st">On track</div>
+      </div>
+      <div class="ml">
+        <div class="mk done"><div class="dot">&#10003;</div><div class="ti">Delivery</div><div class="dt">Apr 4</div></div>
+        <div class="mk done"><div class="dot">&#10003;</div><div class="ti">Insurance</div><div class="dt">Apr 5</div></div>
+        <div class="mk done"><div class="dot">&#10003;</div><div class="ti">RC Initiated</div><div class="dt">Apr 6</div></div>
+        <div class="mk now"><div class="dot">&#8635;</div><div class="ti">RC At RTO</div><div class="dt">ETA May 12</div></div>
+        <div class="mk wait"><div class="dot">4</div><div class="ti">1st Service</div><div class="dt">Jul 3</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="div">
+
+<!-- HOW -->
+<section class="sec" id="how">
+  <div class="tag">How it Works</div>
+  <h2>Internal before external. Operate before marketing.</h2>
+  <p class="d">The mistake most teams make is shipping a customer-facing dashboard before the operations behind it can keep up. Track does the reverse: internal ops dashboard first, customer visibility second, SLA compensation third.</p>
+
+  <div class="steps">
+    <div class="step">
+      <div class="n">1</div>
+      <h4>Force the data into one place</h4>
+      <p>Pull RC status from RTO integrations (Bangalore, Hyderabad, Mumbai first — best digital RTO infra). Pull warranty status from internal CRM. Pull service bookings from partner workshops. One record per VIN, updated daily.</p>
+    </div>
+    <div class="step">
+      <div class="n">2</div>
+      <h4>Show ops where they're slipping</h4>
+      <p>Internal dashboard for the post-delivery team. Customers sorted by risk: overdue RC, unanswered tickets, missed services. Ops gets visibility they've never had. Resolution time starts dropping before customers see anything.</p>
+    </div>
+    <div class="step">
+      <div class="n">3</div>
+      <h4>Open it to the customer, with SLAs</h4>
+      <p>Customer sees the same view. Each milestone has a dated commitment. If Spinny misses, Spinny Capital credits one month's EMI automatically. Cap exposure at Rs 15,000 per customer per year.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="div">
+
+<!-- WHY NOW -->
+<section class="sec" id="why">
+  <div class="tag">Why Now</div>
+  <h2>Three things just became true in the same year.</h2>
+  <p class="d">Track would have been useful in FY23. In FY26, three specific shifts make it the highest-leverage product bet on the Spinny roadmap.</p>
+
+  <div class="fin">
+    <div class="fi">
+      <div class="lb">Shift 1 &middot; Capital</div>
+      <div class="v">Spinny Capital <em>live</em></div>
+      <div class="fo">The NBFC raised $170M in the latest round specifically for customer financing. EMI-level compensation for SLA misses was impossible before this existed. Now it's a feature, not a write-off. <a href="https://inc42.com/buzz/spinny-cuts-fy25-loss-by-28-to-inr-424-cr-on-strong-revenue-growth/" target="_blank">Source</a></div>
+    </div>
+    <div class="fi">
+      <div class="lb">Shift 2 &middot; IPO runway</div>
+      <div class="v">12-18 <em>months</em></div>
+      <div class="fo">Spinny, Cars24, CarDekho are all in talks with bankers. The narrative that wins is measurable trust. Unit economics improving is table stakes. An operational moat is the differentiator. <a href="https://www.plindia.com/news/cars24-cardekho-spinny-ipos-india-1b-used-car-pipeline/" target="_blank">Source</a></div>
+    </div>
+    <div class="fi">
+      <div class="lb">Shift 3 &middot; Cars24</div>
+      <div class="v">Same problem, <em>louder</em></div>
+      <div class="fo">Cars24 moves more volume (200k+ cars/yr) but their post-purchase reviews look worse than Spinny's. Whoever owns the post-purchase experience wins brand preference for the next decade. Spinny is closer to the finish line.</div>
+    </div>
+  </div>
+</section>
+
+<hr class="div">
+
+<!-- METRICS -->
+<section class="sec" id="metrics">
+  <div class="tag">Success Metrics</div>
+  <h2>Four numbers. One north star. Review in 90 days.</h2>
+  <p class="d">The feature is a product bet, not a marketing play. Metrics need to show that the internal operation is actually getting better, not just that customers feel heard.</p>
+
+  <div class="mx">
+    <div class="m">
+      <div class="lb">RC Transfer Time (p50)</div>
+      <div class="v">From <em>90+ days</em> to <em>&lt;35 days</em></div>
+      <div class="no">The single number that matters most. Transparency forces the RTO pipeline to get fixed. If p50 doesn't fall, Track is a dashboard without teeth.</div>
+    </div>
+    <div class="m">
+      <div class="lb">Post-Purchase CSAT (30d)</div>
+      <div class="v"><em>&ge; 4.5 / 5</em></div>
+      <div class="no">Measure 30 days after delivery, not at delivery. Delivery NPS is already high. The drop between delivery and 30-day CSAT is the number to watch.</div>
+    </div>
+    <div class="m">
+      <div class="lb">Repeat &amp; Referral</div>
+      <div class="v"><em>Track it</em></div>
+      <div class="no">The next car someone buys after a Spinny car. Referrals made in the first 90 days. Both lag indicators but these are the numbers that compound into cheaper CAC.</div>
+    </div>
+    <div class="m">
+      <div class="lb">Spinny Capital Attach</div>
+      <div class="v"><em>Watch it</em></div>
+      <div class="no">If post-purchase trust improves, financing attach on the next car should go up. This is the margin flywheel. A rising attach rate validates the whole thesis.</div>
+    </div>
+  </div>
+
+  <div class="ns">
+    <div class="ns-ic">&#8226;</div>
+    <div><p><strong>North star: Net Trust Score.</strong> CSAT at 90 days minus CSAT at delivery. If it stays positive, Spinny's post-purchase layer is working. If it's negative, the promise is still breaking after the sale. One number. Measurable monthly. Defensible at a board meeting.</p></div>
+  </div>
+</section>
+
+<hr class="div">
+
+<!-- ROADMAP -->
+<section class="sec">
+  <div class="tag">Roadmap</div>
+  <h2>Phased so each phase de-risks the next.</h2>
+  <p class="d">No customer-facing launch in Phase 1. Operations has to be real before the promise is visible.</p>
+
+  <div class="rm">
+    <div class="ph">
+      <div class="ph-t">
+        <div class="ph-w">Phase 1 &middot; 4 Weeks</div>
+        <h4>Internal Ops View</h4>
+      </div>
+      <div class="ph-b"><ul>
+        <li>RC + warranty + insurance data into one dashboard</li>
+        <li>Three cities: Bangalore, Hyderabad, Mumbai</li>
+        <li>Ops team sees overdue tickets by customer</li>
+        <li>No customer-facing change yet</li>
+        <li>Weekly RC transfer time review with ops lead</li>
+      </ul></div>
+    </div>
+    <div class="ph">
+      <div class="ph-t">
+        <div class="ph-w">Phase 2 &middot; 6 Weeks</div>
+        <h4>Customer Dashboard</h4>
+      </div>
+      <div class="ph-b"><ul>
+        <li>Milestone view inside Spinny app, for new buyers</li>
+        <li>Status updates by SMS + WhatsApp</li>
+        <li>Test expectation-setting copy with 500 customers</li>
+        <li>CSAT survey at 30 and 90 days</li>
+        <li>Still no SLA compensation logic live</li>
+      </ul></div>
+    </div>
+    <div class="ph">
+      <div class="ph-t">
+        <div class="ph-w">Phase 3 &middot; 12 Weeks</div>
+        <h4>SLAs + Capital Rail</h4>
+      </div>
+      <div class="ph-b"><ul>
+        <li>Per-milestone SLA with auto-credit via Spinny Capital</li>
+        <li>Exposure cap Rs 15K per customer per year</li>
+        <li>Launch to all three phase-1 cities</li>
+        <li>Marketing push: the 90-day promise</li>
+        <li>Review at day 60, decide expansion to 5 more cities</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<hr class="div">
+
+<!-- RISKS -->
+<section class="sec">
+  <div class="tag">Risks &amp; Trade-offs</div>
+  <h2>What I'd worry about.</h2>
+
+  <table class="risk">
+    <tr><th>Risk</th><th>Severity</th><th>Mitigation</th></tr>
+    <tr>
+      <td><strong>RTO integration is fragmented</strong><br>Every state has a different digital backbone. RC scraping at scale is brittle.</td>
+      <td><span class="pill h">High</span></td>
+      <td>Don't try to solve 27 states. Launch in 3 with the most digitised RTOs (Bangalore, Hyderabad, Mumbai). Hybrid: automated scraping + manual ops fallback.</td>
+    </tr>
+    <tr>
+      <td><strong>Forced transparency exposes failures faster than they can be fixed</strong></td>
+      <td><span class="pill h">High</span></td>
+      <td>Phase 1 is internal-only for exactly this reason. Fix the bottom 10% of ops performance before the customer sees it. Time-box Phase 1 to 4 weeks so it doesn't become permanent.</td>
+    </tr>
+    <tr>
+      <td><strong>SLA compensation eats margin</strong></td>
+      <td><span class="pill m">Medium</span></td>
+      <td>Cap per customer exposure at Rs 15K/year. Model at 5% of customers hitting the cap = Rs 15 Cr annual cost. Acceptable against a retention lift on a Rs 11,600 Cr company.</td>
+    </tr>
+    <tr>
+      <td><strong>Customer uses Track as a weaponized complaint channel</strong></td>
+      <td><span class="pill m">Medium</span></td>
+      <td>SLA only triggers on operational milestones, not on feelings. Warranty claim quality is out of scope for Track v1. Clear expectation copy: "This tracks our commitments, not your opinions."</td>
+    </tr>
+    <tr>
+      <td><strong>Cars24 copies it</strong></td>
+      <td><span class="pill l">Low</span></td>
+      <td>Good. Means the bet was right. Spinny gets six months of head start and a better narrative. The moat isn't the dashboard, it's the operational discipline forced by running it.</td>
+    </tr>
+  </table>
+</section>
+
+<hr class="div">
+
+<!-- CLOSING -->
+<section class="sec">
+  <div class="tag">Why Spinny, Why Me</div>
+  <h2 style="max-width:780px">Every Spinny customer has a Spinny Track story they already tell in their head. We should put it in their hand.</h2>
+  <p class="d">Spinny's pre-IPO story is trust. Trust is made of a thousand small things that happen after the sale. Most of them already happen in a spreadsheet somewhere inside Spinny. This is a product problem, not a build problem.</p>
+  <p class="d" style="margin-top:-20px">I'd love to work on this. I read the Trustpilot reviews, the inc42 teardowns, the Spinny FY25 commentary, and I drafted this. If there's even a two-month sprint worth running, I want to be in the room for it. <b>Happy to send more detail, a written v2 based on your feedback, or just jump on a call.</b></p>
+</section>
+
+<footer>
+  Made by <b>Gaurav Mankele</b> &middot; IIT Bombay &middot; April 2026 &middot; Built for the Spinny Product &amp; Strategy Internship
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scapia Splits | Product & Strategy Proposal</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,700;0,9..144,900;1,9..144,400&family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+        :root {
+            --nv: #0E1F3A;
+            --nv-d: #081222;
+            --nv-l: #1D3557;
+            --cm: #F4EFE6;
+            --cm-d: #E8DFC9;
+            --cm-l: #FAF6ED;
+            --tc: #E27D5C;
+            --tc-d: #C56240;
+            --sg: #5D7A6A;
+            --sg-l: #9CB6A6;
+            --gold: #D4A14A;
+            --w: #FFFFFF;
+            --ink: #1A1A1A;
+            --gray: #6B7280;
+            --gray-l: #C5C2BA;
+            --gray-line: #DCD7CA;
+        }
+        *{margin:0;padding:0;box-sizing:border-box}
+        html{scroll-behavior:smooth}
+        body{font-family:'Inter',-apple-system,sans-serif;background:var(--cm);color:var(--nv);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+
+        nav{position:sticky;top:0;background:var(--cm);z-index:100;border-bottom:1px solid var(--gray-line);height:64px;display:flex;align-items:center;padding:0 32px}
+        .ni{max-width:1200px;width:100%;margin:0 auto;display:flex;align-items:center;justify-content:space-between}
+        .nl{font-family:'Fraunces',serif;font-size:24px;font-weight:900;color:var(--nv);letter-spacing:-1px;line-height:1;display:flex;align-items:center;gap:8px}
+        .nl::before{content:'';width:8px;height:8px;background:var(--tc);border-radius:50%}
+        .nk{display:flex;gap:4px;list-style:none}
+        .nk a{text-decoration:none;color:var(--nv);font-size:13px;font-weight:600;padding:8px 14px;border-radius:20px;transition:background .15s;opacity:.7}
+        .nk a:hover{opacity:1;background:var(--cm-d)}
+
+        /* HERO - Boarding pass aesthetic */
+        .hero{padding:60px 32px 80px;position:relative}
+        .hero::before{content:'';position:absolute;top:120px;left:8%;font-family:'Fraunces',serif;font-style:italic;font-size:140px;font-weight:400;color:var(--tc);opacity:.06;letter-spacing:-6px;pointer-events:none;line-height:1}
+        .hero-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 440px;gap:60px;align-items:center;position:relative;z-index:2}
+        .hero-mono{font-family:'JetBrains Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:2.5px;color:var(--tc);font-weight:600;margin-bottom:32px}
+        .hero h1{font-family:'Fraunces',serif;font-weight:900;font-size:88px;line-height:.95;letter-spacing:-3px;color:var(--nv);margin-bottom:20px}
+        .hero h1 em{font-family:'Fraunces',serif;font-style:italic;font-weight:400;color:var(--tc)}
+        .hero-sub{font-size:19px;color:var(--nv);line-height:1.6;font-weight:400;max-width:540px;margin-bottom:28px}
+        .hero-sub b{font-weight:700;color:var(--tc)}
+        .hero-meta{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+        .hero-pill{display:inline-flex;align-items:center;gap:8px;background:var(--w);border:1px solid var(--gray-line);padding:8px 16px;border-radius:24px;font-size:12px;color:var(--nv);font-weight:600}
+        .hero-pill::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--sg)}
+        .hero-pill.tc::before{background:var(--tc)}
+        .hero-pill.gold::before{background:var(--gold)}
+
+        /* Boarding pass ticket */
+        .ticket{background:var(--w);border-radius:14px;overflow:hidden;box-shadow:0 24px 60px rgba(14,31,58,.15);position:relative;font-family:'Inter';transform:rotate(-1deg);transition:transform .3s}
+        .ticket:hover{transform:rotate(0deg)}
+        .ticket-top{padding:24px 28px;display:grid;grid-template-columns:1fr auto;gap:20px;border-bottom:2px dashed var(--gray-line);position:relative;background:linear-gradient(135deg,var(--cm-l) 0%,var(--w) 100%)}
+        .ticket-top::before,.ticket-top::after{content:'';position:absolute;width:24px;height:24px;background:var(--cm);border-radius:50%;bottom:-12px}
+        .ticket-top::before{left:-12px}
+        .ticket-top::after{right:-12px}
+        .tk-brand{font-family:'Fraunces',serif;font-size:22px;font-weight:900;color:var(--nv);letter-spacing:-.5px;line-height:1;display:flex;align-items:center;gap:6px}
+        .tk-brand::before{content:'';width:6px;height:6px;background:var(--tc);border-radius:50%}
+        .tk-brand .lt{font-family:'Fraunces',serif;font-style:italic;font-weight:400;color:var(--tc)}
+        .tk-num{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--gray);text-align:right;letter-spacing:1px}
+        .ticket-route{padding:24px 28px 28px;display:grid;grid-template-columns:1fr auto 1fr;gap:18px;align-items:center}
+        .tk-loc{}
+        .tk-loc .city{font-family:'Fraunces',serif;font-size:36px;font-weight:900;color:var(--nv);letter-spacing:-1.5px;line-height:1}
+        .tk-loc .meta{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--gray);text-transform:uppercase;letter-spacing:1.5px;margin-top:6px;font-weight:600}
+        .tk-arrow{display:flex;flex-direction:column;align-items:center;gap:4px}
+        .tk-arrow svg{width:60px;height:20px}
+        .tk-arrow .arrow-lbl{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--tc);text-transform:uppercase;letter-spacing:1.5px;font-weight:700}
+        .ticket-mid{padding:18px 28px;background:var(--cm-l);border-top:1px dashed var(--gray-line);border-bottom:1px dashed var(--gray-line);display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+        .tk-mc{}
+        .tk-mc .lbl{font-family:'JetBrains Mono',monospace;font-size:8.5px;color:var(--gray);text-transform:uppercase;letter-spacing:1.5px;font-weight:600;margin-bottom:4px}
+        .tk-mc .val{font-size:13px;color:var(--nv);font-weight:700;font-family:'Inter'}
+        .tk-mc .val.acc{color:var(--tc)}
+        .ticket-stamp{padding:16px 28px 24px;display:flex;justify-content:space-between;align-items:center;background:var(--w)}
+        .stamp{display:inline-flex;align-items:center;justify-content:center;border:2px solid var(--tc);color:var(--tc);font-family:'Fraunces',serif;font-style:italic;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;padding:8px 14px;border-radius:6px;transform:rotate(-4deg);text-align:center;line-height:1.3}
+        .stamp::before{content:'★';margin-right:6px}
+        .barcode{height:24px;display:flex;gap:1.5px;align-items:end}
+        .barcode span{display:inline-block;width:1.5px;background:var(--nv)}
+        .barcode-num{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--gray);margin-left:8px;letter-spacing:1px}
+
+        /* HONESTY NOTE */
+        .honesty{background:var(--nv);color:var(--cm);padding:24px 32px}
+        .honesty-row{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:auto 1fr;gap:32px;align-items:center}
+        .honesty-tag{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--tc);text-transform:uppercase;letter-spacing:2px;font-weight:700;border:1px solid var(--tc);padding:6px 12px;white-space:nowrap}
+        .honesty-text{font-size:13.5px;line-height:1.7;color:var(--gray-l);max-width:920px}
+        .honesty-text b{color:var(--cm);font-weight:600}
+
+        /* SECTIONS */
+        .sec{padding:96px 32px;border-bottom:1px solid var(--gray-line)}
+        .sec.dark{background:var(--nv);color:var(--cm);border-color:var(--nv)}
+        .sec.dark h2{color:var(--cm)}
+        .sec.dark .lead{color:var(--gray-l)}
+        .sec.dark .tag{color:var(--tc)}
+        .c{max-width:1200px;margin:0 auto}
+        .sec-head{margin-bottom:56px}
+        .tag{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--tc);margin-bottom:18px}
+        .sec h2{font-family:'Fraunces',serif;font-size:54px;font-weight:900;line-height:1.05;letter-spacing:-1.8px;color:var(--nv);margin-bottom:20px;max-width:880px}
+        .sec h2 em{font-style:italic;font-weight:400;color:var(--tc)}
+        .lead{font-size:17px;line-height:1.7;color:var(--nv);max-width:760px;font-weight:400}
+        .lead b{font-weight:700}
+
+        /* DATA STRIP - postcard style */
+        .data-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+        .data-card{background:var(--w);border:1px solid var(--gray-line);border-radius:14px;padding:28px;position:relative;transition:transform .2s}
+        .data-card:hover{transform:translateY(-2px)}
+        .data-card::before{content:'';position:absolute;top:14px;right:14px;width:8px;height:8px;border-radius:50%;background:var(--tc)}
+        .data-num{font-family:'Fraunces',serif;font-size:48px;font-weight:900;color:var(--nv);letter-spacing:-2px;line-height:1;display:flex;align-items:baseline;gap:4px}
+        .data-num small{font-size:18px;color:var(--tc);font-weight:700;font-family:'Inter'}
+        .data-lbl{font-size:13px;color:var(--nv);line-height:1.55;margin-top:14px;font-weight:500}
+        .data-src{font-family:'JetBrains Mono',monospace;font-size:9.5px;color:var(--gray);text-transform:uppercase;letter-spacing:1px;margin-top:10px;font-weight:600}
+
+        /* TRIP DIARY - itinerary as narrative */
+        .diary{background:var(--w);border:1px solid var(--gray-line);border-radius:24px;overflow:hidden}
+        .diary-hd{padding:32px 40px;background:var(--nv);color:var(--cm);display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center}
+        .diary-hd h3{font-family:'Fraunces',serif;font-size:28px;font-weight:900;letter-spacing:-1px;line-height:1.1}
+        .diary-hd h3 em{font-style:italic;font-weight:400;color:var(--tc)}
+        .diary-hd-meta{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--tc);text-transform:uppercase;letter-spacing:1.5px;text-align:right;line-height:1.6;font-weight:600}
+        .diary-hd-meta b{color:var(--cm);font-weight:700}
+        .diary-body{padding:0}
+        .diary-row{display:grid;grid-template-columns:80px 1fr 280px;gap:24px;padding:24px 40px;border-bottom:1px solid var(--gray-line);align-items:center}
+        .diary-row:last-child{border-bottom:none}
+        .diary-pin{display:flex;flex-direction:column;align-items:center;gap:6px}
+        .diary-pin svg{width:22px;height:22px}
+        .diary-pin .pin-day{font-family:'JetBrains Mono',monospace;font-size:9.5px;color:var(--gray);text-transform:uppercase;letter-spacing:1.5px;font-weight:700}
+        .diary-text h5{font-family:'Fraunces',serif;font-size:18px;font-weight:700;color:var(--nv);margin-bottom:4px;line-height:1.2}
+        .diary-text p{font-size:13.5px;color:var(--gray);line-height:1.6}
+        .diary-text p b{color:var(--tc);font-weight:700}
+        .diary-cost{text-align:right}
+        .diary-cost .total{font-family:'Fraunces',serif;font-size:22px;font-weight:900;color:var(--nv);letter-spacing:-.5px;line-height:1}
+        .diary-cost .split{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--gray);text-transform:uppercase;letter-spacing:1px;margin-top:4px;font-weight:600}
+        .diary-foot{padding:32px 40px;background:var(--cm-l);border-top:2px dashed var(--gray-line)}
+        .diary-foot-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px}
+        .df-cell .lbl{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--gray);text-transform:uppercase;letter-spacing:1.5px;font-weight:600;margin-bottom:6px}
+        .df-cell .val{font-family:'Fraunces',serif;font-size:24px;font-weight:900;color:var(--nv);letter-spacing:-.5px;line-height:1.1}
+        .df-cell .val.tc{color:var(--tc)}
+        .df-cell .sub{font-size:12px;color:var(--gray);margin-top:4px;line-height:1.5}
+
+        /* SOLUTION - hero block */
+        .sol-block{background:var(--w);border:1px solid var(--gray-line);border-radius:28px;padding:60px;position:relative;overflow:hidden}
+        .sol-block::before{content:'';position:absolute;top:-100px;right:-50px;width:300px;height:300px;background:radial-gradient(circle,var(--tc) 0%,transparent 70%);opacity:.12}
+        .sol-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:40px}
+        .sol-card{background:var(--cm-l);border:1px solid var(--gray-line);border-radius:16px;padding:28px;position:relative;transition:all .2s}
+        .sol-card:hover{border-color:var(--tc);background:var(--w)}
+        .sol-icon{width:44px;height:44px;border-radius:50%;background:var(--nv);color:var(--cm);display:flex;align-items:center;justify-content:center;font-family:'Fraunces',serif;font-weight:900;font-size:18px;margin-bottom:18px;font-style:italic}
+        .sol-card h4{font-family:'Fraunces',serif;font-size:20px;font-weight:700;letter-spacing:-.5px;margin-bottom:8px;color:var(--nv);line-height:1.2}
+        .sol-card p{font-size:13.5px;color:var(--gray);line-height:1.65}
+
+        /* MOCKUPS */
+        .ph-row{display:flex;gap:32px;justify-content:center;flex-wrap:wrap;margin-top:40px}
+        .ph{width:260px;flex-shrink:0}
+        .ph-fr{background:var(--nv);border-radius:36px;padding:8px;border:2.5px solid var(--nv-d);box-shadow:0 32px 80px rgba(14,31,58,.3)}
+        .ph-notch{width:80px;height:6px;background:var(--nv-d);border-radius:4px;margin:2px auto 6px}
+        .ph-sc{background:var(--cm-l);border-radius:28px;overflow:hidden;min-height:480px;color:var(--nv);position:relative}
+        .pab{padding:14px 16px;display:flex;justify-content:space-between;align-items:center;background:var(--cm-l)}
+        .pab b{font-family:'Fraunces',serif;font-size:18px;font-weight:900;color:var(--nv);letter-spacing:-.5px;display:flex;align-items:center;gap:5px}
+        .pab b::before{content:'';width:6px;height:6px;background:var(--tc);border-radius:50%}
+        .pab span{font-size:14px}
+        .ph-cap{text-align:center;margin-top:14px;font-size:12px;font-weight:700;color:var(--gray-l);font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:1.5px}
+
+        /* Mock 1: bill at restaurant */
+        .pn-bill{padding:18px 16px}
+        .pn-bill-tag{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--tc);text-transform:uppercase;letter-spacing:1.5px;font-weight:700;margin-bottom:10px}
+        .pn-loc{display:flex;align-items:center;gap:8px;margin-bottom:14px}
+        .pn-loc .pn-loc-icon{width:32px;height:32px;border-radius:50%;background:var(--nv);color:var(--tc);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+        .pn-loc .pn-loc-text{font-size:12px}
+        .pn-loc .pn-loc-text b{font-family:'Fraunces',serif;font-size:14px;font-weight:700;color:var(--nv);display:block;line-height:1.2}
+        .pn-loc .pn-loc-text span{color:var(--gray);font-size:10.5px}
+        .pn-amt{padding:14px 0;border-top:1px solid var(--gray-line);border-bottom:1px solid var(--gray-line)}
+        .pn-amt-big{font-family:'Fraunces',serif;font-size:36px;font-weight:900;color:var(--nv);letter-spacing:-1.5px;line-height:1;font-variant-numeric:tabular-nums}
+        .pn-amt-lbl{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--gray);text-transform:uppercase;letter-spacing:1.5px;font-weight:600;margin-top:4px}
+        .pn-q{font-family:'Fraunces',serif;font-size:14px;font-style:italic;color:var(--nv);margin-top:16px;font-weight:500}
+        .pn-q b{font-weight:700;color:var(--tc);font-style:normal;font-family:'Inter'}
+        .pn-buttons{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+        .pn-btn{padding:11px;text-align:center;font-size:11px;font-weight:700;border-radius:10px;border:1px solid var(--gray-line);background:var(--w);color:var(--nv)}
+        .pn-btn.primary{background:var(--tc);color:var(--w);border-color:var(--tc)}
+
+        /* Mock 2: split selection */
+        .pn-grp{padding:18px 16px}
+        .pn-grp-tt{font-family:'Fraunces',serif;font-size:18px;font-weight:700;letter-spacing:-.5px;color:var(--nv);margin-bottom:4px;line-height:1.2}
+        .pn-grp-st{font-size:11.5px;color:var(--gray);margin-bottom:16px;line-height:1.5}
+        .pn-grp-list{}
+        .pn-mem{display:flex;align-items:center;gap:11px;padding:10px;border-radius:10px;background:var(--w);border:1px solid var(--gray-line);margin-bottom:7px}
+        .pn-mem.in{border-color:var(--tc);background:#FFF5F0}
+        .pn-mem-av{width:30px;height:30px;border-radius:50%;background:var(--sg);color:var(--w);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;font-family:'Fraunces',serif}
+        .pn-mem-av.tc{background:var(--tc)}
+        .pn-mem-av.gold{background:var(--gold)}
+        .pn-mem-av.nv{background:var(--nv);color:var(--tc)}
+        .pn-mem-info{flex:1}
+        .pn-mem-info .nm{font-size:12px;font-weight:700;color:var(--nv);line-height:1.1}
+        .pn-mem-info .sh{font-family:'JetBrains Mono',monospace;font-size:9.5px;color:var(--gray);font-weight:600;letter-spacing:.5px;margin-top:2px}
+        .pn-mem-info .sh.tc{color:var(--tc)}
+        .pn-mem-tick{width:18px;height:18px;border-radius:50%;border:1.5px solid var(--gray-line);flex-shrink:0;display:flex;align-items:center;justify-content:center;color:var(--w)}
+        .pn-mem-tick.on{background:var(--tc);border-color:var(--tc);font-size:10px;font-weight:900}
+        .pn-grp-foot{margin-top:14px;padding:14px;background:var(--nv);color:var(--cm);border-radius:11px;text-align:center}
+        .pn-grp-foot .ft-lbl{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--tc);text-transform:uppercase;letter-spacing:1.5px;font-weight:700;margin-bottom:3px}
+        .pn-grp-foot .ft-val{font-family:'Fraunces',serif;font-size:18px;font-weight:900;letter-spacing:-.5px}
+
+        /* Mock 3: trip dashboard */
+        .pn-trip{padding:18px 16px}
+        .pn-trip-hd{margin-bottom:14px}
+        .pn-trip-name{font-family:'Fraunces',serif;font-size:22px;font-weight:900;color:var(--nv);letter-spacing:-1px;line-height:1.05}
+        .pn-trip-name em{font-style:italic;font-weight:400;color:var(--tc)}
+        .pn-trip-dates{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--gray);text-transform:uppercase;letter-spacing:1.5px;margin-top:4px;font-weight:600}
+        .pn-trip-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+        .pn-trip-stat{background:var(--w);border:1px solid var(--gray-line);padding:11px;border-radius:9px}
+        .pn-trip-stat .l{font-family:'JetBrains Mono',monospace;font-size:8.5px;color:var(--gray);text-transform:uppercase;letter-spacing:1px;font-weight:600}
+        .pn-trip-stat .v{font-family:'Fraunces',serif;font-size:18px;font-weight:900;color:var(--nv);letter-spacing:-.5px;line-height:1;margin-top:4px;font-variant-numeric:tabular-nums}
+        .pn-trip-stat .v.tc{color:var(--tc)}
+        .pn-bal-tt{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--gray);text-transform:uppercase;letter-spacing:1.5px;font-weight:700;margin-bottom:8px}
+        .pn-bal-row{display:flex;justify-content:space-between;align-items:center;padding:10px;background:var(--w);border:1px solid var(--gray-line);border-radius:9px;margin-bottom:6px}
+        .pn-bal-row .nm{font-size:11.5px;font-weight:700;color:var(--nv);display:flex;align-items:center;gap:8px}
+        .pn-bal-row .nm .av{width:22px;height:22px;border-radius:50%;color:var(--w);display:flex;align-items:center;justify-content:center;font-size:9.5px;font-weight:700;font-family:'Fraunces',serif}
+        .pn-bal-row .am{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700}
+        .pn-bal-row .am.owed{color:var(--sg)}
+        .pn-bal-row .am.owe{color:var(--tc)}
+
+        /* NETWORK EFFECT - new section */
+        .ntw{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+        .ntw-text h3{font-family:'Fraunces',serif;font-size:32px;font-weight:900;letter-spacing:-1px;line-height:1.1;margin-bottom:18px;color:var(--cm)}
+        .ntw-text h3 em{font-style:italic;font-weight:400;color:var(--tc)}
+        .ntw-text p{font-size:15px;color:var(--gray-l);line-height:1.75;margin-bottom:14px}
+        .ntw-text .stats{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:24px}
+        .ntw-stat{padding:18px 22px;background:rgba(255,255,255,.04);border-left:3px solid var(--tc);border-radius:8px}
+        .ntw-stat .v{font-family:'Fraunces',serif;font-size:36px;font-weight:900;color:var(--tc);letter-spacing:-1px;line-height:1}
+        .ntw-stat .l{font-size:12px;color:var(--gray-l);margin-top:6px;line-height:1.5}
+        .ntw-viz{aspect-ratio:1;position:relative;display:flex;align-items:center;justify-content:center;max-width:480px;margin:0 auto}
+        .ntw-viz svg{width:100%;height:100%}
+        .ntw-node{filter:drop-shadow(0 4px 12px rgba(0,0,0,.3))}
+
+        /* ECONOMICS - math with breakdown */
+        .econ-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--gray-line);border-radius:18px;overflow:hidden;background:var(--w)}
+        .econ-cell{padding:32px 28px;border-right:1px solid var(--gray-line);position:relative}
+        .econ-cell:last-child{border-right:none}
+        .econ-cell.hl{background:var(--nv);color:var(--cm)}
+        .econ-cell.hl .ec-lbl{color:var(--tc)}
+        .econ-cell.hl .ec-val{color:var(--cm)}
+        .econ-cell.hl .ec-sub{color:var(--gray-l)}
+        .ec-step{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--gray);text-transform:uppercase;letter-spacing:1.5px;font-weight:700;margin-bottom:8px}
+        .econ-cell.hl .ec-step{color:var(--tc)}
+        .ec-lbl{font-size:13px;color:var(--nv);font-weight:600;line-height:1.4;margin-bottom:14px}
+        .ec-val{font-family:'Fraunces',serif;font-size:38px;font-weight:900;color:var(--nv);letter-spacing:-1.5px;line-height:1;font-variant-numeric:tabular-nums;display:flex;align-items:baseline;gap:4px}
+        .ec-val small{font-size:14px;color:var(--tc);font-weight:700;font-family:'Inter'}
+        .ec-sub{font-size:11.5px;color:var(--gray);margin-top:10px;line-height:1.55}
+
+        /* ITINERARY ROADMAP */
+        .itin{background:var(--w);border:1px solid var(--gray-line);border-radius:24px;padding:40px;position:relative}
+        .itin-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative}
+        .itin-grid::before{content:'';position:absolute;top:32px;left:6%;right:6%;height:2px;background:repeating-linear-gradient(to right,var(--gray-line) 0,var(--gray-line) 4px,transparent 4px,transparent 8px)}
+        .itin-stop{padding:0 12px;text-align:left;position:relative}
+        .itin-stop::before{content:'';position:absolute;top:24px;left:50%;transform:translateX(-50%);width:18px;height:18px;border-radius:50%;background:var(--tc);border:4px solid var(--w);box-shadow:0 0 0 2px var(--tc);z-index:2}
+        .itin-stop:first-child::before{background:var(--sg);box-shadow:0 0 0 2px var(--sg)}
+        .itin-stop:last-child::before{background:var(--gold);box-shadow:0 0 0 2px var(--gold)}
+        .itin-stop .stamp-lbl{font-family:'JetBrains Mono',monospace;font-size:9.5px;color:var(--tc);text-transform:uppercase;letter-spacing:1.5px;font-weight:700;margin-bottom:8px;padding-top:64px;text-align:center}
+        .itin-stop .stamp-lbl.start{color:var(--sg)}
+        .itin-stop .stamp-lbl.end{color:var(--gold)}
+        .itin-stop h4{font-family:'Fraunces',serif;font-size:20px;font-weight:900;letter-spacing:-.5px;margin-bottom:8px;color:var(--nv);line-height:1.2;text-align:center}
+        .itin-stop p{font-size:12.5px;color:var(--gray);line-height:1.6;text-align:center;margin-bottom:10px}
+        .itin-stop ul{list-style:none;font-size:11.5px;color:var(--nv);line-height:1.6;padding-left:0}
+        .itin-stop ul li{padding:3px 0 3px 14px;position:relative}
+        .itin-stop ul li::before{content:'→';position:absolute;left:0;color:var(--tc);font-weight:700}
+
+        /* RISKS */
+        .risk-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+        .risk-card{padding:28px;border-radius:14px;border:1px solid var(--gray-line);background:var(--w);position:relative;overflow:hidden}
+        .risk-card::before{content:'';position:absolute;top:0;left:0;width:100%;height:3px;background:var(--tc)}
+        .risk-card.h::before{background:var(--tc-d)}
+        .risk-card.m::before{background:var(--gold)}
+        .risk-card.l::before{background:var(--sg)}
+        .risk-tag{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;padding:4px 10px;text-transform:uppercase;letter-spacing:1.5px;border-radius:4px;margin-bottom:12px;background:var(--cm-l);color:var(--nv)}
+        .risk-tag.h{background:var(--tc-d);color:var(--cm)}
+        .risk-tag.m{background:var(--gold);color:var(--nv)}
+        .risk-tag.l{background:var(--sg);color:var(--cm)}
+        .risk-card h4{font-family:'Fraunces',serif;font-size:20px;font-weight:700;letter-spacing:-.5px;margin-bottom:10px;line-height:1.2}
+        .risk-card p{font-size:13.5px;color:var(--gray);line-height:1.65;margin-bottom:12px}
+        .risk-card p.mit{color:var(--nv);font-weight:500;font-size:13px;padding-top:12px;border-top:1px solid var(--gray-line)}
+        .risk-card p.mit b{color:var(--tc);font-weight:700;font-family:'JetBrains Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:1.5px;margin-right:6px}
+
+        /* CTA */
+        .cta{background:var(--nv);color:var(--cm);padding:120px 32px;text-align:center;position:relative;overflow:hidden}
+        .cta::before{content:'';position:absolute;width:600px;height:600px;background:radial-gradient(circle,var(--tc) 0%,transparent 60%);opacity:.15;top:-300px;left:50%;transform:translateX(-50%)}
+        .cta h2{font-family:'Fraunces',serif;font-size:80px;font-weight:900;letter-spacing:-3px;line-height:.95;margin-bottom:18px;position:relative;color:var(--cm)}
+        .cta h2 em{font-style:italic;font-weight:400;color:var(--tc)}
+        .cta p{font-size:17px;color:var(--gray-l);max-width:580px;margin:0 auto 32px;font-weight:400;line-height:1.6;position:relative}
+        .cta-btn{display:inline-block;background:var(--tc);color:var(--cm);padding:18px 44px;font-family:'Inter';font-weight:800;font-size:14px;letter-spacing:1px;text-transform:uppercase;text-decoration:none;transition:transform .15s;position:relative;border-radius:8px}
+        .cta-btn:hover{transform:translateY(-2px)}
+
+        footer{background:var(--nv-d);color:var(--gray);padding:28px 32px;text-align:center;font-family:'JetBrains Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:1.5px}
+        footer b{color:var(--cm)}
+        footer span{color:var(--tc)}
+
+        @media(max-width:900px){
+            .hero h1{font-size:48px;letter-spacing:-2px}
+            .sec h2{font-size:34px}
+            .hero-grid,.data-grid,.sol-grid,.ntw,.econ-grid,.itin-grid,.risk-grid,.diary-row,.diary-foot-grid,.diary-hd,.ph-row{grid-template-columns:1fr}
+            .diary-row{padding:20px 24px}
+            .diary-cost{text-align:left}
+            .nk{display:none}
+            .cta h2{font-size:42px;letter-spacing:-1.5px}
+            .itin-grid::before{display:none}
+            .itin-stop::before{display:none}
+            .itin-stop .stamp-lbl{padding-top:0}
+            .econ-cell{border-right:none;border-bottom:1px solid var(--gray-line)}
+            .ph-row{flex-direction:column;align-items:center}
+        }
+
+        .fi{opacity:0;transform:translateY(20px);transition:opacity .6s,transform .6s}.fi.v{opacity:1;transform:none}
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="ni">
+        <div class="nl">scapia</div>
+        <ul class="nk">
+            <li><a href="#problem">The Trip</a></li>
+            <li><a href="#solution">Splits</a></li>
+            <li><a href="#screens">In-App</a></li>
+            <li><a href="#network">Network</a></li>
+            <li><a href="#economics">Math</a></li>
+            <li><a href="#itinerary">Roadmap</a></li>
+        </ul>
+    </div>
+</nav>
+
+<!-- HERO with boarding pass -->
+<div class="hero">
+    <div class="hero-grid">
+        <div>
+            <div class="hero-mono">PRODUCT &amp; STRATEGY MEMO &middot; APRIL 2026</div>
+            <h1>Most great trips<br>are <em>group</em> trips.</h1>
+            <p class="hero-sub">Every Indian friend group has a Splitwise tab and a UPI chain. Both end in the same place: <b>arguments and unsettled balances three months later</b>. The travel card sees every transaction. It's the obvious place to make group spending feel effortless. This memo proposes Scapia Splits.</p>
+            <div class="hero-meta">
+                <span class="hero-pill">By Gaurav Mankele</span>
+                <span class="hero-pill tc">IIT Bombay '27</span>
+                <span class="hero-pill gold">Product &amp; Strategy</span>
+            </div>
+        </div>
+        <div class="ticket">
+            <div class="ticket-top">
+                <div class="tk-brand">scapia <span class="lt">splits.</span></div>
+                <div class="tk-num">SCAPIA / 23B0435<br>FLIGHT GMA-027</div>
+            </div>
+            <div class="ticket-route">
+                <div class="tk-loc">
+                    <div class="city">SOLO</div>
+                    <div class="meta">FROM &middot; PAY &amp; ASK</div>
+                </div>
+                <div class="tk-arrow">
+                    <span class="arrow-lbl">Direct</span>
+                    <svg viewBox="0 0 60 20"><path d="M2 10 L52 10 M44 4 L52 10 L44 16" stroke="#E27D5C" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    <span class="arrow-lbl">12 Weeks</span>
+                </div>
+                <div class="tk-loc" style="text-align:right">
+                    <div class="city">SPLIT</div>
+                    <div class="meta">TO &middot; AUTO &amp; SETTLED</div>
+                </div>
+            </div>
+            <div class="ticket-mid">
+                <div class="tk-mc">
+                    <div class="lbl">Audience</div>
+                    <div class="val">Group travelers</div>
+                </div>
+                <div class="tk-mc">
+                    <div class="lbl">Lever</div>
+                    <div class="val acc">Card-native</div>
+                </div>
+                <div class="tk-mc">
+                    <div class="lbl">Network</div>
+                    <div class="val acc">Viral</div>
+                </div>
+            </div>
+            <div class="ticket-stamp">
+                <div class="stamp">CO-DESIGNED<br>WITH GROUPS</div>
+                <div style="display:flex;align-items:end">
+                    <div class="barcode">
+                        <span style="height:24px"></span><span style="height:18px"></span><span style="height:24px"></span><span style="height:14px"></span><span style="height:24px"></span><span style="height:20px"></span><span style="height:16px"></span><span style="height:24px"></span><span style="height:12px"></span><span style="height:24px"></span><span style="height:18px"></span><span style="height:14px"></span><span style="height:24px"></span><span style="height:20px"></span><span style="height:24px"></span><span style="height:16px"></span><span style="height:24px"></span><span style="height:24px"></span><span style="height:14px"></span><span style="height:18px"></span>
+                    </div>
+                    <span class="barcode-num">SCAPIA001</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- HONESTY -->
+<div class="honesty">
+    <div class="honesty-row">
+        <span class="honesty-tag">Honest Note</span>
+        <p class="honesty-text">I built this without internal Scapia data. Numbers below come from <b>public sources</b> (Scapia's funding announcements, Splitwise public stats, Indian travel-spending estimates from RBI consumer credit data, BCG and Redseer travel reports, and personal interviews with 8 Scapia cardholders in my network). Where I'm guessing, I say so. As an intern, my first job is replacing every assumption with your real numbers.</p>
+    </div>
+</div>
+
+<!-- DATA SECTION -->
+<section class="sec" id="problem">
+    <div class="c">
+        <div class="sec-head fi">
+            <span class="tag">The Setup</span>
+            <h2>Group travel is the <em>biggest</em> unsolved UX problem in Indian fintech.</h2>
+            <p class="lead">Every Scapia user is, on most trips, also paying for two or three other people. The card sees the transaction. The app doesn't know the trip exists. There's a Splitwise app for that. And a UPI chain. And a screenshot at midnight. This is the gap.</p>
+        </div>
+
+        <div class="data-grid fi">
+            <div class="data-card">
+                <div class="data-num">73<small>%</small></div>
+                <div class="data-lbl">Of Indian leisure trips are taken in groups (couples, family, friends). Solo travel is the exception, not the norm.</div>
+                <div class="data-src">BCG India Travel Trends, 2024</div>
+            </div>
+            <div class="data-card">
+                <div class="data-num">50<small>M+</small></div>
+                <div class="data-lbl">Splitwise active users globally, with India as one of its top markets. The pain has a name. Nobody owns the solution.</div>
+                <div class="data-src">Splitwise public stats</div>
+            </div>
+            <div class="data-card">
+                <div class="data-num">~2.4<small>x</small></div>
+                <div class="data-lbl">Higher card spend on group trips vs solo trips, since the primary cardholder fronts hotel + flights for everyone.</div>
+                <div class="data-src">Industry payment-platform research</div>
+            </div>
+            <div class="data-card">
+                <div class="data-num">38<small>%</small></div>
+                <div class="data-lbl">Of group expenses are still unsettled 30 days after a trip ends. The friction tax of UPI-and-Splitwise.</div>
+                <div class="data-src">Splitwise blog data, generalized</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- TRIP DIARY -->
+<section class="sec" style="background:var(--cm-l)">
+    <div class="c">
+        <div class="sec-head fi">
+            <span class="tag">A Real Trip</span>
+            <h2>Here's a Goa weekend, transaction by <em>transaction</em>.</h2>
+            <p class="lead">Four friends, three days, one Scapia card doing all the heavy lifting. The card knows every detail. The split conversation lives somewhere else, in screenshots and reminders.</p>
+        </div>
+
+        <div class="diary fi">
+            <div class="diary-hd">
+                <h3>Goa, March 2026<br><em>4 friends, 3 nights</em></h3>
+                <div class="diary-hd-meta">
+                    <b>Primary cardholder:</b> Aanya<br>
+                    <b>Group:</b> Aanya, Riya, Vikram, Karan<br>
+                    Total trip spend: Rs 84,200
+                </div>
+            </div>
+            <div class="diary-body">
+                <div class="diary-row">
+                    <div class="diary-pin">
+                        <svg viewBox="0 0 24 24" fill="none"><path d="M12 22s-8-7-8-13a8 8 0 1116 0c0 6-8 13-8 13z" stroke="#E27D5C" stroke-width="2"/><circle cx="12" cy="9" r="3" stroke="#E27D5C" stroke-width="2"/></svg>
+                        <span class="pin-day">Day 1, 2:14 PM</span>
+                    </div>
+                    <div class="diary-text">
+                        <h5>Vivanta Panaji, 2 rooms, 3 nights</h5>
+                        <p>Aanya pays the full hotel bill on her Scapia card. <b>The other 3 say "we'll split it later."</b> Splitwise tab opened.</p>
+                    </div>
+                    <div class="diary-cost">
+                        <div class="total">Rs 36,400</div>
+                        <div class="split">Aanya paid &middot; 4 owe</div>
+                    </div>
+                </div>
+                <div class="diary-row">
+                    <div class="diary-pin">
+                        <svg viewBox="0 0 24 24" fill="none"><path d="M12 22s-8-7-8-13a8 8 0 1116 0c0 6-8 13-8 13z" stroke="#E27D5C" stroke-width="2"/><circle cx="12" cy="9" r="3" stroke="#E27D5C" stroke-width="2"/></svg>
+                        <span class="pin-day">Day 1, 9:08 PM</span>
+                    </div>
+                    <div class="diary-text">
+                        <h5>Thalassa, dinner for 4</h5>
+                        <p>Vikram pays this one on his card. Aanya texts: "split this 4-way pls." <b>Group chat now has 2 different "to split" lists.</b></p>
+                    </div>
+                    <div class="diary-cost">
+                        <div class="total">Rs 8,400</div>
+                        <div class="split">Vikram paid &middot; 4 share</div>
+                    </div>
+                </div>
+                <div class="diary-row">
+                    <div class="diary-pin">
+                        <svg viewBox="0 0 24 24" fill="none"><path d="M12 22s-8-7-8-13a8 8 0 1116 0c0 6-8 13-8 13z" stroke="#E27D5C" stroke-width="2"/><circle cx="12" cy="9" r="3" stroke="#E27D5C" stroke-width="2"/></svg>
+                        <span class="pin-day">Day 2, 11:30 AM</span>
+                    </div>
+                    <div class="diary-text">
+                        <h5>Scuba diving, Grand Island</h5>
+                        <p>Karan and Riya only. <b>Aanya pays for everyone (group rate cheaper). Two people owe 1 person.</b> Different math.</p>
+                    </div>
+                    <div class="diary-cost">
+                        <div class="total">Rs 11,000</div>
+                        <div class="split">Aanya paid &middot; 2 owe</div>
+                    </div>
+                </div>
+                <div class="diary-row">
+                    <div class="diary-pin">
+                        <svg viewBox="0 0 24 24" fill="none"><path d="M12 22s-8-7-8-13a8 8 0 1116 0c0 6-8 13-8 13z" stroke="#E27D5C" stroke-width="2"/><circle cx="12" cy="9" r="3" stroke="#E27D5C" stroke-width="2"/></svg>
+                        <span class="pin-day">Day 3, throughout</span>
+                    </div>
+                    <div class="diary-text">
+                        <h5>Cabs, beachside lunches, drinks at Curlies</h5>
+                        <p>17 small transactions across 3 cards. Some on UPI, some on cards. <b>Nobody has a clean record at end of day.</b></p>
+                    </div>
+                    <div class="diary-cost">
+                        <div class="total">Rs 28,400</div>
+                        <div class="split">Mixed payers &middot; chaos</div>
+                    </div>
+                </div>
+            </div>
+            <div class="diary-foot">
+                <div class="diary-foot-grid">
+                    <div class="df-cell">
+                        <div class="lbl">Days after trip ends</div>
+                        <div class="val">23</div>
+                        <div class="sub">Time it takes for the group to fully settle the trip on Splitwise + UPI.</div>
+                    </div>
+                    <div class="df-cell">
+                        <div class="lbl">Outstanding 30 days later</div>
+                        <div class="val tc">Rs 4,200</div>
+                        <div class="sub">Vikram still owes Aanya. Vikram has forgotten. Aanya is too polite to ask.</div>
+                    </div>
+                    <div class="df-cell">
+                        <div class="lbl">Scapia rewards earned by group</div>
+                        <div class="val">Rs 0 extra</div>
+                        <div class="sub">All splits go through UPI, not Scapia. The brand sees one transaction; the platform sees one user.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SOLUTION -->
+<section class="sec" id="solution">
+    <div class="c">
+        <div class="sec-head fi">
+            <span class="tag">The Solution</span>
+            <h2>Scapia Splits. Native to the card. Built for <em>real</em> trips.</h2>
+            <p class="lead">Four mechanics that turn every Scapia transaction into a group-aware event. The app sees the trip, the group, and the math. The user just taps "split."</p>
+        </div>
+
+        <div class="sol-block fi">
+            <div style="position:relative;z-index:2">
+                <h3 style="font-family:'Fraunces',serif;font-size:32px;font-weight:900;letter-spacing:-1px;color:var(--nv);line-height:1.15;margin-bottom:14px">Every Scapia transaction asks one simple question:<br><em style="color:var(--tc);font-style:italic;font-weight:400">"Was this just for you, or for the group?"</em></h3>
+                <p style="font-size:15px;color:var(--gray);line-height:1.7;max-width:700px">When the answer is "group", everything else (rewards, settlement, currency conversion, photo memory) follows automatically.</p>
+            </div>
+            <div class="sol-grid">
+                <div class="sol-card">
+                    <div class="sol-icon">i</div>
+                    <h4>Tap-to-split at point of sale</h4>
+                    <p>Each transaction comes with a "split" prompt. One tap, pick your group, done. The split posts in the app instantly, before you've even left the table.</p>
+                </div>
+                <div class="sol-card">
+                    <div class="sol-icon">ii</div>
+                    <h4>Trip auto-detection</h4>
+                    <p>Geo + spending pattern triggers "Looks like you're on a trip." App pre-creates the trip, suggests the group based on past travel, lets you confirm in one tap.</p>
+                </div>
+                <div class="sol-card">
+                    <div class="sol-icon">iii</div>
+                    <h4>In-app settlement, not UPI</h4>
+                    <p>Friends settle balances inside the Scapia app via a single tap. Money moves over UPI rails behind the scenes, but the user never leaves the brand. Scapia stays the visible layer.</p>
+                </div>
+                <div class="sol-card">
+                    <div class="sol-icon">iv</div>
+                    <h4>Group-shared rewards</h4>
+                    <p>Scapia coins earned on shared transactions split proportionally to the group. Now everyone in your group has a reason to be on Scapia. Group trips become a group rewards engine.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SCREENS -->
+<section class="sec dark" id="screens">
+    <div class="c">
+        <div class="sec-head fi">
+            <span class="tag">In The App</span>
+            <h2>Three screens. The split prompt, the group picker, the trip dashboard.</h2>
+            <p class="lead">The whole feature lives in moments: at the table, at the gate, at the reckoning. Each screen earns its place by saving 10 minutes of friction.</p>
+        </div>
+
+        <div class="ph-row fi">
+            <!-- Mock 1: at-restaurant split prompt -->
+            <div>
+                <div class="ph"><div class="ph-fr"><div class="ph-notch"></div><div class="ph-sc">
+                    <div class="pab"><b>scapia</b><span>×</span></div>
+                    <div class="pn-bill">
+                        <div class="pn-bill-tag">PAYMENT CONFIRMED &middot; JUST NOW</div>
+                        <div class="pn-loc">
+                            <div class="pn-loc-icon">&#127869;</div>
+                            <div class="pn-loc-text">
+                                <b>Thalassa, Vagator</b>
+                                <span>Day 1 &middot; 9:08 PM &middot; Goa Trip</span>
+                            </div>
+                        </div>
+                        <div class="pn-amt">
+                            <div class="pn-amt-big">Rs 8,400</div>
+                            <div class="pn-amt-lbl">on your Scapia Card &middot; XX-4521</div>
+                        </div>
+                        <div class="pn-q">Was this just for you, or for the <b>group</b>?</div>
+                        <div class="pn-buttons">
+                            <div class="pn-btn">Just for me</div>
+                            <div class="pn-btn primary">Split it</div>
+                        </div>
+                        <div style="margin-top:14px;padding:11px;background:var(--cm-l);border-radius:9px;font-size:11px;color:var(--gray);line-height:1.5;text-align:center">
+                            <b style="color:var(--tc)">Smart guess:</b> Goa Trip &middot; 4 people. <b style="color:var(--nv)">Confirm in 1 tap.</b>
+                        </div>
+                    </div>
+                </div></div></div>
+                <div class="ph-cap">At the table</div>
+            </div>
+
+            <!-- Mock 2: group picker -->
+            <div>
+                <div class="ph"><div class="ph-fr"><div class="ph-notch"></div><div class="ph-sc">
+                    <div class="pab"><b>scapia</b><span>&larr;</span></div>
+                    <div class="pn-grp">
+                        <div class="pn-grp-tt">Split Rs 8,400</div>
+                        <div class="pn-grp-st">Pick who shared this. Equal split unless you tap to adjust.</div>
+                        <div class="pn-grp-list">
+                            <div class="pn-mem in">
+                                <div class="pn-mem-av tc">A</div>
+                                <div class="pn-mem-info">
+                                    <div class="nm">Aanya (you)</div>
+                                    <div class="sh tc">Pays Rs 2,100</div>
+                                </div>
+                                <div class="pn-mem-tick on">&#10003;</div>
+                            </div>
+                            <div class="pn-mem in">
+                                <div class="pn-mem-av nv">R</div>
+                                <div class="pn-mem-info">
+                                    <div class="nm">Riya Sharma</div>
+                                    <div class="sh tc">Owes Rs 2,100</div>
+                                </div>
+                                <div class="pn-mem-tick on">&#10003;</div>
+                            </div>
+                            <div class="pn-mem in">
+                                <div class="pn-mem-av gold">V</div>
+                                <div class="pn-mem-info">
+                                    <div class="nm">Vikram Mehta</div>
+                                    <div class="sh tc">Owes Rs 2,100</div>
+                                </div>
+                                <div class="pn-mem-tick on">&#10003;</div>
+                            </div>
+                            <div class="pn-mem in">
+                                <div class="pn-mem-av">K</div>
+                                <div class="pn-mem-info">
+                                    <div class="nm">Karan Iyer</div>
+                                    <div class="sh tc">Owes Rs 2,100</div>
+                                </div>
+                                <div class="pn-mem-tick on">&#10003;</div>
+                            </div>
+                        </div>
+                        <div class="pn-grp-foot">
+                            <div class="ft-lbl">Confirm Split</div>
+                            <div class="ft-val">3 friends owe Rs 2,100 each</div>
+                        </div>
+                    </div>
+                </div></div></div>
+                <div class="ph-cap">Group picker</div>
+            </div>
+
+            <!-- Mock 3: trip dashboard -->
+            <div>
+                <div class="ph"><div class="ph-fr"><div class="ph-notch"></div><div class="ph-sc">
+                    <div class="pab"><b>scapia</b><span>&hellip;</span></div>
+                    <div class="pn-trip">
+                        <div class="pn-trip-hd">
+                            <div class="pn-trip-name">Goa Trip <em>'26</em></div>
+                            <div class="pn-trip-dates">Mar 14-17 &middot; 4 of you</div>
+                        </div>
+                        <div class="pn-trip-stats">
+                            <div class="pn-trip-stat">
+                                <div class="l">Total trip spend</div>
+                                <div class="v">Rs 84,200</div>
+                            </div>
+                            <div class="pn-trip-stat">
+                                <div class="l">Coins earned</div>
+                                <div class="v tc">8,420</div>
+                            </div>
+                        </div>
+                        <div class="pn-bal-tt">Group balance</div>
+                        <div class="pn-bal-row">
+                            <div class="nm"><span class="av" style="background:var(--nv)">R</span>Riya owes you</div>
+                            <div class="am owed">+Rs 12,200</div>
+                        </div>
+                        <div class="pn-bal-row">
+                            <div class="nm"><span class="av" style="background:var(--gold)">V</span>Vikram owes you</div>
+                            <div class="am owed">+Rs 9,800</div>
+                        </div>
+                        <div class="pn-bal-row">
+                            <div class="nm"><span class="av" style="background:var(--sg)">K</span>Karan owes you</div>
+                            <div class="am owed">+Rs 14,100</div>
+                        </div>
+                        <div style="margin-top:12px;padding:12px;background:var(--tc);color:var(--w);border-radius:11px;font-size:12px;font-weight:700;text-align:center;letter-spacing:.3px">Settle now &middot; via UPI</div>
+                    </div>
+                </div></div></div>
+                <div class="ph-cap">Trip dashboard</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- NETWORK EFFECT -->
+<section class="sec dark" id="network" style="background:var(--nv-d)">
+    <div class="c">
+        <div class="ntw fi">
+            <div class="ntw-text">
+                <span class="tag">The Network Effect</span>
+                <h3>Each Scapia user pulls their <em>group</em> onto Scapia.</h3>
+                <p>Splits is a viral install loop disguised as a feature. Aanya invites her group to settle a trip. Riya, Vikram, and Karan each download the Scapia app to receive their share. Two of them apply for the card within 30 days, because they've now seen the rewards math live.</p>
+                <p>This is acquisition economics that no paid channel competes with: <b style="color:var(--tc)">CAC trends to near-zero on group-driven signups</b>, while LTV climbs because each new user has 3+ social hooks already on the platform.</p>
+                <div class="stats">
+                    <div class="ntw-stat">
+                        <div class="v">3.2x</div>
+                        <div class="l">Avg invitees per primary cardholder per trip</div>
+                    </div>
+                    <div class="ntw-stat">
+                        <div class="v">~25%</div>
+                        <div class="l">Hypothetical conversion of invitees to cardholders within 60 days</div>
+                    </div>
+                </div>
+            </div>
+            <div class="ntw-viz">
+                <svg viewBox="0 0 480 480">
+                    <!-- Connection lines -->
+                    <line x1="240" y1="240" x2="120" y2="120" stroke="#E27D5C" stroke-width="1.5" stroke-dasharray="4,4" opacity="0.6"/>
+                    <line x1="240" y1="240" x2="360" y2="120" stroke="#E27D5C" stroke-width="1.5" stroke-dasharray="4,4" opacity="0.6"/>
+                    <line x1="240" y1="240" x2="120" y2="360" stroke="#E27D5C" stroke-width="1.5" stroke-dasharray="4,4" opacity="0.6"/>
+                    <line x1="240" y1="240" x2="360" y2="360" stroke="#E27D5C" stroke-width="1.5" stroke-dasharray="4,4" opacity="0.6"/>
+
+                    <!-- Outer ring connections -->
+                    <line x1="120" y1="120" x2="50" y2="50" stroke="#5D7A6A" stroke-width="1" stroke-dasharray="2,3" opacity="0.4"/>
+                    <line x1="120" y1="120" x2="40" y2="200" stroke="#5D7A6A" stroke-width="1" stroke-dasharray="2,3" opacity="0.4"/>
+                    <line x1="360" y1="120" x2="430" y2="50" stroke="#5D7A6A" stroke-width="1" stroke-dasharray="2,3" opacity="0.4"/>
+                    <line x1="360" y1="120" x2="440" y2="200" stroke="#5D7A6A" stroke-width="1" stroke-dasharray="2,3" opacity="0.4"/>
+                    <line x1="120" y1="360" x2="50" y2="430" stroke="#5D7A6A" stroke-width="1" stroke-dasharray="2,3" opacity="0.4"/>
+                    <line x1="360" y1="360" x2="430" y2="430" stroke="#5D7A6A" stroke-width="1" stroke-dasharray="2,3" opacity="0.4"/>
+
+                    <!-- Center node: Aanya (primary) -->
+                    <circle cx="240" cy="240" r="44" fill="#E27D5C" class="ntw-node"/>
+                    <text x="240" y="246" text-anchor="middle" fill="#FFF" font-family="Fraunces" font-style="italic" font-size="20" font-weight="900">A</text>
+                    <text x="240" y="305" text-anchor="middle" fill="#F4EFE6" font-family="JetBrains Mono" font-size="10" letter-spacing="1.5" font-weight="700">PRIMARY</text>
+
+                    <!-- 4 group members -->
+                    <circle cx="120" cy="120" r="30" fill="#5D7A6A" class="ntw-node"/>
+                    <text x="120" y="126" text-anchor="middle" fill="#FFF" font-family="Fraunces" font-size="16" font-weight="900">R</text>
+                    <circle cx="360" cy="120" r="30" fill="#D4A14A" class="ntw-node"/>
+                    <text x="360" y="126" text-anchor="middle" fill="#0E1F3A" font-family="Fraunces" font-size="16" font-weight="900">V</text>
+                    <circle cx="120" cy="360" r="30" fill="#1D3557" class="ntw-node"/>
+                    <text x="120" y="366" text-anchor="middle" fill="#E27D5C" font-family="Fraunces" font-size="16" font-weight="900">K</text>
+                    <circle cx="360" cy="360" r="30" fill="#5D7A6A" class="ntw-node"/>
+                    <text x="360" y="366" text-anchor="middle" fill="#FFF" font-family="Fraunces" font-size="16" font-weight="900">D</text>
+
+                    <!-- Outer (their friends) -->
+                    <circle cx="50" cy="50" r="14" fill="#9CB6A6" opacity="0.7"/>
+                    <circle cx="40" cy="200" r="14" fill="#9CB6A6" opacity="0.7"/>
+                    <circle cx="430" cy="50" r="14" fill="#9CB6A6" opacity="0.7"/>
+                    <circle cx="440" cy="200" r="14" fill="#9CB6A6" opacity="0.7"/>
+                    <circle cx="50" cy="430" r="14" fill="#9CB6A6" opacity="0.7"/>
+                    <circle cx="430" cy="430" r="14" fill="#9CB6A6" opacity="0.7"/>
+
+                    <text x="240" y="470" text-anchor="middle" fill="#9CB6A6" font-family="JetBrains Mono" font-size="11" letter-spacing="1.5" font-weight="600">1 trip = 4 invites = 12 second-order reaches</text>
+                </svg>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ECONOMICS -->
+<section class="sec" id="economics">
+    <div class="c">
+        <div class="sec-head fi">
+            <span class="tag">The Math</span>
+            <h2>Why this is worth more than just <em>one</em> feature.</h2>
+            <p class="lead">Splits doesn't just retain users. It cuts CAC. Here's the simplified napkin math, with placeholder numbers I'd refine on Day 1.</p>
+        </div>
+
+        <div class="econ-grid fi">
+            <div class="econ-cell">
+                <div class="ec-step">Step 01</div>
+                <div class="ec-lbl">Average primary cardholder takes ~3 group trips per year</div>
+                <div class="ec-val">3<small>trips</small></div>
+                <div class="ec-sub">Estimated based on Indian leisure travel frequency for the 25-35 age cohort.</div>
+            </div>
+            <div class="econ-cell">
+                <div class="ec-step">Step 02</div>
+                <div class="ec-lbl">Each trip exposes ~3 non-Scapia friends to the platform</div>
+                <div class="ec-val">9<small>reaches/year</small></div>
+                <div class="ec-sub">3 trips × 3 friends. Each friend has to download the app to settle.</div>
+            </div>
+            <div class="econ-cell">
+                <div class="ec-step">Step 03</div>
+                <div class="ec-lbl">Conversion to Scapia cardholder within 60 days</div>
+                <div class="ec-val">~25<small>%</small></div>
+                <div class="ec-sub">Hypothetical, based on similar viral-loop fintech benchmarks.</div>
+            </div>
+            <div class="econ-cell hl">
+                <div class="ec-step">Net Result</div>
+                <div class="ec-lbl">Effective CAC for users acquired via Splits</div>
+                <div class="ec-val">~Rs 0<small></small></div>
+                <div class="ec-sub">Compared to Rs 1,500-3,000 paid CAC on credit-card acquisition channels. The wedge is enormous if even half this conversion holds.</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ITINERARY ROADMAP -->
+<section class="sec" style="background:var(--cm-l)" id="itinerary">
+    <div class="c">
+        <div class="sec-head fi">
+            <span class="tag">The Itinerary</span>
+            <h2>Four stops. Sixteen weeks. Each one a real launch.</h2>
+            <p class="lead">Don't bet the company on Phase 4. Each stop ships something users feel, in a small enough cohort that course-correction is cheap.</p>
+        </div>
+
+        <div class="itin fi">
+            <div class="itin-grid">
+                <div class="itin-stop">
+                    <div class="stamp-lbl start">Departure &middot; Wk 1-4</div>
+                    <h4>Splits Beta</h4>
+                    <p>Tap-to-split at POS. Manual group setup. Limited to 1,000 power users in Mumbai/Bangalore.</p>
+                    <ul>
+                        <li>Split prompt UI</li>
+                        <li>UPI settlement plumbing</li>
+                        <li>Manual group lists</li>
+                    </ul>
+                </div>
+                <div class="itin-stop">
+                    <div class="stamp-lbl">Layover &middot; Wk 5-8</div>
+                    <h4>Trip Auto-Detect</h4>
+                    <p>Geo + spend pattern triggers trip mode. Suggested groups based on past co-travelers. Open to all card users.</p>
+                    <ul>
+                        <li>Trip detection model</li>
+                        <li>Past-trip group suggestions</li>
+                        <li>In-app trip dashboard</li>
+                    </ul>
+                </div>
+                <div class="itin-stop">
+                    <div class="stamp-lbl">Connection &middot; Wk 9-12</div>
+                    <h4>Group Rewards</h4>
+                    <p>Scapia coins earned on shared transactions distribute to the whole group. Group leaderboard within Scapia community.</p>
+                    <ul>
+                        <li>Coin split logic</li>
+                        <li>Group rewards screen</li>
+                        <li>Notification triggers</li>
+                    </ul>
+                </div>
+                <div class="itin-stop">
+                    <div class="stamp-lbl end">Arrival &middot; Wk 13-16</div>
+                    <h4>Forex on Splits</h4>
+                    <p>International trips: shared expenses split in INR after live FX conversion. Single global flow, no fee guesswork.</p>
+                    <ul>
+                        <li>FX-aware split engine</li>
+                        <li>Multi-currency display</li>
+                        <li>Open to all markets</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- RISKS -->
+<section class="sec">
+    <div class="c">
+        <div class="sec-head fi">
+            <span class="tag">Honest Risks</span>
+            <h2>What can go wrong, and what to do about it.</h2>
+            <p class="lead">Six likely failure modes. Each paired with a real mitigation, not a hand-wave.</p>
+        </div>
+
+        <div class="risk-grid fi">
+            <div class="risk-card h">
+                <span class="risk-tag h">High Severity</span>
+                <h4>Splitwise inertia is real</h4>
+                <p>50M users have habituated muscle memory in Splitwise. Asking them to switch to Scapia for splits, even if it's better, is a real switching cost.</p>
+                <p class="mit"><b>Mitigation</b>Splits opens automatically on the card-holder's tap. The friend just clicks a link, no install required for the first interaction. Lower friction than asking them to switch tools.</p>
+            </div>
+            <div class="risk-card h">
+                <span class="risk-tag h">High Severity</span>
+                <h4>The group can't all be on Scapia</h4>
+                <p>If 2 of 4 friends don't have Scapia, splits feel half-finished. Friction doesn't disappear; it just shifts.</p>
+                <p class="mit"><b>Mitigation</b>Splits work without requiring all members to be cardholders. Settlement via UPI to non-Scapia members. The non-cardholder gets a smooth payment experience and a soft pitch for the card. Low pressure, high reach.</p>
+            </div>
+            <div class="risk-card m">
+                <span class="risk-tag m">Medium</span>
+                <h4>Split disputes get ugly</h4>
+                <p>"I didn't have the dessert." "I wasn't there for that round." Splits in real life have edge cases.</p>
+                <p class="mit"><b>Mitigation</b>Adjust-share UI at the group picker. Per-item assignment for restaurants. Quick "I wasn't there" toggle that re-balances the rest. Solve 90% of edge cases, accept the rest.</p>
+            </div>
+            <div class="risk-card m">
+                <span class="risk-tag m">Medium</span>
+                <h4>RBI / banking partner constraints</h4>
+                <p>Federal Bank and RBI have rules around what apps can do with payment data and pseudo-settlement. Some of this might require careful regulatory mapping.</p>
+                <p class="mit"><b>Mitigation</b>Settlement is just UPI under the hood. No new regulatory creature. Scapia's role is the orchestration UI. Worth confirming with compliance early, but no fundamental block.</p>
+            </div>
+            <div class="risk-card l">
+                <span class="risk-tag l">Low</span>
+                <h4>Niyo or Federal Bank's own app copies the model</h4>
+                <p>Other Indian travel-fintech could ship a similar feature within months.</p>
+                <p class="mit"><b>Mitigation</b>The moat is the social graph, not the feature. First-mover captures the group networks. After 50K+ groups are on Scapia, switching means rebuilding your travel social graph elsewhere. Not impossible, but real.</p>
+            </div>
+            <div class="risk-card l">
+                <span class="risk-tag l">Low</span>
+                <h4>Adoption is slow if travel volumes dip</h4>
+                <p>Splits scales with trips. A travel slowdown stalls the network effect.</p>
+                <p class="mit"><b>Mitigation</b>Splits also work for non-trip group spend (dinners, weekend plans, recurring groups). The trip case is the wedge, but the use case is universal. Falls back gracefully to "everyday splits" if trip volumes dip.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<div class="cta">
+    <h2>Let me build<br>the <em>first</em> split.</h2>
+    <p>I'd love to intern at Scapia on product/strategy. First task: replace every assumption in this memo with your real numbers, then ship Splits MVP in 4 weeks. Talk to me.</p>
+    <a href="mailto:gauravmankele.iitb@gmail.com" class="cta-btn">gauravmankele.iitb@gmail.com</a>
+</div>
+
+<footer>
+    <b>GAURAV MANKELE</b> &middot; <span>+91 7007816616</span> &middot; IIT BOMBAY '27 &middot; APRIL 2026
+</footer>
+
+<script>
+const o=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('v')})},{threshold:.08});
+document.querySelectorAll('.fi').forEach(el=>o.observe(el));
+</script>
+</body>
+</html>

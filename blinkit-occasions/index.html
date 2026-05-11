@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blinkit Occasions | Product Feature Proposal</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <style>
+        @font-face { font-family:'Gilroy'; font-weight:300; src:local('Gilroy-Light'),url('https://fonts.cdnfonts.com/s/16219/Gilroy-Light.woff') format('woff'); }
+        @font-face { font-family:'Gilroy'; font-weight:400; src:local('Gilroy-Regular'),url('https://fonts.cdnfonts.com/s/16219/Gilroy-Regular.woff') format('woff'); }
+        @font-face { font-family:'Gilroy'; font-weight:500; src:local('Gilroy-Medium'),url('https://fonts.cdnfonts.com/s/16219/Gilroy-Medium.woff') format('woff'); }
+        @font-face { font-family:'Gilroy'; font-weight:700; src:local('Gilroy-Bold'),url('https://fonts.cdnfonts.com/s/16219/Gilroy-Bold.woff') format('woff'); }
+        @font-face { font-family:'Gilroy'; font-weight:900; src:local('Gilroy-Heavy'),url('https://fonts.cdnfonts.com/s/16219/Gilroy-Heavy.woff') format('woff'); }
+
+        :root {
+            --y: #FDE74C; --yd: #E8B800; --yp: #FFFCE8;
+            --g: #0C831F; --gl: #E8F5E9; --gd: #06600F;
+            --d: #0F1111; --w: #FFFFFF;
+            --g50: #FAFAFA; --g100: #F0F0F0; --g200: #D9D9D9; --g400: #999; --g500: #6B6B6B; --g700: #333;
+        }
+        *{margin:0;padding:0;box-sizing:border-box}
+        html{scroll-behavior:smooth}
+        body{font-family:'Gilroy',-apple-system,sans-serif;background:var(--w);color:var(--d);line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+
+        /* NAV */
+        nav{position:fixed;top:0;width:100%;background:var(--y);z-index:100;height:52px;display:flex;align-items:center;padding:0 24px}
+        .ni{max-width:1080px;width:100%;margin:0 auto;display:flex;align-items:center;justify-content:space-between}
+        .nl{font-weight:900;font-size:20px;color:var(--d)}.nl span{color:var(--g)}
+        .nk{display:flex;gap:6px;list-style:none}
+        .nk a{text-decoration:none;color:var(--d);font-size:12px;font-weight:700;padding:5px 12px;border-radius:20px;transition:background .15s;opacity:.7}
+        .nk a:hover{opacity:1;background:rgba(0,0,0,.06)}
+
+        /* HERO */
+        .hero{background:var(--y);padding:116px 24px 72px;text-align:center;position:relative}
+        .hero::after{content:'';position:absolute;bottom:-1px;left:0;right:0;height:40px;background:var(--w);border-radius:40px 40px 0 0}
+        .badge{display:inline-flex;align-items:center;gap:6px;background:var(--g);color:var(--w);font-size:10px;font-weight:800;padding:5px 14px;border-radius:20px;margin-bottom:20px;letter-spacing:1px}
+        .badge::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--y)}
+        .hero h1{font-size:clamp(42px,6vw,68px);font-weight:900;line-height:1;color:var(--d);margin-bottom:14px;letter-spacing:-2px}
+        .hero h1 em{font-style:normal;color:var(--g)}
+        .hero .sub{font-size:16px;color:var(--g700);max-width:500px;margin:0 auto 24px;line-height:1.65;font-weight:400}
+        .hero .by{font-size:12px;color:var(--g500);font-weight:500}
+        .hero .by b{color:var(--d);font-weight:700}
+
+        /* CONTAINERS */
+        .c{max-width:980px;margin:0 auto;padding:0 24px}
+        .sec{padding:72px 0}
+        .tag{display:inline-block;font-size:10px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--g);margin-bottom:12px}
+        .sec h2{font-size:28px;font-weight:900;line-height:1.15;letter-spacing:-.3px;margin-bottom:6px}
+        .sec .d{color:var(--g500);font-size:14px;margin-bottom:32px;max-width:540px;font-weight:400;line-height:1.6}
+
+        /* ========== OPPORTUNITY (replaced vague yellow boxes) ========== */
+
+        /* Blinkit data strip */
+        .data-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--g100);border-radius:16px;overflow:hidden;margin-bottom:40px}
+        .data-cell{background:var(--w);padding:24px 16px;text-align:center}
+        .data-cell .val{font-size:28px;font-weight:900;color:var(--d);letter-spacing:-1px;line-height:1}
+        .data-cell .val span{color:var(--g);font-size:14px;font-weight:700;display:block;margin-top:2px}
+        .data-cell .lbl{font-size:11px;color:var(--g500);margin-top:8px;line-height:1.4;font-weight:400}
+        .data-cell .src{font-size:9px;color:var(--g200);margin-top:4px;font-weight:500}
+
+        /* User story timeline (replaces yellow callout box) */
+        .story{display:grid;grid-template-columns:200px 1fr;gap:0;margin-bottom:40px;border-radius:16px;overflow:hidden;border:1.5px solid var(--g100)}
+        .story-left{background:var(--d);color:var(--w);padding:32px 24px;display:flex;flex-direction:column;justify-content:center}
+        .story-left .sl-tag{font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--y);margin-bottom:8px}
+        .story-left .sl-title{font-size:18px;font-weight:900;line-height:1.2;margin-bottom:8px}
+        .story-left .sl-sub{font-size:11px;color:var(--g400);line-height:1.5}
+        .story-right{padding:28px 32px;background:var(--w)}
+        .story-right .timeline{position:relative;padding-left:28px}
+        .story-right .timeline::before{content:'';position:absolute;left:6px;top:8px;bottom:8px;width:2px;background:var(--g100)}
+        .tl-step{position:relative;padding:8px 0;font-size:13px;color:var(--g500);line-height:1.6}
+        .tl-step::before{content:'';position:absolute;left:-22px;top:14px;width:10px;height:10px;border-radius:50%;background:var(--g100);border:2px solid var(--w);z-index:1}
+        .tl-step.bad::before{background:#E53935}
+        .tl-step.good::before{background:var(--g)}
+        .tl-step b{color:var(--d);font-weight:700}
+        .tl-step .time{display:inline-block;background:var(--g50);color:var(--g500);font-size:10px;font-weight:700;padding:2px 8px;border-radius:4px;margin-right:6px}
+
+        /* Strategic case block (replaces second yellow callout) */
+        .insight-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:0}
+        .insight{padding:20px;border-radius:14px;background:var(--g50);border:1.5px solid var(--g100)}
+        .insight .i-icon{font-size:20px;margin-bottom:10px}
+        .insight h4{font-size:13px;font-weight:800;margin-bottom:4px;color:var(--d)}
+        .insight p{font-size:12px;color:var(--g500);line-height:1.55}
+
+        /* ========== PERSONAS ========== */
+        .p-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+        .p-card{border-radius:16px;overflow:hidden;border:1.5px solid var(--g100);transition:border-color .15s}
+        .p-card:hover{border-color:var(--g)}
+        .p-header{padding:20px 20px 14px;background:var(--g50);display:flex;align-items:center;gap:12px;border-bottom:1.5px solid var(--g100)}
+        .p-av{width:42px;height:42px;border-radius:50%;background:var(--y);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+        .p-nm{font-weight:800;font-size:14px}.p-rl{font-size:11px;color:var(--g500)}
+        .p-body{padding:16px 20px}
+        .p-bio{font-size:12px;color:var(--g500);margin-bottom:12px;line-height:1.5}
+        .p-pain{list-style:none}
+        .p-pain li{font-size:12px;color:var(--g700);padding:8px 0;border-top:1px solid var(--g100);display:flex;gap:8px;align-items:flex-start;line-height:1.45}
+        .p-pain li:first-child{border-top:none;padding-top:0}
+        .p-x{color:#E53935;font-size:13px;font-weight:800;flex-shrink:0;margin-top:0}
+        .p-pain li em{font-style:normal;background:var(--yp);color:#8A6D00;font-size:11px;padding:1px 6px;border-radius:4px;font-weight:600}
+
+        /* ========== SOLUTION ========== */
+        .sol-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+        .sol{padding:22px;border-radius:14px;position:relative;overflow:hidden;background:var(--w);border:1.5px solid var(--g100);transition:border-color .15s}
+        .sol:hover{border-color:var(--g)}
+        .sol .sn{width:28px;height:28px;border-radius:50%;background:var(--g);color:var(--w);font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+        .sol h3{font-size:14px;font-weight:800;margin-bottom:6px}
+        .sol p{font-size:12px;color:var(--g500);line-height:1.55}
+
+        /* ========== SCREENS ========== */
+        .scr-sec{background:var(--d);padding:80px 24px;position:relative;overflow:hidden}
+        .scr-sec::before,.scr-sec::after{content:'';position:absolute;left:0;right:0;height:40px;background:var(--w)}
+        .scr-sec::before{top:-1px;border-radius:0 0 40px 40px}
+        .scr-sec::after{bottom:-1px;border-radius:40px 40px 0 0}
+        .scr-sec .tag{color:var(--y)}
+        .scr-sec h2{color:var(--w)}
+        .scr-sec .d{color:#777}
+        .ph-row{display:flex;gap:24px;justify-content:center;flex-wrap:wrap;margin-top:36px}
+        .ph{width:240px;flex-shrink:0}
+        .ph-fr{background:#1a1a1a;border-radius:30px;padding:8px;border:2.5px solid #2a2a2a;box-shadow:0 24px 64px rgba(0,0,0,.5)}
+        .ph-notch{width:70px;height:5px;background:#2a2a2a;border-radius:4px;margin:2px auto 5px}
+        .ph-sc{background:var(--w);border-radius:22px;overflow:hidden;min-height:430px}
+        .ab{background:var(--y);padding:12px 14px 8px;display:flex;justify-content:space-between;align-items:center}
+        .ab .at{font-weight:900;font-size:14px;color:var(--d)}
+        .ab .bk{font-size:16px;color:var(--d);font-weight:700}
+        .ds{background:var(--g);color:var(--w);text-align:center;padding:3px;font-size:9px;font-weight:700;letter-spacing:.3px}
+        .sb{padding:12px}
+        .sb .st{font-size:12px;font-weight:800;color:var(--d);margin-bottom:7px}
+        .cr{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:12px}
+        .ch{padding:4px 10px;border-radius:16px;font-size:10px;font-weight:700;background:var(--g50);color:var(--g700);border:1px solid var(--g200);white-space:nowrap}
+        .ch.on{background:var(--g);color:var(--w);border-color:var(--g)}
+        .ch.yl{background:var(--yp);color:#7A6000;border-color:var(--yd)}
+        .mr{display:flex;align-items:center;gap:9px;padding:8px 0;border-bottom:1px solid var(--g100)}
+        .mr:last-child{border-bottom:none}
+        .mi{width:38px;height:38px;border-radius:8px;background:var(--g50);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;border:1px solid var(--g100)}
+        .mf{flex:1}.mn{font-size:11px;font-weight:700;color:var(--d)}.mp{font-size:9.5px;color:var(--g500)}
+        .mb{background:var(--g);color:var(--w);border:none;border-radius:5px;padding:4px 10px;font-size:10px;font-weight:800;font-family:inherit}
+        .mb.ol{background:transparent;border:1.5px solid var(--g);color:var(--g)}
+        .gb{background:var(--g);border-radius:8px;padding:12px;color:var(--w);margin-bottom:12px}
+        .gb .gt{font-size:12px;font-weight:800}.gb .gs{font-size:9px;opacity:.8;margin-top:2px}
+        .yb{background:var(--y);border-radius:8px;padding:10px 12px;margin-bottom:12px}
+        .yb .yt{font-size:11px;font-weight:800;color:var(--d)}.yb .ys{font-size:9px;color:var(--g500);margin-top:1px}
+        .sv{background:var(--gl);border-radius:8px;padding:8px;text-align:center;margin-top:10px}
+        .sv .s1{font-size:11px;font-weight:800;color:var(--g)}.sv .s2{font-size:8.5px;color:var(--g500)}
+        .ob{margin-top:10px;background:var(--g);color:var(--w);border-radius:12px;padding:12px;text-align:center;font-size:13px;font-weight:800}
+        .osr{display:flex;justify-content:space-between;font-size:11px;padding:5px 0;border-bottom:1px solid var(--g100);color:var(--g500)}
+        .osr.gr{color:var(--g)}.osr.tot{font-weight:800;font-size:13px;color:var(--d);border-bottom:none;padding-top:7px}
+        .ph-cap{text-align:center;margin-top:12px;font-size:11px;font-weight:700;color:#555}
+
+        /* ========== FEATURES ========== */
+        .f-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+        .f-card{padding:22px;border-radius:14px;border:1.5px solid var(--g100);transition:border-color .15s, transform .15s}
+        .f-card:hover{border-color:var(--y);transform:translateY(-2px)}
+        .f-ico{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:12px}
+        .f-ico.fy{background:var(--yp)}.f-ico.fg{background:var(--gl)}
+        .f-card h3{font-size:14px;font-weight:800;margin-bottom:5px}
+        .f-card p{font-size:12px;color:var(--g500);line-height:1.55}
+
+        /* ========== METRICS ========== */
+        .m-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}
+        .m-card{padding:22px;border-radius:14px;background:var(--g50);position:relative;overflow:hidden}
+        .m-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--g)}
+        .m-lbl{font-size:10px;font-weight:700;color:var(--g500);text-transform:uppercase;letter-spacing:.5px}
+        .m-val{font-size:26px;font-weight:900;color:var(--g);letter-spacing:-.5px;margin:6px 0 4px;line-height:1}
+        .m-note{font-size:11px;color:var(--g500);line-height:1.4}
+        .ns{background:var(--g);border-radius:16px;padding:28px 32px;color:var(--w);display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center}
+        .ns-left{text-align:center}
+        .ns-left .ns-icon{font-size:36px;margin-bottom:4px}
+        .ns-left .ns-tag{font-size:9px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--y)}
+        .ns p{font-size:13px;line-height:1.65;opacity:.92}
+        .ns strong{color:var(--y)}
+
+        /* ========== ROADMAP ========== */
+        .rm-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+        .rm{border-radius:14px;border:1.5px solid var(--g100);overflow:hidden}
+        .rm-top{background:var(--g);padding:12px 16px;color:var(--w)}
+        .rm-top .rm-ph{font-size:9px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--y)}
+        .rm-top h3{font-size:13px;font-weight:800;margin-top:2px}
+        .rm-body{padding:14px 16px}
+        .rm-body ul{list-style:none;font-size:11.5px;color:var(--g500)}
+        .rm-body ul li{padding:3px 0;padding-left:12px;position:relative;line-height:1.45}
+        .rm-body ul li::before{content:'';width:4px;height:4px;border-radius:50%;background:var(--yd);position:absolute;left:0;top:7px}
+
+        /* ========== RISKS ========== */
+        .risk-tbl{width:100%;border-collapse:separate;border-spacing:0;border-radius:14px;overflow:hidden;border:1.5px solid var(--g100)}
+        .risk-tbl th{background:var(--d);padding:12px 16px;text-align:left;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:var(--g400)}
+        .risk-tbl td{padding:14px 16px;font-size:12px;color:var(--g500);border-bottom:1px solid var(--g100);vertical-align:top;line-height:1.5}
+        .risk-tbl tr:last-child td{border-bottom:none}
+        .risk-tbl td strong{color:var(--d)}
+        .tg{padding:3px 10px;border-radius:20px;font-size:10px;font-weight:700;white-space:nowrap}
+        .tg.h{background:#FEE;color:#C62828}.tg.m{background:#FFF3E0;color:#E65100}.tg.l{background:var(--gl);color:var(--g)}
+
+        /* ========== STRATEGY ========== */
+        .st-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+        .st-card{padding:24px;border-radius:14px;background:var(--d);color:var(--w);position:relative;overflow:hidden}
+        .st-card::before{content:'';position:absolute;top:0;left:0;width:4px;height:100%;background:var(--y)}
+        .st-card h3{font-size:14px;font-weight:800;margin-bottom:6px;padding-left:12px}
+        .st-card p{font-size:12px;color:var(--g400);line-height:1.6;padding-left:12px}
+
+        /* ========== CTA ========== */
+        .cta{background:var(--y);padding:80px 24px;text-align:center;position:relative}
+        .cta::before{content:'';position:absolute;top:-1px;left:0;right:0;height:40px;background:var(--w);border-radius:0 0 40px 40px}
+        .cta h2{font-size:30px;font-weight:900;letter-spacing:-.5px;margin-bottom:8px}
+        .cta p{color:var(--g700);font-size:14px;margin-bottom:24px;font-weight:400}
+        .cta-btn{display:inline-block;background:var(--g);color:var(--w);padding:14px 36px;border-radius:12px;text-decoration:none;font-weight:800;font-size:14px;box-shadow:0 4px 16px rgba(12,131,31,.3);transition:transform .15s}
+        .cta-btn:hover{transform:translateY(-2px)}
+
+        footer{background:var(--d);color:#555;text-align:center;padding:24px;font-size:11px}
+
+        /* CHARTS */
+        .ch-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:32px}
+        .ch-card{background:var(--w);border:1px solid var(--g200);border-radius:14px;padding:22px 22px 18px;transition:border-color .2s,box-shadow .2s}
+        .ch-card:hover{border-color:var(--yd);box-shadow:0 4px 18px rgba(0,0,0,.05)}
+        .ch-h{font-size:14px;font-weight:900;color:var(--d);margin-bottom:4px;letter-spacing:-.01em}
+        .ch-s{font-size:11px;color:var(--g500);line-height:1.5;margin-bottom:14px;min-height:32px}
+        .ch-box{position:relative;height:240px}
+        @media(max-width:760px){.ch-grid{grid-template-columns:1fr}.ch-box{height:220px}}
+
+        .div{border:none;border-top:1.5px solid var(--g100);margin:0}
+
+        /* RESPONSIVE */
+        @media(max-width:768px){
+            .data-strip{grid-template-columns:repeat(2,1fr)}
+            .story{grid-template-columns:1fr}
+            .insight-row,.f-grid{grid-template-columns:1fr}
+            .p-grid,.sol-grid,.m-grid,.rm-grid{grid-template-columns:1fr 1fr}
+            .ph-row{flex-direction:column;align-items:center}
+            .st-grid{grid-template-columns:1fr}
+            .nk{display:none}
+            .hero h1{font-size:38px}
+            .ns{grid-template-columns:1fr}
+        }
+        @media(max-width:480px){
+            .data-strip,.p-grid,.sol-grid,.m-grid,.rm-grid{grid-template-columns:1fr}
+        }
+
+        .fi{opacity:0;transform:translateY(20px);transition:opacity .5s,transform .5s}.fi.v{opacity:1;transform:none}
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="ni">
+        <div class="nl">blinkit<span>.</span></div>
+        <ul class="nk">
+            <li><a href="#problem">Problem</a></li>
+            <li><a href="#data">Data</a></li>
+            <li><a href="#personas">Users</a></li>
+            <li><a href="#solution">Solution</a></li>
+            <li><a href="#screens">Screens</a></li>
+            <li><a href="#metrics">Metrics</a></li>
+            <li><a href="#roadmap">Roadmap</a></li>
+        </ul>
+    </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+    <div class="badge">PRODUCT FEATURE PROPOSAL</div>
+    <h1>Blinkit<br><em>Occasions</em></h1>
+    <p class="sub">Every celebration, delivered in 10 minutes. Turn party planning from 15 searches into a single tap.</p>
+    <p class="by">By <b>Gaurav</b> &middot; Product & Strategy Intern Application &middot; April 2026</p>
+</div>
+
+<!-- ========== OPPORTUNITY ========== -->
+<section class="sec" id="problem">
+    <div class="c fi">
+        <div class="tag">The Opportunity</div>
+        <h2>Blinkit has the supply and the speed.<br>It's missing the shopping intent.</h2>
+        <p class="d">When someone hosts a birthday, a puja, or a house party, they spend across 6-8 categories in a single session. Blinkit already stocks all of it. But there's no way to shop by occasion.</p>
+
+        <!-- Real data strip -->
+        <div class="data-strip">
+            <div class="data-cell">
+                <div class="val">Rs 707</div>
+                <div class="lbl">Current avg AOV. Occasion orders could realistically be Rs 1,500-2,500</div>
+                <div class="src">Q3 FY25 Earnings</div>
+            </div>
+            <div class="data-cell">
+                <div class="val">1.06 Cr</div>
+                <div class="lbl">Monthly transacting users, nearly 2x from last year</div>
+                <div class="src">Q3 FY25 Earnings</div>
+            </div>
+            <div class="data-cell">
+                <div class="val">7,000+</div>
+                <div class="lbl">SKUs per dark store. Decorations, gifts already in inventory but low visibility</div>
+                <div class="src">Blinkit Operations</div>
+            </div>
+            <div class="data-cell">
+                <div class="val">Rs 55</div>
+                <div class="lbl">Avg delivery cost/order (down 14% YoY). Bigger baskets dilute this per item</div>
+                <div class="src">Q3 FY25 Earnings</div>
+            </div>
+        </div>
+
+        <!-- User story as timeline (not a vague box) -->
+        <div class="story">
+            <div class="story-left">
+                <div class="sl-tag">Real Test</div>
+                <div class="sl-title">I tried ordering for a birthday on Blinkit.</div>
+                <div class="sl-sub">Recorded every step, tap, and search to understand the pain firsthand.</div>
+            </div>
+            <div class="story-right">
+                <div class="timeline">
+                    <div class="tl-step good"><span class="time">0:00</span> Searched <b>"birthday cake"</b> and found one in 3 seconds. Great start.</div>
+                    <div class="tl-step"><span class="time">0:45</span> Needed balloons. Searched "balloons." Found them under Party Supplies.</div>
+                    <div class="tl-step"><span class="time">3:20</span> Searched "candles", "paper plates", "paper cups" one by one. <b>3 separate searches.</b></div>
+                    <div class="tl-step"><span class="time">8:10</span> Browsed Snacks category for chips and juice. Added 4 items manually.</div>
+                    <div class="tl-step"><span class="time">14:30</span> Searched "return gifts." Nothing relevant. Browsed Toys. Found options after scrolling.</div>
+                    <div class="tl-step bad"><span class="time">22:00</span> Placed order. <b>11 searches, 6 categories, 22 minutes.</b></div>
+                    <div class="tl-step bad"><span class="time">62:00</span> Realized I forgot napkins and a banner. <b>Placed a second order.</b> Two deliveries.</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Why now as structured insights (not a yellow blob) -->
+        <div class="insight-row">
+            <div class="insight">
+                <div class="i-icon">&#127793;</div>
+                <h4>Non-grocery is the stated priority</h4>
+                <p>Blinkit's earnings calls keep emphasizing non-grocery as the next growth lever. Higher margins, impulse demand. But discovery is weak for decorations, gifts, and tableware.</p>
+            </div>
+            <div class="insight">
+                <div class="i-icon">&#128269;</div>
+                <h4>Nobody searches "metallic balloon pack"</h4>
+                <p>You need a reason to browse those aisles. An occasion is that reason. Birthday, Diwali, house party: these are the triggers that pull users into non-grocery categories naturally.</p>
+            </div>
+            <div class="insight">
+                <div class="i-icon">&#127959;</div>
+                <h4>Infrastructure already exists</h4>
+                <p>Dark stores stock the items. Fleet delivers them. This is a product and merchandising problem, not a capex problem. No new stores, no new riders needed.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<hr class="div">
+
+<!-- ========== BY THE NUMBERS ========== -->
+<section class="sec" id="data">
+    <div class="c fi">
+        <div class="tag">By the Numbers</div>
+        <h2>What the economics look like</h2>
+        <p class="d">Four views of the data: what occasion AOV could be, how delivery cost dilutes with bigger baskets, the GMV upside at different adoption rates, and what a typical birthday bundle actually contains.</p>
+
+        <div class="ch-grid">
+            <div class="ch-card">
+                <div class="ch-h">AOV by Occasion Type</div>
+                <div class="ch-s">Platform avg (Rs 707) vs estimated bundle sizes. Based on manual carts I built for each occasion.</div>
+                <div class="ch-box"><canvas id="c1"></canvas></div>
+            </div>
+            <div class="ch-card">
+                <div class="ch-h">Delivery Cost per Item</div>
+                <div class="ch-s">Rider cost is ~Rs 55 whether the basket has 3 items or 15. Per-item cost collapses as basket grows.</div>
+                <div class="ch-box"><canvas id="c2"></canvas></div>
+            </div>
+            <div class="ch-card">
+                <div class="ch-h">GMV Upside Scenarios</div>
+                <div class="ch-s">Quarterly GMV if 1-3% of ~11 Cr orders become Occasion orders at 2.5x current AOV. Everything to the right of the dashed line is incremental.</div>
+                <div class="ch-box"><canvas id="c3"></canvas></div>
+            </div>
+            <div class="ch-card">
+                <div class="ch-h">Birthday Bundle Mix</div>
+                <div class="ch-s">Category split in a typical birthday-for-10 cart. Non-grocery categories (decor, tableware, gifts) are 55% of basket value.</div>
+                <div class="ch-box"><canvas id="c4"></canvas></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<hr class="div">
+
+<!-- ========== PERSONAS ========== -->
+<section class="sec" id="personas">
+    <div class="c fi">
+        <div class="tag">User Personas</div>
+        <h2>Who are we building for?</h2>
+        <p class="d">Built from 100+ Blinkit app reviews, Reddit threads, and conversations with 6 people in my network who use quick commerce weekly.</p>
+
+        <div class="p-grid">
+            <div class="p-card">
+                <div class="p-header">
+                    <div class="p-av">&#128105;</div>
+                    <div><div class="p-nm">Priya, 32</div><div class="p-rl">Working mom, Gurugram</div></div>
+                </div>
+                <div class="p-body">
+                    <div class="p-bio">Hosts 2-3 kids' parties a year. Time-starved. Orders groceries on Blinkit almost daily.</div>
+                    <ul class="p-pain">
+                        <li><span class="p-x">&#10005;</span> <em>Quote</em> "I spent 20 minutes just searching and adding items for my son's party"</li>
+                        <li><span class="p-x">&#10005;</span> Placed 2 orders because she forgot paper cups and a banner</li>
+                        <li><span class="p-x">&#10005;</span> Asked her husband to add items but had to dictate them over call</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="p-card">
+                <div class="p-header">
+                    <div class="p-av">&#128104;</div>
+                    <div><div class="p-nm">Arjun, 26</div><div class="p-rl">Flatmate, Bengaluru</div></div>
+                </div>
+                <div class="p-body">
+                    <div class="p-bio">Hosts IPL watch parties and game nights. Decides to order 30 minutes before people show up.</div>
+                    <ul class="p-pain">
+                        <li><span class="p-x">&#10005;</span> <em>Quote</em> "I don't even know what all you need for a proper house party"</li>
+                        <li><span class="p-x">&#10005;</span> Ends up ordering just chips and drinks because search is too slow</li>
+                        <li><span class="p-x">&#10005;</span> Wants to split the bill but has to screenshot the order and do UPI math</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="p-card">
+                <div class="p-header">
+                    <div class="p-av">&#128117;</div>
+                    <div><div class="p-nm">Sunita, 55</div><div class="p-rl">Homemaker, Delhi</div></div>
+                </div>
+                <div class="p-body">
+                    <div class="p-bio">Hosts puja and family dinners. Her daughter installed Blinkit for her last Diwali.</div>
+                    <ul class="p-pain">
+                        <li><span class="p-x">&#10005;</span> Doesn't know what to type in search. Browses categories endlessly</li>
+                        <li><span class="p-x">&#10005;</span> Buys the exact same puja items every Navratri but rebuilds the cart from scratch</li>
+                        <li><span class="p-x">&#10005;</span> <em>Quote</em> "I need ghee, wicks, flowers, agarbatti, camphor... I always forget something"</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<hr class="div">
+
+<!-- ========== SOLUTION ========== -->
+<section class="sec" id="solution">
+    <div class="c fi">
+        <div class="tag">The Solution</div>
+        <h2>Blinkit Occasions</h2>
+        <p class="d">A new surface inside the app that transforms occasion shopping from 15 searches into one tap.</p>
+
+        <div class="sol-grid">
+            <div class="sol">
+                <div class="sn">1</div>
+                <h3>Pick Occasion</h3>
+                <p>Home screen shows contextual suggestions: upcoming festivals, trending events, personal dates. Tap an occasion or create a custom one.</p>
+            </div>
+            <div class="sol">
+                <div class="sn">2</div>
+                <h3>Smart Bundle</h3>
+                <p>Based on occasion type, guest count, and budget tier (value / standard / premium), the system generates a complete item bundle across all categories.</p>
+            </div>
+            <div class="sol">
+                <div class="sn">3</div>
+                <h3>Customize</h3>
+                <p>Swap items, adjust quantities, share the list with others via link. A running total and delivery ETA update live as you edit.</p>
+            </div>
+            <div class="sol">
+                <div class="sn">4</div>
+                <h3>One-Tap Order</h3>
+                <p>Bundle discount applied automatically. "Forgot Something?" surfaces commonly paired items. Reorder past occasion lists with one tap.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== SCREENS ========== -->
+<div class="scr-sec" id="screens">
+    <div class="c fi">
+        <div class="tag">Product Screens</div>
+        <h2>How it looks in the app</h2>
+        <p class="d">Three key screens that form the Occasions user flow.</p>
+
+        <div class="ph-row">
+            <!-- Screen 1 -->
+            <div>
+                <div class="ph"><div class="ph-fr"><div class="ph-notch"></div><div class="ph-sc">
+                    <div class="ab"><span class="at">blinkit</span><span style="font-size:14px">&#128269;</span></div>
+                    <div class="ds">Delivery in 10 minutes</div>
+                    <div class="sb">
+                        <div class="gb"><div class="gt">&#127881; Occasions</div><div class="gs">Plan your next celebration in 60 seconds</div></div>
+                        <div class="st">Trending Now</div>
+                        <div class="cr">
+                            <span class="ch on">&#127874; Birthday</span>
+                            <span class="ch">&#127951; IPL Night</span>
+                            <span class="ch">&#128338; Puja</span>
+                            <span class="ch">&#127858; Dinner</span>
+                        </div>
+                        <div class="st" style="margin-top:12px">Upcoming for You</div>
+                        <div class="mr"><div class="mi">&#127874;</div><div class="mf"><div class="mn">Aarav's Birthday</div><div class="mp">Apr 22 | Reorder last year's list?</div></div><button class="mb">View</button></div>
+                        <div class="mr"><div class="mi">&#128338;</div><div class="mf"><div class="mn">Navratri Puja</div><div class="mp">Apr 26 | Complete essentials kit</div></div><button class="mb">View</button></div>
+                        <div class="mr"><div class="mi" style="background:var(--yp)">&#10010;</div><div class="mf"><div class="mn">Create New Occasion</div><div class="mp">Custom event or gathering</div></div><button class="mb ol">New</button></div>
+                    </div>
+                </div></div></div>
+                <div class="ph-cap">Home / Discovery</div>
+            </div>
+
+            <!-- Screen 2 -->
+            <div>
+                <div class="ph"><div class="ph-fr"><div class="ph-notch"></div><div class="ph-sc">
+                    <div class="ab"><span class="bk">&larr;</span><span class="at">Birthday Party</span><span style="font-size:14px">&#9998;</span></div>
+                    <div class="ds">Bundle ready | 14 items</div>
+                    <div class="sb">
+                        <div class="cr"><span class="ch yl">10 Guests</span><span class="ch on" style="font-size:9px">Standard</span></div>
+                        <div class="st">Your Bundle</div>
+                        <div class="mr"><div class="mi">&#127874;</div><div class="mf"><div class="mn">Chocolate Truffle Cake 1kg</div><div class="mp">Rs 599</div></div><button class="mb">1</button></div>
+                        <div class="mr"><div class="mi">&#127880;</div><div class="mf"><div class="mn">Party Balloons (25 pack)</div><div class="mp">Rs 149</div></div><button class="mb">1</button></div>
+                        <div class="mr"><div class="mi">&#127863;</div><div class="mf"><div class="mn">Frooti Mango 200ml x 10</div><div class="mp">Rs 120</div></div><button class="mb">1</button></div>
+                        <div class="mr"><div class="mi">&#127871;</div><div class="mf"><div class="mn">Lays Chips Assorted x 5</div><div class="mp">Rs 150</div></div><button class="mb">1</button></div>
+                        <div class="sv"><div class="s1">Bundle Discount: Save Rs 187</div><div class="s2">vs buying items individually</div></div>
+                    </div>
+                </div></div></div>
+                <div class="ph-cap">Bundle Builder</div>
+            </div>
+
+            <!-- Screen 3 -->
+            <div>
+                <div class="ph"><div class="ph-fr"><div class="ph-notch"></div><div class="ph-sc">
+                    <div class="ab"><span class="bk">&larr;</span><span class="at">Review Order</span><span></span></div>
+                    <div class="ds">Delivering in 12 minutes</div>
+                    <div class="sb">
+                        <div class="yb"><div class="yt">&#128279; Share List with Flatmates</div><div class="ys">Let others add items before you order</div></div>
+                        <div class="st">Order Summary</div>
+                        <div class="osr"><span>14 items</span><span>Rs 2,340</span></div>
+                        <div class="osr gr"><span>Bundle Discount</span><span>-Rs 187</span></div>
+                        <div class="osr"><span>Delivery</span><span style="color:var(--g);font-weight:700">FREE</span></div>
+                        <div class="osr tot"><span>Total</span><span>Rs 2,153</span></div>
+                        <div class="ob">Place Order &middot; 12 min delivery</div>
+                        <div class="st" style="margin-top:14px">Forgot Something?</div>
+                        <div class="cr"><span class="ch">Candles</span><span class="ch">Paper Cups</span><span class="ch">Return Gifts</span><span class="ch">Napkins</span></div>
+                    </div>
+                </div></div></div>
+                <div class="ph-cap">Share + Checkout</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ========== FEATURES ========== -->
+<section class="sec">
+    <div class="c fi">
+        <div class="tag">Feature Breakdown</div>
+        <h2>What makes Occasions different</h2>
+        <p class="d">Six capabilities that set this apart from a simple "collections" page.</p>
+
+        <div class="f-grid">
+            <div class="f-card"><div class="f-ico fg">&#128300;</div><h3>Smart Quantity Scaling</h3><p>Tell us the guest count and budget tier. The system adjusts every item's quantity automatically. 10 guests? That's 10 juice boxes, 2 chip packs, 1 kg cake.</p></div>
+            <div class="f-card"><div class="f-ico fy">&#128279;</div><h3>Shareable Lists</h3><p>Generate a link. Send it to your flatmate, spouse, or group chat. Others can add items, suggest swaps, or just view. Collaborative cart without shared logins.</p></div>
+            <div class="f-card"><div class="f-ico fg">&#128197;</div><h3>Occasion Memory</h3><p>Blinkit remembers you hosted Diwali puja last year. As the date approaches, it nudges: "Reorder your Diwali essentials?" One tap to reload, updated with current prices.</p></div>
+            <div class="f-card"><div class="f-ico fy">&#127873;</div><h3>Bundle Discounts</h3><p>5-10% off when ordering through Occasions vs individual items. Funded by higher AOV economics: delivery cost per item drops sharply with larger baskets.</p></div>
+            <div class="f-card"><div class="f-ico fg">&#127793;</div><h3>Contextual Suggestions</h3><p>Before checkout, show items commonly bought together with your bundle but not yet added. Surface napkins and tablecloths before delivery, not after.</p></div>
+            <div class="f-card"><div class="f-ico fy">&#128200;</div><h3>Cultural Calendar</h3><p>Built-in calendar of Indian festivals, school events, and seasonal occasions. Auto-promotes relevant bundles: Holi colors in March, diyas before Diwali.</p></div>
+        </div>
+    </div>
+</section>
+
+<hr class="div">
+
+<!-- ========== METRICS ========== -->
+<section class="sec" id="metrics">
+    <div class="c fi">
+        <div class="tag">Success Metrics</div>
+        <h2>How I'd measure if this is working</h2>
+        <p class="d">Keeping it simple. These are the signals I'd watch in the first 8 weeks of an MVP.</p>
+
+        <div class="m-grid">
+            <div class="m-card"><div class="m-lbl">AOV per Occasion</div><div class="m-val">Rs 1,500+</div><div class="m-note">Current platform avg is Rs 707. A birthday for 10 should land between Rs 1,500-2,500 based on a manual cart I built.</div></div>
+            <div class="m-card"><div class="m-lbl">Non-grocery Lift</div><div class="m-val">Track it</div><div class="m-note">Are users adding decorations, tableware, and gifts they wouldn't have searched for otherwise? Compare vs control group.</div></div>
+            <div class="m-card"><div class="m-lbl">Bundle Edit Rate</div><div class="m-val">Quality signal</div><div class="m-note">If users remove 60%+ of items, curation is bad. If they keep most and tweak quantities, we're on track.</div></div>
+            <div class="m-card"><div class="m-lbl">Repeat at 90 days</div><div class="m-val">Watch it</div><div class="m-note">Does someone who used Occasions for a birthday come back for Diwali? Tells us if it's sticky or a one-time novelty.</div></div>
+        </div>
+
+        <div class="ns">
+            <div class="ns-left">
+                <div class="ns-icon">&#127919;</div>
+                <div class="ns-tag">North Star</div>
+            </div>
+            <div>
+                <p><strong>Occasions GMV as % of Total GMV.</strong> This single number captures whether people are actually adopting it and spending meaningfully. Blinkit does ~11 Cr orders per quarter. If even 2-3% become occasion orders at 2-3x the AOV, that's a meaningful GMV bump from a feature that needs zero new dark stores.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<hr class="div">
+
+<!-- ========== ROADMAP ========== -->
+<section class="sec" id="roadmap">
+    <div class="c fi">
+        <div class="tag">Roadmap</div>
+        <h2>Phased rollout</h2>
+        <p class="d">Ship fast, learn fast. Start with editorial bundles, layer on intelligence.</p>
+
+        <div class="rm-grid">
+            <div class="rm">
+                <div class="rm-top"><div class="rm-ph">Phase 1 / 4 Weeks</div><h3>Manual Bundles MVP</h3></div>
+                <div class="rm-body"><ul>
+                    <li>5 occasion types, 3 budget tiers each</li>
+                    <li>Editorially curated bundles</li>
+                    <li>Guest count scaling (basic)</li>
+                    <li>Home screen banner entry point</li>
+                    <li>A/B test in Gurugram + Bengaluru</li>
+                </ul></div>
+            </div>
+            <div class="rm">
+                <div class="rm-top"><div class="rm-ph">Phase 2 / 8 Weeks</div><h3>Intelligence Layer</h3></div>
+                <div class="rm-body"><ul>
+                    <li>Collaborative filtering for recs</li>
+                    <li>"Forgot Something?" checkout prompt</li>
+                    <li>Shareable list links (view + edit)</li>
+                    <li>Bundle discount engine</li>
+                    <li>10 more occasion types</li>
+                </ul></div>
+            </div>
+            <div class="rm">
+                <div class="rm-top"><div class="rm-ph">Phase 3 / 12 Weeks</div><h3>Personalization</h3></div>
+                <div class="rm-body"><ul>
+                    <li>Occasion Memory: reorder past events</li>
+                    <li>Cultural calendar + push notifs</li>
+                    <li>Personalized ranking via history</li>
+                    <li>Regional occasions (Onam, Bihu, Lohri)</li>
+                    <li>National rollout to 30+ cities</li>
+                </ul></div>
+            </div>
+            <div class="rm">
+                <div class="rm-top"><div class="rm-ph">Phase 4 / 16 Weeks</div><h3>Platform Play</h3></div>
+                <div class="rm-body"><ul>
+                    <li>Creator/influencer curated lists</li>
+                    <li>Corporate occasion ordering</li>
+                    <li>Zomato cross-sell (food + supplies)</li>
+                    <li>Gift wrapping + scheduled delivery</li>
+                </ul></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<hr class="div">
+
+<!-- ========== RISKS ========== -->
+<section class="sec">
+    <div class="c fi">
+        <div class="tag">Risks & Mitigations</div>
+        <h2>What could go wrong</h2>
+        <p class="d">Honest assessment of risks and how to handle them.</p>
+
+        <table class="risk-tbl">
+            <thead><tr><th style="width:30%">Risk</th><th style="width:12%">Severity</th><th>Mitigation</th></tr></thead>
+            <tbody>
+                <tr><td><strong>Low adoption</strong> if bundles feel generic</td><td><span class="tg h">High</span></td><td>Start with deep editorial curation for top 5 occasions. Track bundle edit rate as quality signal. Use early adopter feedback before scaling.</td></tr>
+                <tr><td><strong>Inventory misses</strong> on occasion items</td><td><span class="tg h">High</span></td><td>Only feature items with high fulfillment rates. Show live stock status. Offer smart substitutes ("Pepsi instead of Coke?") when something is out.</td></tr>
+                <tr><td><strong>Cannibalization</strong> of existing orders</td><td><span class="tg m">Medium</span></td><td>Track incremental vs shifted GMV. Hypothesis: occasion orders are additive (users were buying offline/from competitors).</td></tr>
+                <tr><td><strong>Bundle discount</strong> margin pressure</td><td><span class="tg l">Low</span></td><td>Current delivery cost is ~Rs 55/order. Whether you deliver 3 items or 14, rider cost is roughly the same. Per-item cost drops hard on larger baskets, which funds the discount.</td></tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<hr class="div">
+
+<!-- ========== STRATEGY ========== -->
+<section class="sec">
+    <div class="c fi">
+        <div class="tag">Strategic Case</div>
+        <h2>Occasions is a wedge, not just a feature</h2>
+        <p class="d">Why this creates lasting competitive advantage.</p>
+
+        <div class="st-grid">
+            <div class="st-card"><h3>Defensibility</h3><p>Occasion Memory creates switching costs. Personalized reorder lists cannot be replicated without the user's history. The data moat grows with every event.</p></div>
+            <div class="st-card"><h3>Category Expansion Engine</h3><p>Solves the non-grocery discovery problem. The occasion becomes the funnel for decorations, gifts, and tableware users would never search for directly.</p></div>
+            <div class="st-card"><h3>Zomato Synergy</h3><p>Parties need food (Zomato) + supplies (Blinkit). Cross-ecosystem bundling that neither Zepto nor Swiggy Instamart can match with the same depth.</p></div>
+            <div class="st-card"><h3>Zero Capex Growth</h3><p>No new dark stores. No new fleet. Higher GMV from the same infrastructure via larger baskets. Purely a product and merchandising play with software-only costs.</p></div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<div class="cta">
+    <h2>Let's talk about building this.</h2>
+    <p>I'd love to bring this kind of product thinking to the Blinkit team.</p>
+    <a href="mailto:gauravmankele.iitb@gmail.com" class="cta-btn">Get in Touch</a>
+</div>
+
+<footer>Built by Gaurav &middot; gauravmankele.iitb@gmail.com &middot; +91 7007816616 &middot; April 2026</footer>
+
+<script>
+const o=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('v')})},{threshold:.08});
+document.querySelectorAll('.fi').forEach(el=>o.observe(el));
+</script>
+</body>
+</html>

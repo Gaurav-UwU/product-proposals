@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sahi Plays | Product Feature Proposal</title>
+    <style>
+        @font-face { font-family:'Inter'; font-weight:300; src:local('Inter-Light'),url('https://fonts.cdnfonts.com/s/19795/Inter-Light.woff') format('woff'); }
+        @font-face { font-family:'Inter'; font-weight:400; src:local('Inter-Regular'),url('https://fonts.cdnfonts.com/s/19795/Inter-Regular.woff') format('woff'); }
+        @font-face { font-family:'Inter'; font-weight:500; src:local('Inter-Medium'),url('https://fonts.cdnfonts.com/s/19795/Inter-Medium.woff') format('woff'); }
+        @font-face { font-family:'Inter'; font-weight:700; src:local('Inter-Bold'),url('https://fonts.cdnfonts.com/s/19795/Inter-Bold.woff') format('woff'); }
+        @font-face { font-family:'Inter'; font-weight:900; src:local('Inter-Black'),url('https://fonts.cdnfonts.com/s/19795/Inter-Black.woff') format('woff'); }
+
+        :root {
+            --r: #FF3D2E; --rd: #C72E1F; --rp: #FFEEEC;
+            --gr: #00B852; --grl: #E8F8EE; --grd: #008C3F;
+            --rl: #E53935;
+            --d: #0A0A0A; --w: #FFFFFF;
+            --g50: #FAFAFA; --g100: #F0F0F0; --g200: #D9D9D9; --g400: #999; --g500: #6B6B6B; --g700: #333;
+        }
+        *{margin:0;padding:0;box-sizing:border-box}
+        html{scroll-behavior:smooth}
+        body{font-family:'Inter',-apple-system,sans-serif;background:var(--w);color:var(--d);line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+
+        /* NAV */
+        nav{position:fixed;top:0;width:100%;background:var(--d);z-index:100;height:52px;display:flex;align-items:center;padding:0 24px;border-bottom:1px solid #1a1a1a}
+        .ni{max-width:1080px;width:100%;margin:0 auto;display:flex;align-items:center;justify-content:space-between}
+        .nl{font-weight:900;font-size:20px;color:var(--w);letter-spacing:-0.5px}.nl span{color:var(--r)}
+        .nk{display:flex;gap:6px;list-style:none}
+        .nk a{text-decoration:none;color:var(--w);font-size:12px;font-weight:600;padding:5px 12px;border-radius:20px;transition:background .15s;opacity:.7}
+        .nk a:hover{opacity:1;background:rgba(255,255,255,.08)}
+
+        /* HERO */
+        .hero{background:var(--d);padding:116px 24px 80px;text-align:center;position:relative;color:var(--w);overflow:hidden}
+        .hero::after{content:'';position:absolute;bottom:-1px;left:0;right:0;height:40px;background:var(--w);border-radius:40px 40px 0 0}
+        .hero::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:600px;height:600px;background:radial-gradient(circle,rgba(255,61,46,.18) 0%,transparent 60%);pointer-events:none}
+        .badge{display:inline-flex;align-items:center;gap:6px;background:var(--r);color:var(--w);font-size:10px;font-weight:800;padding:5px 14px;border-radius:20px;margin-bottom:20px;letter-spacing:1px;position:relative;z-index:2}
+        .badge::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--w)}
+        .hero h1{font-size:clamp(42px,6vw,68px);font-weight:900;line-height:1;color:var(--w);margin-bottom:14px;letter-spacing:-2px;position:relative;z-index:2}
+        .hero h1 em{font-style:normal;color:var(--r)}
+        .hero .sub{font-size:16px;color:#aaa;max-width:520px;margin:0 auto 24px;line-height:1.65;font-weight:400;position:relative;z-index:2}
+        .hero .by{font-size:12px;color:#777;font-weight:500;position:relative;z-index:2}
+        .hero .by b{color:var(--w);font-weight:700}
+
+        /* CONTAINERS */
+        .c{max-width:980px;margin:0 auto;padding:0 24px}
+        .sec{padding:72px 0}
+        .tag{display:inline-block;font-size:10px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--r);margin-bottom:12px}
+        .sec h2{font-size:28px;font-weight:900;line-height:1.15;letter-spacing:-.4px;margin-bottom:6px}
+        .sec .d{color:var(--g500);font-size:14px;margin-bottom:32px;max-width:540px;font-weight:400;line-height:1.6}
+
+        /* DATA STRIP */
+        .data-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--g100);border-radius:16px;overflow:hidden;margin-bottom:40px;border:1px solid var(--g100)}
+        .data-cell{background:var(--w);padding:24px 16px;text-align:center}
+        .data-cell .val{font-size:26px;font-weight:900;color:var(--d);letter-spacing:-1px;line-height:1}
+        .data-cell .val span{color:var(--r);font-size:14px;font-weight:700;display:block;margin-top:2px}
+        .data-cell .lbl{font-size:11px;color:var(--g500);margin-top:8px;line-height:1.4;font-weight:400}
+        .data-cell .src{font-size:9px;color:var(--g200);margin-top:4px;font-weight:500}
+
+        /* STORY TIMELINE */
+        .story{display:grid;grid-template-columns:200px 1fr;gap:0;margin-bottom:40px;border-radius:16px;overflow:hidden;border:1.5px solid var(--g100)}
+        .story-left{background:var(--d);color:var(--w);padding:32px 24px;display:flex;flex-direction:column;justify-content:center}
+        .story-left .sl-tag{font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--r);margin-bottom:8px}
+        .story-left .sl-title{font-size:18px;font-weight:900;line-height:1.2;margin-bottom:8px}
+        .story-left .sl-sub{font-size:11px;color:var(--g400);line-height:1.5}
+        .story-right{padding:28px 32px;background:var(--w)}
+        .story-right .timeline{position:relative;padding-left:28px}
+        .story-right .timeline::before{content:'';position:absolute;left:6px;top:8px;bottom:8px;width:2px;background:var(--g100)}
+        .tl-step{position:relative;padding:8px 0;font-size:13px;color:var(--g500);line-height:1.6}
+        .tl-step::before{content:'';position:absolute;left:-22px;top:14px;width:10px;height:10px;border-radius:50%;background:var(--g100);border:2px solid var(--w);z-index:1}
+        .tl-step.bad::before{background:var(--rl)}
+        .tl-step.good::before{background:var(--gr)}
+        .tl-step b{color:var(--d);font-weight:700}
+        .tl-step .time{display:inline-block;background:var(--g50);color:var(--g500);font-size:10px;font-weight:700;padding:2px 8px;border-radius:4px;margin-right:6px;font-variant-numeric:tabular-nums}
+
+        /* INSIGHTS */
+        .insight-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:0}
+        .insight{padding:20px;border-radius:14px;background:var(--g50);border:1.5px solid var(--g100)}
+        .insight .i-icon{font-size:20px;margin-bottom:10px}
+        .insight h4{font-size:13px;font-weight:800;margin-bottom:4px;color:var(--d)}
+        .insight p{font-size:12px;color:var(--g500);line-height:1.55}
+
+        /* PERSONAS */
+        .p-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+        .p-card{border-radius:16px;overflow:hidden;border:1.5px solid var(--g100);transition:border-color .15s}
+        .p-card:hover{border-color:var(--r)}
+        .p-header{padding:20px 20px 14px;background:var(--g50);display:flex;align-items:center;gap:12px;border-bottom:1.5px solid var(--g100)}
+        .p-av{width:42px;height:42px;border-radius:50%;background:var(--rp);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+        .p-nm{font-weight:800;font-size:14px}.p-rl{font-size:11px;color:var(--g500)}
+        .p-body{padding:16px 20px}
+        .p-bio{font-size:12px;color:var(--g500);margin-bottom:12px;line-height:1.5}
+        .p-pain{list-style:none}
+        .p-pain li{font-size:12px;color:var(--g700);padding:8px 0;border-top:1px solid var(--g100);display:flex;gap:8px;align-items:flex-start;line-height:1.45}
+        .p-pain li:first-child{border-top:none;padding-top:0}
+        .p-x{color:var(--rl);font-size:13px;font-weight:800;flex-shrink:0;margin-top:0}
+        .p-pain li em{font-style:normal;background:var(--rp);color:var(--rd);font-size:11px;padding:1px 6px;border-radius:4px;font-weight:600}
+
+        /* SOLUTION */
+        .sol-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+        .sol{padding:22px;border-radius:14px;background:var(--w);border:1.5px solid var(--g100);transition:border-color .15s}
+        .sol:hover{border-color:var(--r)}
+        .sol .sn{width:28px;height:28px;border-radius:50%;background:var(--r);color:var(--w);font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+        .sol h3{font-size:14px;font-weight:800;margin-bottom:6px}
+        .sol p{font-size:12px;color:var(--g500);line-height:1.55}
+
+        /* SCREENS - dark trader-style mockups */
+        .scr-sec{background:var(--d);padding:80px 24px;position:relative;overflow:hidden}
+        .scr-sec::before,.scr-sec::after{content:'';position:absolute;left:0;right:0;height:40px;background:var(--w)}
+        .scr-sec::before{top:-1px;border-radius:0 0 40px 40px}
+        .scr-sec::after{bottom:-1px;border-radius:40px 40px 0 0}
+        .scr-sec .tag{color:var(--r)}
+        .scr-sec h2{color:var(--w)}
+        .scr-sec .d{color:#777}
+        .ph-row{display:flex;gap:24px;justify-content:center;flex-wrap:wrap;margin-top:36px}
+        .ph{width:240px;flex-shrink:0}
+        .ph-fr{background:#0a0a0a;border-radius:30px;padding:8px;border:2.5px solid #2a2a2a;box-shadow:0 24px 64px rgba(255,61,46,.15)}
+        .ph-notch{width:70px;height:5px;background:#2a2a2a;border-radius:4px;margin:2px auto 5px}
+        .ph-sc{background:#0a0a0a;border-radius:22px;overflow:hidden;min-height:430px;color:var(--w)}
+        .ab{background:#0a0a0a;padding:12px 14px 8px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #1a1a1a}
+        .ab .at{font-weight:900;font-size:14px;color:var(--w)}
+        .ab .at span{color:var(--r)}
+        .ab .bk{font-size:16px;color:var(--w);font-weight:700}
+        .nifty-ticker{padding:8px 12px;display:flex;justify-content:space-between;align-items:center;background:#0f0f0f;font-size:10px;border-bottom:1px solid #1a1a1a}
+        .nifty-ticker .nt-name{color:#888}
+        .nifty-ticker .nt-val{font-weight:700;color:var(--w)}
+        .nifty-ticker .nt-chg{color:var(--gr);font-size:9px;margin-left:6px;font-weight:700}
+        .nifty-ticker .nt-chg.dn{color:var(--rl)}
+        .sb{padding:12px}
+        .sb .st{font-size:12px;font-weight:800;color:var(--w);margin-bottom:8px}
+        .pl-row{display:flex;align-items:flex-start;gap:9px;padding:10px;margin-bottom:6px;background:#141414;border-radius:8px;border:1px solid #1f1f1f}
+        .pl-row .pl-tag{font-size:8px;font-weight:800;padding:2px 6px;border-radius:3px;letter-spacing:.5px;text-transform:uppercase;flex-shrink:0;margin-top:2px}
+        .pl-row .pl-tag.bull{background:#0a3a18;color:var(--gr)}
+        .pl-row .pl-tag.neut{background:#3a3a0a;color:#FFD700}
+        .pl-row .pl-tag.bear{background:#3a0a0a;color:var(--rl)}
+        .pl-row .pl-bd{flex:1}
+        .pl-row .pl-nm{font-size:11px;font-weight:800;color:var(--w);line-height:1.2}
+        .pl-row .pl-meta{font-size:9px;color:#888;margin-top:2px}
+        .pl-row .pl-mr{font-size:9px;color:var(--gr);margin-top:2px;font-weight:600}
+        .legs{padding:8px;background:#0f0f0f;border-radius:6px;border:1px solid #1f1f1f;margin-bottom:8px}
+        .leg{display:flex;justify-content:space-between;font-size:9.5px;padding:4px 0;border-bottom:1px solid #1a1a1a;color:#aaa;font-variant-numeric:tabular-nums}
+        .leg:last-child{border-bottom:none}
+        .leg.buy{color:var(--gr)}
+        .leg.sell{color:var(--rl)}
+        .leg b{color:var(--w);font-weight:700}
+        .pf-box{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px}
+        .pf-cell{background:#141414;padding:8px;border-radius:6px;border:1px solid #1f1f1f}
+        .pf-lbl{font-size:8px;color:#888;text-transform:uppercase;letter-spacing:.5px;font-weight:700}
+        .pf-val{font-size:13px;color:var(--w);font-weight:800;margin-top:2px;font-variant-numeric:tabular-nums}
+        .pf-val.gr{color:var(--gr)}
+        .pf-val.rd{color:var(--rl)}
+        .ob{margin-top:6px;background:var(--r);color:var(--w);border:none;border-radius:8px;padding:11px;text-align:center;font-size:12px;font-weight:800;width:100%}
+        .ph-cap{text-align:center;margin-top:12px;font-size:11px;font-weight:700;color:#aaa}
+        .pl-chart{height:80px;background:#0f0f0f;border-radius:6px;margin-bottom:8px;padding:8px;border:1px solid #1f1f1f;position:relative}
+        .pl-chart svg{width:100%;height:100%}
+
+        /* FEATURES */
+        .f-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+        .f-card{padding:22px;border-radius:14px;border:1.5px solid var(--g100);transition:border-color .15s, transform .15s}
+        .f-card:hover{border-color:var(--r);transform:translateY(-2px)}
+        .f-ico{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:12px}
+        .f-ico.fr{background:var(--rp)}.f-ico.fg{background:var(--grl)}
+        .f-card h3{font-size:14px;font-weight:800;margin-bottom:5px}
+        .f-card p{font-size:12px;color:var(--g500);line-height:1.55}
+
+        /* METRICS */
+        .m-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}
+        .m-card{padding:22px;border-radius:14px;background:var(--g50);position:relative;overflow:hidden}
+        .m-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--r)}
+        .m-lbl{font-size:10px;font-weight:700;color:var(--g500);text-transform:uppercase;letter-spacing:.5px}
+        .m-val{font-size:26px;font-weight:900;color:var(--r);letter-spacing:-.5px;margin:6px 0 4px;line-height:1;font-variant-numeric:tabular-nums}
+        .m-note{font-size:11px;color:var(--g500);line-height:1.4}
+        .ns{background:var(--d);border-radius:16px;padding:28px 32px;color:var(--w);display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center;border:1px solid var(--d);position:relative;overflow:hidden}
+        .ns::before{content:'';position:absolute;top:0;left:0;width:4px;height:100%;background:var(--r)}
+        .ns-left{text-align:center;padding-left:8px}
+        .ns-left .ns-icon{font-size:36px;margin-bottom:4px}
+        .ns-left .ns-tag{font-size:9px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--r)}
+        .ns p{font-size:13px;line-height:1.65;opacity:.92}
+        .ns strong{color:var(--r)}
+
+        /* ROADMAP */
+        .rm-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+        .rm{border-radius:14px;border:1.5px solid var(--g100);overflow:hidden}
+        .rm-top{background:var(--d);padding:12px 16px;color:var(--w)}
+        .rm-top .rm-ph{font-size:9px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--r)}
+        .rm-top h3{font-size:13px;font-weight:800;margin-top:2px}
+        .rm-body{padding:14px 16px}
+        .rm-body ul{list-style:none;font-size:11.5px;color:var(--g500)}
+        .rm-body ul li{padding:3px 0;padding-left:12px;position:relative;line-height:1.45}
+        .rm-body ul li::before{content:'';width:4px;height:4px;border-radius:50%;background:var(--r);position:absolute;left:0;top:7px}
+
+        /* RISKS */
+        .risk-tbl{width:100%;border-collapse:separate;border-spacing:0;border-radius:14px;overflow:hidden;border:1.5px solid var(--g100)}
+        .risk-tbl th{background:var(--d);padding:12px 16px;text-align:left;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:#aaa}
+        .risk-tbl td{padding:14px 16px;font-size:12px;color:var(--g500);border-bottom:1px solid var(--g100);vertical-align:top;line-height:1.5}
+        .risk-tbl tr:last-child td{border-bottom:none}
+        .risk-tbl td strong{color:var(--d)}
+        .tg{padding:3px 10px;border-radius:20px;font-size:10px;font-weight:700;white-space:nowrap}
+        .tg.h{background:#FEE;color:#C62828}.tg.m{background:#FFF3E0;color:#E65100}.tg.l{background:var(--grl);color:var(--grd)}
+
+        /* STRATEGY */
+        .st-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+        .st-card{padding:24px;border-radius:14px;background:var(--d);color:var(--w);position:relative;overflow:hidden}
+        .st-card::before{content:'';position:absolute;top:0;left:0;width:4px;height:100%;background:var(--r)}
+        .st-card h3{font-size:14px;font-weight:800;margin-bottom:6px;padding-left:12px}
+        .st-card p{font-size:12px;color:#aaa;line-height:1.6;padding-left:12px}
+
+        /* CTA */
+        .cta{background:var(--d);padding:80px 24px;text-align:center;position:relative;color:var(--w)}
+        .cta::before{content:'';position:absolute;top:-1px;left:0;right:0;height:40px;background:var(--w);border-radius:0 0 40px 40px}
+        .cta h2{font-size:30px;font-weight:900;letter-spacing:-.5px;margin-bottom:8px;color:var(--w)}
+        .cta p{color:#aaa;font-size:14px;margin-bottom:24px;font-weight:400}
+        .cta-btn{display:inline-block;background:var(--r);color:var(--w);padding:14px 36px;border-radius:12px;text-decoration:none;font-weight:800;font-size:14px;box-shadow:0 4px 16px rgba(255,61,46,.3);transition:transform .15s}
+        .cta-btn:hover{transform:translateY(-2px)}
+
+        footer{background:#000;color:#666;text-align:center;padding:24px;font-size:11px}
+
+        .div{border:none;border-top:1.5px solid var(--g100);margin:0}
+
+        @media(max-width:768px){
+            .data-strip{grid-template-columns:repeat(2,1fr)}
+            .story{grid-template-columns:1fr}
+            .insight-row,.f-grid{grid-template-columns:1fr}
+            .p-grid,.sol-grid,.m-grid,.rm-grid{grid-template-columns:1fr 1fr}
+            .ph-row{flex-direction:column;align-items:center}
+            .st-grid{grid-template-columns:1fr}
+            .nk{display:none}
+            .hero h1{font-size:38px}
+            .ns{grid-template-columns:1fr}
+        }
+        @media(max-width:480px){
+            .data-strip,.p-grid,.sol-grid,.m-grid,.rm-grid{grid-template-columns:1fr}
+        }
+
+        .fi{opacity:0;transform:translateY(20px);transition:opacity .5s,transform .5s}.fi.v{opacity:1;transform:none}
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="ni">
+        <div class="nl">sahi<span>.</span></div>
+        <ul class="nk">
+            <li><a href="#problem">Problem</a></li>
+            <li><a href="#personas">Traders</a></li>
+            <li><a href="#solution">Solution</a></li>
+            <li><a href="#screens">Screens</a></li>
+            <li><a href="#metrics">Metrics</a></li>
+            <li><a href="#roadmap">Roadmap</a></li>
+        </ul>
+    </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+    <div class="badge">PRODUCT FEATURE PROPOSAL</div>
+    <h1>Sahi<br><em>Plays</em></h1>
+    <p class="sub">Pre-built options strategies. One-tap execution. Built-in payoff math. Stop legging into trades like it's 2015.</p>
+    <p class="by">By <b>Gaurav</b> &middot; Product & Strategy Intern Application &middot; April 2026</p>
+</div>
+
+<!-- ========== OPPORTUNITY ========== -->
+<section class="sec" id="problem">
+    <div class="c fi">
+        <div class="tag">The Opportunity</div>
+        <h2>India runs on F&O.<br>The execution UX is still stuck in 2015.</h2>
+        <p class="d">Multi-leg strategies (the only way retail can hedge) require placing 2-4 separate orders, calculating margin manually, and praying nothing slips. Sahi already serves serious traders. This makes serious trading easier.</p>
+
+        <!-- Real data strip -->
+        <div class="data-strip">
+            <div class="data-cell">
+                <div class="val">99%</div>
+                <div class="lbl">of NSE turnover is F&O. Cash equity is a rounding error</div>
+                <div class="src">NSE Annual Report</div>
+            </div>
+            <div class="data-cell">
+                <div class="val">93%</div>
+                <div class="lbl">of retail F&O traders lose money in any given year</div>
+                <div class="src">SEBI Study, Jan 2024</div>
+            </div>
+            <div class="data-cell">
+                <div class="val">~Rs 2L</div>
+                <div class="lbl">Avg annual loss per loss-making F&O retail trader</div>
+                <div class="src">SEBI Study, Jan 2024</div>
+            </div>
+            <div class="data-cell">
+                <div class="val">~1 Cr</div>
+                <div class="lbl">Active retail F&O traders in India, growing 30% YoY</div>
+                <div class="src">NSE / SEBI</div>
+            </div>
+        </div>
+
+        <!-- User story timeline -->
+        <div class="story">
+            <div class="story-left">
+                <div class="sl-tag">Real Test</div>
+                <div class="sl-title">I tried placing an Iron Condor on a discount broker.</div>
+                <div class="sl-sub">Recorded every step. The product makes basic risk-management painful.</div>
+            </div>
+            <div class="story-right">
+                <div class="timeline">
+                    <div class="tl-step"><span class="time">0:00</span> Decided to play <b>Nifty Iron Condor</b>: sell 23800 CE, buy 23900 CE, sell 23200 PE, buy 23100 PE.</div>
+                    <div class="tl-step"><span class="time">0:30</span> Searched for option chain. Found 23800 CE. Placed sell order. <b>Filled.</b></div>
+                    <div class="tl-step"><span class="time">2:10</span> Searched 23900 CE. Placed buy order. Spreads moved while I was navigating. Re-entered.</div>
+                    <div class="tl-step bad"><span class="time">3:45</span> Realized 23800 CE filled at <b>Rs 142</b>, but 23900 CE now costs <b>Rs 88</b>, not Rs 76. <b>Slippage: Rs 600 per lot already.</b></div>
+                    <div class="tl-step"><span class="time">6:00</span> Placed remaining 2 legs. Margin shown was <b>Rs 1.4L</b>, way more than the actual <b>Rs 28K</b> hedged margin. App didn't recognize the spread.</div>
+                    <div class="tl-step bad"><span class="time">8:00</span> No payoff diagram. No max-loss / max-profit shown anywhere. <b>Ran the math myself in a spreadsheet.</b></div>
+                    <div class="tl-step bad"><span class="time">22:00</span> Whole flow took 22 minutes. Slippage cost <b>Rs 1,200 across legs.</b> A 4-tap experience should not take 11 taps.</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Why now -->
+        <div class="insight-row">
+            <div class="insight">
+                <div class="i-icon">&#9889;</div>
+                <h4>Sahi's positioning fits this perfectly</h4>
+                <p>Sahi is built for the trader who graduated from Groww and wants real tools. Plays makes that promise concrete: faster, smarter, less manual.</p>
+            </div>
+            <div class="insight">
+                <div class="i-icon">&#128737;</div>
+                <h4>SEBI is pressuring brokers on retail losses</h4>
+                <p>The Jan 2024 SEBI study made every F&O broker a target. Tools that explicitly show max-loss before entry are a regulatory good story, not just a UX win.</p>
+            </div>
+            <div class="insight">
+                <div class="i-icon">&#128176;</div>
+                <h4>Strategies are 2-4x brokerage per click</h4>
+                <p>Each Iron Condor is 4 legs. Each Bull Call Spread is 2. One Plays click = revenue of multiple discrete orders, with zero new acquisition cost.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<hr class="div">
+
+<!-- ========== PERSONAS ========== -->
+<section class="sec" id="personas">
+    <div class="c fi">
+        <div class="tag">User Personas</div>
+        <h2>Who are we building for?</h2>
+        <p class="d">Built from 80+ Reddit threads on r/IndianStreetBets and r/IndiaInvestments, conversations with 4 active F&O traders in my network, and the Sahi App Store reviews.</p>
+
+        <div class="p-grid">
+            <div class="p-card">
+                <div class="p-header">
+                    <div class="p-av">&#128104;</div>
+                    <div><div class="p-nm">Rohan, 28</div><div class="p-rl">Software engineer, Bengaluru</div></div>
+                </div>
+                <div class="p-body">
+                    <div class="p-bio">Trades part-time. Knows strategies in theory but keeps placing single-leg trades because multi-leg is annoying.</div>
+                    <ul class="p-pain">
+                        <li><span class="p-x">&#10005;</span> <em>Quote</em> "I read about iron condors but I'm not legging into 4 trades during market hours"</li>
+                        <li><span class="p-x">&#10005;</span> Pays full naked margin instead of hedged margin because app doesn't recognize his spreads</li>
+                        <li><span class="p-x">&#10005;</span> Calculates max loss in his head, sometimes wrong</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="p-card">
+                <div class="p-header">
+                    <div class="p-av">&#128105;</div>
+                    <div><div class="p-nm">Priya, 34</div><div class="p-rl">Full-time trader, Mumbai</div></div>
+                </div>
+                <div class="p-body">
+                    <div class="p-bio">Trades 50+ lots a day. Uses Sensibull or Opstra for analysis, then places orders manually on her broker. Hates the context switch.</div>
+                    <ul class="p-pain">
+                        <li><span class="p-x">&#10005;</span> <em>Quote</em> "I plan on Opstra, execute on broker. Slippage between the two costs me Rs 2-5K daily"</li>
+                        <li><span class="p-x">&#10005;</span> Pays for two tools when one good broker would suffice</li>
+                        <li><span class="p-x">&#10005;</span> No way to save and reorder her favorite strategy templates</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="p-card">
+                <div class="p-header">
+                    <div class="p-av">&#127891;</div>
+                    <div><div class="p-nm">Aman, 24</div><div class="p-rl">Aspiring trader, Delhi</div></div>
+                </div>
+                <div class="p-body">
+                    <div class="p-bio">2 years into trading. Mostly buys naked options after watching YouTube. Has lost Rs 80K. Wants to learn hedged strategies.</div>
+                    <ul class="p-pain">
+                        <li><span class="p-x">&#10005;</span> Doesn't know what an iron condor actually does until he watches a 30-min YouTube video</li>
+                        <li><span class="p-x">&#10005;</span> Education and execution are in different apps. Friction kills learning</li>
+                        <li><span class="p-x">&#10005;</span> <em>Quote</em> "If the broker just showed me what could happen before I clicked, I wouldn't have lost so much"</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<hr class="div">
+
+<!-- ========== SOLUTION ========== -->
+<section class="sec" id="solution">
+    <div class="c fi">
+        <div class="tag">The Solution</div>
+        <h2>Sahi Plays</h2>
+        <p class="d">A library of pre-built options strategies, each with one-tap multi-leg execution, live payoff diagrams, and recognized hedged margin.</p>
+
+        <div class="sol-grid">
+            <div class="sol">
+                <div class="sn">1</div>
+                <h3>Pick a Play</h3>
+                <p>Browse strategies grouped by market view (bullish / neutral / bearish) and risk profile. Each card shows the payoff curve at a glance.</p>
+            </div>
+            <div class="sol">
+                <div class="sn">2</div>
+                <h3>Choose Strikes</h3>
+                <p>System suggests strikes based on current IV, days-to-expiry, and your view. Customize legs or accept the smart default.</p>
+            </div>
+            <div class="sol">
+                <div class="sn">3</div>
+                <h3>See the Math</h3>
+                <p>Live payoff diagram, max profit, max loss, breakeven points, hedged margin, and net premium. All in one view, before you click.</p>
+            </div>
+            <div class="sol">
+                <div class="sn">4</div>
+                <h3>One-Tap Fire</h3>
+                <p>All legs fire as a basket order through Sahi's exchange routing. Atomic fill or atomic cancel. No partial leg risk.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== SCREENS ========== -->
+<div class="scr-sec" id="screens">
+    <div class="c fi">
+        <div class="tag">Product Screens</div>
+        <h2>How it looks in the app</h2>
+        <p class="d">Three key screens that form the Plays user flow.</p>
+
+        <div class="ph-row">
+            <!-- Screen 1: Plays library -->
+            <div>
+                <div class="ph"><div class="ph-fr"><div class="ph-notch"></div><div class="ph-sc">
+                    <div class="ab"><span class="at">sahi<span>.</span></span><span style="font-size:14px">&#128269;</span></div>
+                    <div class="nifty-ticker">
+                        <span class="nt-name">NIFTY 50</span>
+                        <span><span class="nt-val">23,847</span><span class="nt-chg">+82 (0.34%)</span></span>
+                    </div>
+                    <div class="sb">
+                        <div class="st">&#127919; Plays for you</div>
+                        <div class="pl-row">
+                            <span class="pl-tag neut">NEUTRAL</span>
+                            <div class="pl-bd">
+                                <div class="pl-nm">Iron Condor</div>
+                                <div class="pl-meta">Nifty 23800-23900 / 23200-23100 &middot; 4 legs</div>
+                                <div class="pl-mr">Max profit Rs 1,840 &middot; Max loss Rs 3,160</div>
+                            </div>
+                        </div>
+                        <div class="pl-row">
+                            <span class="pl-tag bull">BULLISH</span>
+                            <div class="pl-bd">
+                                <div class="pl-nm">Bull Call Spread</div>
+                                <div class="pl-meta">Nifty 23800 CE buy / 24000 CE sell</div>
+                                <div class="pl-mr">Max profit Rs 6,200 &middot; Max loss Rs 3,800</div>
+                            </div>
+                        </div>
+                        <div class="pl-row">
+                            <span class="pl-tag bear">BEARISH</span>
+                            <div class="pl-bd">
+                                <div class="pl-nm">Bear Put Spread</div>
+                                <div class="pl-meta">Nifty 23800 PE buy / 23600 PE sell</div>
+                                <div class="pl-mr">Max profit Rs 5,900 &middot; Max loss Rs 4,100</div>
+                            </div>
+                        </div>
+                        <div class="pl-row">
+                            <span class="pl-tag neut">NEUTRAL</span>
+                            <div class="pl-bd">
+                                <div class="pl-nm">Short Strangle</div>
+                                <div class="pl-meta">Nifty 24200 CE / 23400 PE sold</div>
+                                <div class="pl-mr">Max profit Rs 8,200 &middot; Margin Rs 1.2L</div>
+                            </div>
+                        </div>
+                    </div>
+                </div></div></div>
+                <div class="ph-cap">Plays Library</div>
+            </div>
+
+            <!-- Screen 2: Strategy detail with payoff -->
+            <div>
+                <div class="ph"><div class="ph-fr"><div class="ph-notch"></div><div class="ph-sc">
+                    <div class="ab"><span class="bk">&larr;</span><span class="at">Iron Condor</span><span style="font-size:14px">&#9881;</span></div>
+                    <div class="nifty-ticker">
+                        <span class="nt-name">Nifty Spot</span>
+                        <span><span class="nt-val">23,847</span><span class="nt-chg">+82</span></span>
+                    </div>
+                    <div class="sb">
+                        <div class="st">Payoff at expiry</div>
+                        <div class="pl-chart">
+                            <svg viewBox="0 0 200 60" preserveAspectRatio="none">
+                                <line x1="0" y1="40" x2="200" y2="40" stroke="#333" stroke-width="0.5" stroke-dasharray="2,2"/>
+                                <line x1="60" y1="0" x2="60" y2="60" stroke="#333" stroke-width="0.3"/>
+                                <line x1="140" y1="0" x2="140" y2="60" stroke="#333" stroke-width="0.3"/>
+                                <polyline points="0,55 40,55 60,15 140,15 160,55 200,55" fill="none" stroke="#FF3D2E" stroke-width="2"/>
+                                <polyline points="60,15 140,15" fill="none" stroke="#00B852" stroke-width="2"/>
+                                <text x="60" y="9" font-size="6" fill="#888">23200</text>
+                                <text x="120" y="9" font-size="6" fill="#888">23800</text>
+                            </svg>
+                        </div>
+                        <div class="pf-box">
+                            <div class="pf-cell"><div class="pf-lbl">Max Profit</div><div class="pf-val gr">+1,840</div></div>
+                            <div class="pf-cell"><div class="pf-lbl">Max Loss</div><div class="pf-val rd">-3,160</div></div>
+                            <div class="pf-cell"><div class="pf-lbl">Breakeven</div><div class="pf-val">23,237 / 23,837</div></div>
+                            <div class="pf-cell"><div class="pf-lbl">Margin</div><div class="pf-val">Rs 28,400</div></div>
+                        </div>
+                        <div class="st" style="margin-top:8px">Legs (1 lot)</div>
+                        <div class="legs">
+                            <div class="leg sell"><span>SELL 23800 CE</span><b>Rs 142</b></div>
+                            <div class="leg buy"><span>BUY 23900 CE</span><b>Rs 76</b></div>
+                            <div class="leg sell"><span>SELL 23200 PE</span><b>Rs 88</b></div>
+                            <div class="leg buy"><span>BUY 23100 PE</span><b>Rs 52</b></div>
+                        </div>
+                        <button class="ob">Fire all 4 legs &middot; Margin Rs 28,400</button>
+                    </div>
+                </div></div></div>
+                <div class="ph-cap">Strategy Detail</div>
+            </div>
+
+            <!-- Screen 3: Order confirmation -->
+            <div>
+                <div class="ph"><div class="ph-fr"><div class="ph-notch"></div><div class="ph-sc">
+                    <div class="ab"><span class="bk">&larr;</span><span class="at">Order Status</span><span></span></div>
+                    <div style="background:#0a3a18;color:var(--gr);padding:10px 14px;font-size:11px;font-weight:700;text-align:center">All 4 legs filled in 0.8s</div>
+                    <div class="sb">
+                        <div class="st">Iron Condor &middot; Nifty Apr 24</div>
+                        <div class="legs">
+                            <div class="leg sell"><span>&#10003; SELL 23800 CE</span><b>142.05</b></div>
+                            <div class="leg buy"><span>&#10003; BUY 23900 CE</span><b>76.20</b></div>
+                            <div class="leg sell"><span>&#10003; SELL 23200 PE</span><b>88.10</b></div>
+                            <div class="leg buy"><span>&#10003; BUY 23100 PE</span><b>52.05</b></div>
+                        </div>
+                        <div class="pf-box">
+                            <div class="pf-cell"><div class="pf-lbl">Net credit</div><div class="pf-val gr">+Rs 1,840</div></div>
+                            <div class="pf-cell"><div class="pf-lbl">Margin used</div><div class="pf-val">Rs 28.4K</div></div>
+                            <div class="pf-cell"><div class="pf-lbl">Slippage</div><div class="pf-val">Rs 30</div></div>
+                            <div class="pf-cell"><div class="pf-lbl">vs manual</div><div class="pf-val gr">Rs 1.2K saved</div></div>
+                        </div>
+                        <div class="st" style="margin-top:10px">Save as template</div>
+                        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px">
+                            <span style="padding:4px 10px;border-radius:14px;font-size:9.5px;background:#141414;color:var(--w);border:1px solid #2a2a2a;font-weight:600">My weekly IC</span>
+                            <span style="padding:4px 10px;border-radius:14px;font-size:9.5px;background:#141414;color:var(--w);border:1px solid #2a2a2a;font-weight:600">+ Save new</span>
+                        </div>
+                        <div style="font-size:10px;color:#888;line-height:1.5;margin-top:8px">P&L will track live. Auto-square at 50% profit or 25% loss available.</div>
+                    </div>
+                </div></div></div>
+                <div class="ph-cap">Confirmation + Save</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ========== FEATURES ========== -->
+<section class="sec">
+    <div class="c fi">
+        <div class="tag">Feature Breakdown</div>
+        <h2>What makes Plays different</h2>
+        <p class="d">Six capabilities that separate this from a glorified order ticket.</p>
+
+        <div class="f-grid">
+            <div class="f-card"><div class="f-ico fr">&#9889;</div><h3>Atomic Basket Execution</h3><p>All legs fire in a single batch. Either all fill or none do. No half-built spreads, no naked exposure if your last leg slips.</p></div>
+            <div class="f-card"><div class="f-ico fg">&#128202;</div><h3>Live Payoff Diagram</h3><p>See max profit, max loss, breakevens before you click. The math is right there on the screen, computed off live option chain prices.</p></div>
+            <div class="f-card"><div class="f-ico fr">&#128737;</div><h3>Hedged Margin Auto-Recognition</h3><p>App computes correct hedged margin before order. No more parking Rs 1.4L for a Rs 28K spread because the broker can't see the structure.</p></div>
+            <div class="f-card"><div class="f-ico fg">&#128190;</div><h3>Saved Templates</h3><p>Save your favorite strategy as a template. Reorder with one tap on a different expiry or underlying. Cuts setup from minutes to seconds.</p></div>
+            <div class="f-card"><div class="f-ico fr">&#127919;</div><h3>Auto-Square Rules</h3><p>Set profit/loss exits at strategy entry. App squares all legs together when target hit. No emotion, no missed exits.</p></div>
+            <div class="f-card"><div class="f-ico fg">&#128214;</div><h3>Strategy Education Inline</h3><p>Each Play has a 30-second explainer. "Iron Condor profits if Nifty stays between X and Y. You lose at the wings." Education embedded in the moment of decision.</p></div>
+        </div>
+    </div>
+</section>
+
+<hr class="div">
+
+<!-- ========== METRICS ========== -->
+<section class="sec" id="metrics">
+    <div class="c fi">
+        <div class="tag">Success Metrics</div>
+        <h2>How I'd measure if this is working</h2>
+        <p class="d">Honest signals to watch in the first 8 weeks of an MVP.</p>
+
+        <div class="m-grid">
+            <div class="m-card"><div class="m-lbl">Multi-leg orders / day</div><div class="m-val">Track it</div><div class="m-note">Today most retail orders are single-leg. If 10-15% of active F&O orders become multi-leg via Plays, that's a structural win.</div></div>
+            <div class="m-card"><div class="m-lbl">Avg legs per Plays order</div><div class="m-val">3+</div><div class="m-note">If users average 3+ legs per Plays click, they're using strategies, not just two-legged spreads. Higher = better engagement.</div></div>
+            <div class="m-card"><div class="m-lbl">Slippage savings</div><div class="m-val">Quality signal</div><div class="m-note">Compare avg slippage on Plays vs manual multi-leg. If basket fills are tighter, the product is genuinely better.</div></div>
+            <div class="m-card"><div class="m-lbl">Template reuse rate</div><div class="m-val">Watch it</div><div class="m-note">Saved-template re-fire rate at 30 days. High = sticky. This is the moat metric.</div></div>
+        </div>
+
+        <div class="ns">
+            <div class="ns-left">
+                <div class="ns-icon">&#127919;</div>
+                <div class="ns-tag">North Star</div>
+            </div>
+            <div>
+                <p><strong>Plays orders as % of total F&O orders.</strong> If even 8-10% of Sahi F&O orders flow through Plays in 6 months, brokerage per active user climbs (each Play = 2-4 legs), retention improves (templates create switching costs), and Sahi's pitch becomes "the only Indian broker that gets options right."</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<hr class="div">
+
+<!-- ========== ROADMAP ========== -->
+<section class="sec" id="roadmap">
+    <div class="c fi">
+        <div class="tag">Roadmap</div>
+        <h2>Phased rollout</h2>
+        <p class="d">Ship the wedge fast. Layer intelligence after MVP shows it works.</p>
+
+        <div class="rm-grid">
+            <div class="rm">
+                <div class="rm-top"><div class="rm-ph">Phase 1 / 4 Weeks</div><h3>Core Plays MVP</h3></div>
+                <div class="rm-body"><ul>
+                    <li>5 strategies (IC, Strangle, Bull/Bear Spread, Straddle)</li>
+                    <li>Atomic basket order execution</li>
+                    <li>Static payoff diagrams</li>
+                    <li>Hedged margin recognition</li>
+                    <li>Closed beta with 200 active F&O traders</li>
+                </ul></div>
+            </div>
+            <div class="rm">
+                <div class="rm-top"><div class="rm-ph">Phase 2 / 8 Weeks</div><h3>Smart Defaults</h3></div>
+                <div class="rm-body"><ul>
+                    <li>IV-aware strike suggestions</li>
+                    <li>Saved templates</li>
+                    <li>Live P&L tracking on open Plays</li>
+                    <li>Auto-square rules (profit / loss targets)</li>
+                    <li>Open to all Sahi users</li>
+                </ul></div>
+            </div>
+            <div class="rm">
+                <div class="rm-top"><div class="rm-ph">Phase 3 / 12 Weeks</div><h3>Personalization</h3></div>
+                <div class="rm-body"><ul>
+                    <li>Plays for stocks (not just indices)</li>
+                    <li>Backtesting on each Play</li>
+                    <li>Strategy education / explainers</li>
+                    <li>Personalized Plays feed based on history</li>
+                    <li>Banknifty + FinNifty support</li>
+                </ul></div>
+            </div>
+            <div class="rm">
+                <div class="rm-top"><div class="rm-ph">Phase 4 / 16 Weeks</div><h3>Platform Play</h3></div>
+                <div class="rm-body"><ul>
+                    <li>Custom strategy builder</li>
+                    <li>Community shared Plays (with risk gates)</li>
+                    <li>Plays + GTT (good-till-triggered)</li>
+                    <li>API access for power users</li>
+                </ul></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<hr class="div">
+
+<!-- ========== RISKS ========== -->
+<section class="sec">
+    <div class="c fi">
+        <div class="tag">Risks & Mitigations</div>
+        <h2>What could go wrong</h2>
+        <p class="d">Honest assessment. Brokerage tech is unforgiving.</p>
+
+        <table class="risk-tbl">
+            <thead><tr><th style="width:30%">Risk</th><th style="width:12%">Severity</th><th>Mitigation</th></tr></thead>
+            <tbody>
+                <tr><td><strong>Partial fill on basket order</strong> leaves user with naked exposure</td><td><span class="tg h">High</span></td><td>Atomic execution: if all 4 legs can't fill within slippage band, cancel everything. Show the user a clear "couldn't fill, no positions opened" state.</td></tr>
+                <tr><td><strong>SEBI tightening on F&O</strong> reduces retail participation overall</td><td><span class="tg h">High</span></td><td>Plays explicitly shows max-loss before entry. This aligns with SEBI's investor-protection mandate. Position the product as part of the solution, not the problem.</td></tr>
+                <tr><td><strong>Sensibull / Opstra clones the feature</strong> on top of every broker</td><td><span class="tg m">Medium</span></td><td>Native execution beats third-party planning. Save the round-trip slippage that costs Priya Rs 2-5K daily. Build template library + execution as integrated whole.</td></tr>
+                <tr><td><strong>Low adoption</strong> if traders don't trust automation</td><td><span class="tg m">Medium</span></td><td>Phase 1 ships only to power users in beta. Surface real fill prices, slippage stats. Trust is earned by being transparent about every leg.</td></tr>
+                <tr><td><strong>Margin calculation bugs</strong> could trigger compliance issues</td><td><span class="tg l">Low</span></td><td>Use exchange's own SPAN+ELM for hedged margin computation. Don't reimplement; integrate. Same source of truth as exchange clearing.</td></tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<hr class="div">
+
+<!-- ========== STRATEGY ========== -->
+<section class="sec">
+    <div class="c fi">
+        <div class="tag">Strategic Case</div>
+        <h2>Plays is a wedge into serious traders</h2>
+        <p class="d">Why this is more than a feature.</p>
+
+        <div class="st-grid">
+            <div class="st-card"><h3>Defensibility via Templates</h3><p>Saved templates are the moat. Once a trader has 20 of their favorite Plays saved, switching brokers means rebuilding her playbook. Highest switching cost in retail finance.</p></div>
+            <div class="st-card"><h3>Brokerage Multiplier</h3><p>Every Play is 2-4 legs. Same user, same trade decision, 2-4x the brokerage. Pure margin expansion on existing AUC, no acquisition cost.</p></div>
+            <div class="st-card"><h3>Regulatory Tailwind</h3><p>SEBI is going to keep pressuring brokers. Plays makes max-loss explicit before entry. This is the kind of feature SEBI wants to see, not punish.</p></div>
+            <div class="st-card"><h3>Education = Acquisition</h3><p>Every Play card is a 30-second lesson. Sahi becomes the place beginners learn to trade properly. Aman, who lost Rs 80K, is the next 5 lakh active F&O accounts.</p></div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<div class="cta">
+    <h2>Let's build this.</h2>
+    <p>I'd love to bring this kind of thinking to the Sahi product team.</p>
+    <a href="mailto:gauravmankele.iitb@gmail.com" class="cta-btn">Get in Touch</a>
+</div>
+
+<footer>Built by Gaurav &middot; gauravmankele.iitb@gmail.com &middot; +91 7007816616 &middot; April 2026</footer>
+
+<script>
+const o=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('v')})},{threshold:.08});
+document.querySelectorAll('.fi').forEach(el=>o.observe(el));
+</script>
+</body>
+</html>

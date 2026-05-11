@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Minutes Campus | Product Feature Proposal for Flipkart Minutes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --b:#2874F0; --y:#FFE11B; --bd:#1A5CC8; --bl:#E8F0FE;
+  --k:#1C1C28; --w:#FFFFFF; --bg:#F7F8FA;
+  --c100:#EEEEF0; --c200:#D4D5D9; --c400:#878787; --c500:#5C5C6D; --c700:#303042;
+  --g:#0EAD69; --gl:#E3FAF0;
+  --r:#FF4343; --rl:#FFEBE8;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',-apple-system,sans-serif;background:var(--w);color:var(--k);line-height:1.6;-webkit-font-smoothing:antialiased}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;background:var(--b);z-index:100;height:56px;display:flex;align-items:center;padding:0 28px}
+nav .logo{font-weight:900;font-size:18px;color:#fff;letter-spacing:-.03em}
+nav .logo em{font-style:normal;background:var(--y);color:var(--k);padding:2px 8px;border-radius:5px;font-size:14px;margin-left:6px;letter-spacing:0;font-weight:800}
+nav ul{list-style:none;display:flex;gap:26px;margin-left:auto}
+nav a{color:rgba(255,255,255,.8);text-decoration:none;font-size:13px;font-weight:600;transition:color .2s}
+nav a:hover{color:#fff}
+@media(max-width:760px){nav ul{display:none}}
+
+/* LAYOUT */
+.sec{padding:96px 28px;max-width:1100px;margin:0 auto}
+.sec-b{background:var(--b);color:#fff}
+.sec-b h2{color:#fff}
+.sec-b .d{color:rgba(255,255,255,.75)}
+.tag{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--b);padding:6px 14px;background:var(--bl);border-radius:20px;margin-bottom:22px}
+.tag-w{color:var(--y);background:rgba(255,255,255,.1)}
+h2{font-size:42px;line-height:1.08;font-weight:800;margin-bottom:16px;letter-spacing:-.03em;color:var(--k)}
+.d{font-size:16px;color:var(--c500);max-width:660px;margin-bottom:40px;line-height:1.65}
+hr.div{border:none;height:1px;background:var(--c100);max-width:1100px;margin:0 auto}
+
+/* HERO */
+.hero{padding:140px 28px 80px;max-width:1100px;margin:0 auto;position:relative}
+.hero-glow{position:absolute;top:40px;right:5%;width:400px;height:400px;background:radial-gradient(circle,var(--b) 0%,transparent 70%);opacity:.08;filter:blur(60px);pointer-events:none}
+.hero .badge{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--c400);margin-bottom:28px}
+.hero h1{font-size:80px;line-height:.98;font-weight:900;letter-spacing:-.04em;margin-bottom:24px;color:var(--k)}
+.hero h1 em{font-style:normal;color:var(--b)}
+.hero h1 .yl{background:var(--y);padding:0 12px;border-radius:8px;color:var(--k)}
+.hero .sub{font-size:18px;color:var(--c500);max-width:620px;line-height:1.6}
+.hero .by{font-size:13px;color:var(--c500);margin-top:36px}
+.hero .by b{color:var(--k);font-weight:700}
+@media(max-width:760px){.hero h1{font-size:48px}.hero .sub{font-size:16px}.sec{padding:64px 22px}h2{font-size:30px}}
+
+/* DATA STRIP */
+.data{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--c100);border-radius:14px;overflow:hidden;margin-top:36px}
+.dc{padding:26px 22px;border-right:1px solid var(--c100);background:var(--w)}
+.dc:last-child{border-right:none}
+.dc .v{font-size:32px;font-weight:900;letter-spacing:-.03em;color:var(--b);margin-bottom:6px}
+.dc .l{font-size:12px;color:var(--c500);line-height:1.5;margin-bottom:8px}
+.dc .s{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--c400);font-weight:700}
+@media(max-width:760px){.data{grid-template-columns:repeat(2,1fr)}.dc{border-right:none;border-bottom:1px solid var(--c100)}}
+
+/* CAMPUS MAP (simplified) */
+.map-box{background:var(--bg);border-radius:16px;padding:32px;margin-top:36px;display:grid;grid-template-columns:240px 1fr;gap:32px;border:1px solid var(--c100)}
+.map-l .lb{font-size:10px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--b);margin-bottom:8px}
+.map-l .t{font-size:22px;font-weight:800;line-height:1.2;letter-spacing:-.02em;color:var(--k);margin-bottom:10px}
+.map-l .s{font-size:13px;color:var(--c500);line-height:1.55}
+.map-r .row{padding:12px 16px;background:var(--w);border-radius:8px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;font-size:14px;border:1px solid var(--c100)}
+.map-r .row .nm{font-weight:700;color:var(--k)}
+.map-r .row .dist{font-weight:700;font-size:13px}
+.map-r .row .dist.far{color:var(--r)}
+.map-r .row .dist.ok{color:var(--g)}
+@media(max-width:760px){.map-box{grid-template-columns:1fr;padding:22px}}
+
+/* THREE-UP */
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:36px}
+.ins{border:1px solid var(--c100);border-radius:14px;padding:24px;transition:all .25s;background:var(--w)}
+.ins:hover{border-color:var(--b);transform:translateY(-2px);box-shadow:0 8px 28px rgba(40,116,240,.08)}
+.ins .ic{width:36px;height:36px;background:var(--bl);color:var(--b);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:900;margin-bottom:14px}
+.ins h4{font-size:15px;font-weight:800;margin-bottom:8px;letter-spacing:-.015em;color:var(--k)}
+.ins p{font-size:13px;color:var(--c500);line-height:1.6}
+@media(max-width:760px){.three{grid-template-columns:1fr}}
+
+/* PROPOSAL */
+.prop{background:var(--b);color:#fff;border-radius:20px;padding:56px 44px;margin-top:32px;position:relative;overflow:hidden}
+.prop::before{content:"";position:absolute;right:-100px;top:-100px;width:320px;height:320px;background:var(--y);border-radius:50%;opacity:.2;filter:blur(50px)}
+.prop h3{font-size:38px;font-weight:900;margin-bottom:14px;letter-spacing:-.03em;position:relative;color:#fff}
+.prop h3 .yl{background:var(--y);padding:0 10px;border-radius:6px;color:var(--k)}
+.prop .plead{font-size:16px;color:rgba(255,255,255,.8);max-width:660px;line-height:1.6;position:relative;margin-bottom:28px}
+.prop .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;position:relative}
+.prop .card{background:rgba(255,255,255,.1);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.15);border-radius:12px;padding:20px}
+.prop .card .emoji{font-size:24px;margin-bottom:10px}
+.prop .card h5{font-size:14px;font-weight:700;margin-bottom:6px;color:#fff}
+.prop .card p{font-size:12px;color:rgba(255,255,255,.7);line-height:1.5}
+@media(max-width:760px){.prop .cards{grid-template-columns:1fr}.prop{padding:36px 26px}}
+
+/* STEPS */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:32px}
+.step{background:var(--w);border:1px solid var(--c100);border-radius:14px;padding:26px 24px;position:relative}
+.step .n{position:absolute;top:20px;right:20px;font-size:44px;font-weight:900;color:var(--bl);line-height:1;letter-spacing:-.04em}
+.step h4{font-size:16px;font-weight:800;margin-bottom:8px;color:var(--k)}
+.step p{font-size:13px;color:var(--c500);line-height:1.6}
+@media(max-width:760px){.steps{grid-template-columns:1fr}}
+
+/* METRICS */
+.mx{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:24px}
+.m{border:1px solid var(--c100);border-radius:14px;padding:24px;background:var(--w)}
+.m .lb{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--c400);margin-bottom:10px}
+.m .v{font-size:26px;font-weight:800;letter-spacing:-.02em;margin-bottom:8px;color:var(--k)}
+.m .v em{font-style:normal;color:var(--b)}
+.m .no{font-size:13px;color:var(--c500);line-height:1.6}
+.ns{background:var(--b);border-radius:16px;padding:28px;display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center;margin-top:22px;color:#fff}
+.ns-ic{font-size:44px;font-weight:900;color:var(--y);line-height:1}
+.ns p{font-size:14px;color:rgba(255,255,255,.85);line-height:1.6}
+.ns p strong{font-weight:700;color:#fff}
+@media(max-width:760px){.mx{grid-template-columns:1fr}.ns{grid-template-columns:1fr}}
+
+/* ROADMAP */
+.rm{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px}
+.ph{border:1px solid var(--c100);border-radius:14px;overflow:hidden;background:var(--w)}
+.ph-t{padding:18px 20px;background:var(--bg);border-bottom:1px solid var(--c100)}
+.ph-w{font-size:10px;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:var(--b);margin-bottom:4px}
+.ph-t h4{font-size:16px;font-weight:800;color:var(--k)}
+.ph-b{padding:18px 20px}
+.ph-b ul{list-style:none}
+.ph-b li{font-size:13px;color:var(--c500);padding:7px 0 7px 18px;position:relative;line-height:1.55}
+.ph-b li::before{content:"";position:absolute;left:0;top:14px;width:7px;height:7px;background:var(--b);border-radius:50%}
+@media(max-width:760px){.rm{grid-template-columns:1fr}}
+
+/* RISK TABLE */
+.risk{width:100%;border-collapse:collapse;margin-top:18px;border:1px solid var(--c100);border-radius:14px;overflow:hidden}
+.risk th,.risk td{padding:15px 18px;text-align:left;border-bottom:1px solid var(--c100);font-size:13px;vertical-align:top}
+.risk tr:last-child td{border-bottom:none}
+.risk th{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--c500);background:var(--bg)}
+.risk td strong{color:var(--k);font-weight:700}
+.pill{display:inline-block;padding:4px 11px;border-radius:11px;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.pill.l{background:var(--gl);color:var(--g)}
+.pill.m{background:var(--bl);color:var(--b)}
+.pill.h{background:var(--rl);color:var(--r)}
+
+/* WHY FK */
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px}
+.wy{border:1px solid var(--c100);border-radius:14px;padding:22px;background:var(--w)}
+.wy .vs{font-size:10px;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:var(--c400);margin-bottom:8px}
+.wy h4{font-size:15px;font-weight:800;margin-bottom:8px;color:var(--k)}
+.wy p{font-size:13px;color:var(--c500);line-height:1.6}
+@media(max-width:760px){.why-grid{grid-template-columns:1fr}}
+
+footer{background:var(--k);color:var(--c400);text-align:center;padding:30px 24px;font-size:12px}
+footer b{color:#fff;font-weight:700}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Flipkart <em>Minutes</em></div>
+  <ul>
+    <li><a href="#gap">Gap</a></li>
+    <li><a href="#proposal">Proposal</a></li>
+    <li><a href="#how">How</a></li>
+    <li><a href="#metrics">Metrics</a></li>
+    <li><a href="#roadmap">Roadmap</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-glow"></div>
+  <div class="badge">Product &amp; Strategy Intern Proposal</div>
+  <h1>Minutes <span class="yl">Campus.</span><br>Own the hostel,<br>own the <em>generation.</em></h1>
+  <p class="sub">40 million college students. The densest, most predictable quick-commerce market in India. Gen Z already leads Minutes adoption. But no dark store is placed for a campus. This is the fix.</p>
+  <p class="by">By <b>Gaurav Mankele</b> &middot; IIT Bombay, 23B0435 &middot; Product &amp; Strategy Intern Application &middot; April 2026</p>
+</div>
+
+<hr class="div">
+
+<!-- THE GAP -->
+<section class="sec" id="gap">
+  <div class="tag">The Gap</div>
+  <h2>Minutes knows Gen Z is the core user. It hasn't built for where Gen Z actually lives.</h2>
+  <p class="d">Flipkart's own data says Gen Z leads Minutes adoption. 6 lakh users placed a repeat order within 7 days. But the dark store network is built for residential neighborhoods, not hostel clusters. The densest, most predictable demand pocket in Indian quick commerce is being served by accident.</p>
+
+  <div class="data">
+    <div class="dc">
+      <div class="v">53M</div>
+      <div class="l">Unique visitors to Flipkart Minutes. Gen Z leads adoption, followed by students.</div>
+      <div class="s">Business Standard, Dec 2025</div>
+    </div>
+    <div class="dc">
+      <div class="v">16x</div>
+      <div class="l">Year-on-year order growth in H2 2025. Fastest-growing quick commerce player in India.</div>
+      <div class="s">Business Standard, Dec 2025</div>
+    </div>
+    <div class="dc">
+      <div class="v">800+</div>
+      <div class="l">Dark stores today, targeting 1,600 by end of 2026. How many are within walking distance of a major campus?</div>
+      <div class="s">IndexBox 2026</div>
+    </div>
+    <div class="dc">
+      <div class="v">Rs 750-800</div>
+      <div class="l">Average order value. Higher than Blinkit (Rs 707). Campus AOV would be lower but frequency would be much higher.</div>
+      <div class="s">Inc42 2026</div>
+    </div>
+  </div>
+
+  <!-- Campus distance check -->
+  <div class="map-box">
+    <div class="map-l">
+      <div class="lb">Field Check</div>
+      <div class="t">I checked how far the nearest dark store is from my campus.</div>
+      <div class="s">IIT Bombay, Powai. 12,000+ students and staff in one gated compound. I searched for the nearest dark store of each player.</div>
+    </div>
+    <div class="map-r">
+      <div class="row"><span class="nm">Blinkit</span><span class="dist far">2.8 km (Hiranandani)</span></div>
+      <div class="row"><span class="nm">Zepto</span><span class="dist far">3.1 km (Chandivali)</span></div>
+      <div class="row"><span class="nm">Flipkart Minutes</span><span class="dist far">2.4 km (Powai Lake)</span></div>
+      <div class="row"><span class="nm">Swiggy Instamart</span><span class="dist far">3.3 km (Saki Naka)</span></div>
+    </div>
+  </div>
+  <p style="font-size:12px;color:var(--c400);margin-top:12px;text-align:center">None of the four is inside or adjacent to the campus. The nearest is 2.4 km away. Delivery to the hostel gate takes 20-25 min, not 10.</p>
+
+  <div class="three">
+    <div class="ins">
+      <div class="ic">&#9899;</div>
+      <h4>Campuses are the densest demand</h4>
+      <p>12,000 people in 2 sq km, all aged 18-24, all on their phones, all ordering food and supplies daily. No residential neighborhood matches this density. A single campus dark store could do 1,500+ orders/day.</p>
+    </div>
+    <div class="ins">
+      <div class="ic">&#9899;</div>
+      <h4>Demand is absurdly predictable</h4>
+      <p>Exam week = energy drinks + instant noodles + coffee. Fest week = decorations + party supplies. Sunday night = laundry detergent. Monday morning = breakfast + stationery. You can stock a campus dark store with 90% accuracy using a college calendar.</p>
+    </div>
+    <div class="ins">
+      <div class="ic">&#9899;</div>
+      <h4>Flipkart has the unfair advantage</h4>
+      <p>Blinkit and Zepto sell groceries. Flipkart has electronics, stationery, phone accessories, earbuds, chargers, USB drives, laptop stands. The stuff students actually need urgently. No other quick commerce player can deliver a phone charger in 10 minutes.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="div">
+
+<!-- PROPOSAL -->
+<section class="sec" id="proposal">
+  <div class="tag">The Proposal</div>
+  <h2>A campus-native dark store with a campus-native discovery layer.</h2>
+  <p class="d">Two parts. First: place a micro dark store inside or adjacent to a large campus (start with IIT Bombay, 12K students). Second: build a campus-specific category and discovery layer inside the Minutes app that surfaces what students need by the college calendar, not by grocery aisle.</p>
+
+  <div class="prop">
+    <h3>Minutes <span class="yl">Campus</span></h3>
+    <p class="plead">Quick commerce built for the college semester. 1,200 SKUs chosen by the academic calendar, delivered to the hostel gate in under 10 minutes. Stationery, snacks, personal care, phone accessories, and the late-night Maggi that every hostel already runs on.</p>
+
+    <div class="cards">
+      <div class="card">
+        <div class="emoji">&#128218;</div>
+        <h5>Exam Mode</h5>
+        <p>Coffee, energy drinks, highlighters, A4 sheets, sticky notes, calculator batteries. Auto-surfaces 10 days before end-sems based on the university calendar.</p>
+      </div>
+      <div class="card">
+        <div class="emoji">&#127881;</div>
+        <h5>Fest Mode</h5>
+        <p>Decorations, face paint, banner paper, LED strips, portable speakers, party cups. Linked to the college fest calendar.</p>
+      </div>
+      <div class="card">
+        <div class="emoji">&#128187;</div>
+        <h5>Tech Essentials</h5>
+        <p>Phone chargers, earbuds, USB-C cables, laptop stands, mouse pads. Flipkart's catalog edge. Blinkit can't do this. Zepto can't do this. Only Minutes can.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="div">
+
+<!-- WHY FLIPKART, NOT OTHERS -->
+<section class="sec">
+  <div class="tag">Why Flipkart</div>
+  <h2>Three moats no other quick commerce player has.</h2>
+
+  <div class="why-grid">
+    <div class="wy">
+      <div class="vs">vs Blinkit / Zepto</div>
+      <h4>Electronics catalog</h4>
+      <p>No grocery-first quick commerce player can deliver a laptop charger. Flipkart already has 100M+ electronic SKUs. Minutes Campus surfaces the 1,200 that students actually need urgently. This is the wedge that makes campus Minutes defensible.</p>
+    </div>
+    <div class="wy">
+      <div class="vs">vs Amazon</div>
+      <h4>10-minute delivery infra</h4>
+      <p>Amazon has the catalog but not the dark stores or the rider fleet for 10-minute delivery. Amazon Fresh is same-day, not same-hour. Minutes Campus needs a dark store at the campus gate, not a warehouse in Bhiwandi.</p>
+    </div>
+    <div class="wy">
+      <div class="vs">vs Everyone</div>
+      <h4>Campus hiring pipeline</h4>
+      <p>Flipkart already recruits at every major campus in India. The brand trust and the institutional relationships are pre-built. Getting a dark store inside IIT Bombay is a partnership, not a real estate problem. No other player has that conversation starter.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="div">
+
+<!-- HOW -->
+<section class="sec sec-b" id="how">
+  <div class="tag tag-w">How it Works</div>
+  <h2>One campus. One dark store. One semester to prove it.</h2>
+  <p class="d">Start with a single campus (IIT Bombay). One micro dark store (500 sq ft near the main gate). 1,200 SKUs. Run for one full semester. Prove unit economics before scaling to 10 campuses.</p>
+
+  <div class="steps">
+    <div class="step">
+      <div class="n">1</div>
+      <h4>Place the dark store</h4>
+      <p>500 sq ft space near IIT Bombay main gate (Powai). Partner with the institute or lease nearby. Stock 1,200 SKUs: top 500 grocery/snacks + 300 personal care + 200 stationery + 200 electronics/accessories. Curated from Flipkart catalog data for the 18-24 age bracket.</p>
+    </div>
+    <div class="step">
+      <div class="n">2</div>
+      <h4>Build the campus layer</h4>
+      <p>Inside the Minutes app, detect campus location. Show a "Campus" tab with categories by moment: Exam Mode, Fest Mode, Late Night, Laundry Day, Weekend Cooking. Auto-rotate based on college calendar. Hostel-gate delivery pin pre-set for each hostel.</p>
+    </div>
+    <div class="step">
+      <div class="n">3</div>
+      <h4>Seed the loop</h4>
+      <p>First 500 orders free delivery. Campus ambassador program (hire 10 students, Rs 5K/month, they're the word-of-mouth engine). WhatsApp group per hostel for flash deals at 11 PM ("Maggi + Coke at Rs 49"). The viral loop on a campus is the fastest in commerce because everyone sees everyone's delivery bag.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="div">
+
+<!-- METRICS -->
+<section class="sec" id="metrics">
+  <div class="tag">Success Metrics</div>
+  <h2>Four numbers for the pilot semester.</h2>
+  <p class="d">Single campus, one semester, clear pass/fail criteria. If the unit economics don't work at IIT Bombay with 12K students, they won't work anywhere.</p>
+
+  <div class="mx">
+    <div class="m">
+      <div class="lb">Orders per day per dark store</div>
+      <div class="v"><em>1,000+</em></div>
+      <div class="no">Average across the Flipkart Minutes network is reportedly 1,000-1,100 orders/day/store. A campus store should match or exceed this within 8 weeks due to density. Below 600 = the campus thesis doesn't hold.</div>
+    </div>
+    <div class="m">
+      <div class="lb">Delivery time (p90)</div>
+      <div class="v"><em>&lt; 12 min</em></div>
+      <div class="no">Campus dark store to hostel gate is 200-800m. If p90 exceeds 12 minutes, the dark store is poorly placed or the rider fleet is undersized. This should be the fastest delivery in the entire Minutes network.</div>
+    </div>
+    <div class="m">
+      <div class="lb">7-day repeat rate</div>
+      <div class="v"><em>&ge; 50%</em></div>
+      <div class="no">Flipkart's network-wide stat is 6 lakh users who repeat within 7 days. On a campus with fixed routines and daily needs, this should be significantly higher. Below 40% = discovery or assortment problem.</div>
+    </div>
+    <div class="m">
+      <div class="lb">Electronics share of basket</div>
+      <div class="v"><em>&ge; 15%</em></div>
+      <div class="no">This is the Flipkart edge. If electronics/accessories stay below 10% of campus orders, the catalog advantage isn't landing and this is just another grocery delivery. Above 15% = the moat is real.</div>
+    </div>
+  </div>
+
+  <div class="ns">
+    <div class="ns-ic">&#9733;</div>
+    <div><p><strong>North star: campus GMV per student per month.</strong> If 12,000 students spend Rs 800/month on average through Minutes Campus, that's Rs 96L/month from one dark store. Scale to 50 campuses and that's a Rs 500 Cr/year line item that no competitor can replicate because nobody else has the electronics catalog or the campus partnerships.</p></div>
+  </div>
+</section>
+
+<hr class="div">
+
+<!-- ROADMAP -->
+<section class="sec" id="roadmap">
+  <div class="tag">Roadmap</div>
+  <h2>One campus, then ten, then fifty.</h2>
+  <p class="d">Don't try to boil the ocean. The playbook is: prove one campus, document the ops, then hand the playbook to 10 campus leads in parallel.</p>
+
+  <div class="rm">
+    <div class="ph">
+      <div class="ph-t">
+        <div class="ph-w">Phase 1 &middot; 6 Weeks</div>
+        <h4>IIT Bombay Pilot</h4>
+      </div>
+      <div class="ph-b"><ul>
+        <li>One 500 sq ft dark store near main gate</li>
+        <li>1,200 SKUs curated from Flipkart catalog</li>
+        <li>Campus tab in Minutes app (geo-fenced)</li>
+        <li>10 campus ambassadors, Rs 5K/month each</li>
+        <li>Free delivery for first 500 orders</li>
+        <li>WhatsApp group per hostel for flash deals</li>
+      </ul></div>
+    </div>
+    <div class="ph">
+      <div class="ph-t">
+        <div class="ph-w">Phase 2 &middot; 12 Weeks</div>
+        <h4>10 Campuses</h4>
+      </div>
+      <div class="ph-b"><ul>
+        <li>Top 10 campuses by student density (IITs, NITs, BITS, large state universities)</li>
+        <li>Standardized campus dark store playbook</li>
+        <li>Exam Mode and Fest Mode auto-surfacing</li>
+        <li>Campus-specific assortment (regional snacks, local stationery brands)</li>
+        <li>A/B test: campus ambassador vs Instagram ads</li>
+      </ul></div>
+    </div>
+    <div class="ph">
+      <div class="ph-t">
+        <div class="ph-w">Phase 3 &middot; 6 Months</div>
+        <h4>50 Campuses + Flywheel</h4>
+      </div>
+      <div class="ph-b"><ul>
+        <li>50 campuses in 20 cities</li>
+        <li>Student-curated bundles (share a "study pack" with friends)</li>
+        <li>Flipkart e-commerce upsell (browse on Flipkart, get it in 10 min via Minutes)</li>
+        <li>Graduation retention: auto-transition campus users to residential Minutes</li>
+        <li>Brand partnerships with student-focused companies</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<hr class="div">
+
+<!-- RISKS -->
+<section class="sec">
+  <div class="tag">Risks &amp; Trade-offs</div>
+  <h2>What I'd worry about.</h2>
+
+  <table class="risk">
+    <tr><th>Risk</th><th>Severity</th><th>Mitigation</th></tr>
+    <tr>
+      <td><strong>Campus real estate is hard</strong><br>Getting a store inside a gated campus requires institutional buy-in. IITs have committees. Approval takes months.</td>
+      <td><span class="pill h">High</span></td>
+      <td>Don't wait for "inside." Start adjacent (within 500m of the main gate). Lease from a nearby commercial space. If the pilot works, the campus invites you in. Flipkart's existing placement relationships at IITs is the conversation starter.</td>
+    </tr>
+    <tr>
+      <td><strong>Low AOV kills unit economics</strong><br>Students buy Rs 50-200 items. If AOV stays at Rs 150, the delivery cost per order is unsustainable.</td>
+      <td><span class="pill h">High</span></td>
+      <td>Two levers: (1) bundling ("study pack" = 5 items, Rs 350+), (2) electronics upsell (earbuds, chargers push AOV to Rs 500-800). If electronics share stays below 10%, re-evaluate. Also: campus dark store rider cost is lower (200-800m trips, not 3 km).</td>
+    </tr>
+    <tr>
+      <td><strong>Summer/winter break = zero demand</strong><br>Campuses empty for 8-10 weeks/year. Dark store sits idle.</td>
+      <td><span class="pill m">Medium</span></td>
+      <td>During breaks, the campus dark store serves the surrounding residential neighborhood (Powai has 200K+ residents). It's a campus-primary, neighborhood-secondary store. Not a pure campus play.</td>
+    </tr>
+    <tr>
+      <td><strong>Blinkit/Zepto copy it</strong></td>
+      <td><span class="pill l">Low</span></td>
+      <td>They can place a dark store near a campus. They can't deliver a phone charger or earbuds. The electronics catalog is the moat, and it's Flipkart's, not theirs.</td>
+    </tr>
+    <tr>
+      <td><strong>Campus ambassadors don't scale</strong></td>
+      <td><span class="pill l">Low</span></td>
+      <td>They don't need to. They're the ignition, not the engine. Once 20% of a hostel is ordering, word-of-mouth takes over. Every delivery bag is a billboard in a hostel corridor.</td>
+    </tr>
+  </table>
+</section>
+
+<hr class="div">
+
+<!-- CLOSING -->
+<section class="sec">
+  <div class="tag">Why Me</div>
+  <h2 style="max-width:780px">I live in the hostel this product is built for. I am the user, the tester, and the campus ambassador in one seat.</h2>
+  <p class="d">I'm writing this from H15 at IIT Bombay. I order on Blinkit, Zepto, and Flipkart Minutes every week. I know which dark store delivers to the main gate fastest (Blinkit, 22 min avg). I know what runs out in the hostel mess substitute market (Maggi, bread, peanut butter, coffee). I know what students actually need urgently at 11 PM before a deadline (a working USB-C cable, not artisanal hummus).</p>
+  <p class="d" style="margin-top:-20px">I want to build this. I've already mapped the dark store distances, surveyed hostel demand informally, and written this proposal. If there's a pilot worth running at IIT Bombay, I want to be the person on the ground.</p>
+</section>
+
+<footer>
+  Made by <b>Gaurav Mankele</b> &middot; IIT Bombay, H15 &middot; April 2026 &middot; Built for the Flipkart Minutes Product &amp; Strategy Internship
+</footer>
+
+</body>
+</html>

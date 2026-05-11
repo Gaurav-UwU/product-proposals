@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pronto Promise | Product Feature Proposal</title>
+    <style>
+        @font-face { font-family:'Inter'; font-weight:400; src:local('Inter-Regular'),url('https://fonts.cdnfonts.com/s/19795/Inter-Regular.woff') format('woff'); }
+        @font-face { font-family:'Inter'; font-weight:500; src:local('Inter-Medium'),url('https://fonts.cdnfonts.com/s/19795/Inter-Medium.woff') format('woff'); }
+        @font-face { font-family:'Inter'; font-weight:700; src:local('Inter-Bold'),url('https://fonts.cdnfonts.com/s/19795/Inter-Bold.woff') format('woff'); }
+        @font-face { font-family:'Inter'; font-weight:900; src:local('Inter-Black'),url('https://fonts.cdnfonts.com/s/19795/Inter-Black.woff') format('woff'); }
+
+        :root {
+            --p: #FF6B35; --pd: #E54E1F; --pl: #FFF1EC;
+            --n: #0F172A; --nl: #1E293B;
+            --c: #06B6D4; --cl: #ECFEFF; --cd: #0891B2;
+            --w: #FFFFFF;
+            --g50: #FAFAFA; --g100: #F1F5F9; --g200: #E2E8F0; --g400: #94A3B8; --g500: #64748B; --g700: #334155;
+            --rd: #DC2626;
+        }
+        *{margin:0;padding:0;box-sizing:border-box}
+        html{scroll-behavior:smooth}
+        body{font-family:'Inter',-apple-system,sans-serif;background:var(--w);color:var(--n);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+
+        /* NAV */
+        nav{position:fixed;top:0;width:100%;background:var(--w);z-index:100;height:56px;display:flex;align-items:center;padding:0 24px;border-bottom:1px solid var(--g100)}
+        .ni{max-width:1100px;width:100%;margin:0 auto;display:flex;align-items:center;justify-content:space-between}
+        .nl{font-weight:900;font-size:22px;color:var(--n);letter-spacing:-0.5px}.nl span{color:var(--p)}
+        .nk{display:flex;gap:4px;list-style:none}
+        .nk a{text-decoration:none;color:var(--n);font-size:13px;font-weight:600;padding:6px 14px;border-radius:20px;transition:background .15s;opacity:.7}
+        .nk a:hover{opacity:1;background:var(--g100)}
+
+        /* HERO - new style: split layout with live countdown */
+        .hero{padding:120px 24px 80px;background:var(--n);color:var(--w);position:relative;overflow:hidden}
+        .hero::before{content:'';position:absolute;width:600px;height:600px;background:radial-gradient(circle,rgba(255,107,53,.25) 0%,transparent 60%);top:-200px;right:-100px;pointer-events:none}
+        .hero::after{content:'';position:absolute;width:500px;height:500px;background:radial-gradient(circle,rgba(6,182,212,.18) 0%,transparent 60%);bottom:-150px;left:-100px;pointer-events:none}
+        .hero-grid{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;position:relative;z-index:2}
+        .hero-left .badge{display:inline-flex;align-items:center;gap:6px;background:rgba(255,107,53,.15);color:var(--p);font-size:11px;font-weight:700;padding:6px 14px;border-radius:20px;margin-bottom:24px;letter-spacing:1px;border:1px solid rgba(255,107,53,.3)}
+        .hero-left .badge::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--p);animation:pulse 2s infinite}
+        @keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+        .hero h1{font-size:62px;font-weight:900;line-height:.95;letter-spacing:-2.5px;margin-bottom:20px}
+        .hero h1 em{font-style:normal;color:var(--p)}
+        .hero .sub{font-size:17px;color:#cbd5e1;line-height:1.6;font-weight:400;margin-bottom:28px;max-width:480px}
+        .hero .by{font-size:13px;color:#64748b;font-weight:500}
+        .hero .by b{color:var(--w);font-weight:700}
+
+        /* Live countdown clock */
+        .clock{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:24px;padding:32px;backdrop-filter:blur(20px);position:relative;overflow:hidden}
+        .clock-label{font-size:10px;color:var(--p);font-weight:800;text-transform:uppercase;letter-spacing:2px;margin-bottom:16px}
+        .clock-svg{width:100%;max-width:280px;display:block;margin:0 auto}
+        .clock-meta{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}
+        .clock-meta-cell{background:rgba(255,255,255,.04);border-radius:12px;padding:12px}
+        .clock-meta-cell .cm-lbl{font-size:9px;color:var(--g400);text-transform:uppercase;letter-spacing:1px;font-weight:700}
+        .clock-meta-cell .cm-val{font-size:18px;color:var(--w);font-weight:900;margin-top:4px;font-variant-numeric:tabular-nums}
+        .clock-meta-cell .cm-val.ok{color:var(--c)}
+
+        /* CONTAINERS */
+        .c{max-width:1100px;margin:0 auto;padding:0 24px}
+        .sec{padding:90px 0}
+        .tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--p);margin-bottom:14px}
+        .sec h2{font-size:36px;font-weight:900;line-height:1.1;letter-spacing:-1px;margin-bottom:14px;max-width:700px}
+        .sec .lead{color:var(--g500);font-size:16px;margin-bottom:48px;max-width:680px;line-height:1.7;font-weight:400}
+
+        /* BIG NUMBER STRIP - different from data grid */
+        .bn-strip{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0;border-top:1px solid var(--g100);border-bottom:1px solid var(--g100);margin-bottom:0}
+        .bn-cell{padding:36px 32px;border-right:1px solid var(--g100)}
+        .bn-cell:last-child{border-right:none}
+        .bn-cell .bn-val{font-size:52px;font-weight:900;color:var(--n);letter-spacing:-2px;line-height:1;display:flex;align-items:baseline;gap:6px}
+        .bn-cell .bn-val span{font-size:20px;color:var(--p);font-weight:800}
+        .bn-cell .bn-lbl{font-size:13px;color:var(--g500);margin-top:12px;line-height:1.5;font-weight:400}
+        .bn-cell .bn-src{font-size:10px;color:var(--g400);margin-top:8px;font-weight:600;letter-spacing:.5px;text-transform:uppercase}
+
+        /* CAUSE TREE - replaces personas, shows why ETAs slip */
+        .cause-tree{background:var(--g50);border-radius:24px;padding:48px;margin-top:0;position:relative;overflow:hidden}
+        .cause-tree::before{content:'';position:absolute;top:0;right:0;width:200px;height:200px;background:radial-gradient(circle,rgba(255,107,53,.08) 0%,transparent 70%)}
+        .cause-tree h3{font-size:22px;font-weight:900;letter-spacing:-.5px;margin-bottom:8px}
+        .cause-tree .ct-sub{font-size:14px;color:var(--g500);margin-bottom:32px;max-width:520px;line-height:1.6}
+        .ct-row{display:grid;grid-template-columns:60px 1fr 80px;gap:16px;align-items:center;padding:18px 0;border-top:1px solid var(--g200);position:relative;z-index:2}
+        .ct-row:first-of-type{border-top:none}
+        .ct-pct{font-size:24px;font-weight:900;color:var(--p);font-variant-numeric:tabular-nums;letter-spacing:-1px}
+        .ct-label{font-size:14px;color:var(--n);font-weight:600;line-height:1.4}
+        .ct-label small{display:block;color:var(--g500);font-size:12px;font-weight:400;margin-top:2px}
+        .ct-bar-wrap{height:8px;background:var(--g200);border-radius:4px;overflow:hidden;position:relative}
+        .ct-bar{height:100%;background:linear-gradient(90deg,var(--p),var(--pd));border-radius:4px}
+
+        /* SOLUTION - new style: hero block with diagonal accent */
+        .sol-hero{background:var(--n);color:var(--w);border-radius:24px;padding:56px;position:relative;overflow:hidden}
+        .sol-hero::before{content:'';position:absolute;top:-50%;right:-10%;width:60%;height:200%;background:linear-gradient(135deg,rgba(255,107,53,.15) 0%,transparent 60%);transform:rotate(15deg)}
+        .sol-hero h3{font-size:36px;font-weight:900;letter-spacing:-1px;margin-bottom:16px;line-height:1.1;position:relative;z-index:2}
+        .sol-hero h3 em{font-style:normal;color:var(--p)}
+        .sol-hero p{font-size:16px;color:#cbd5e1;line-height:1.7;margin-bottom:32px;max-width:640px;position:relative;z-index:2}
+        .sol-pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;position:relative;z-index:2;margin-top:24px}
+        .sol-pillar{background:rgba(255,255,255,.06);backdrop-filter:blur(20px);border-radius:16px;padding:24px;border:1px solid rgba(255,255,255,.08)}
+        .sol-pillar .sp-num{font-size:11px;font-weight:900;color:var(--p);letter-spacing:2px;margin-bottom:12px}
+        .sol-pillar h4{font-size:15px;font-weight:800;margin-bottom:6px}
+        .sol-pillar p{font-size:13px;color:var(--g400);line-height:1.5;margin:0}
+
+        /* COMPARISON TABLE - new section */
+        .cmp-tbl{width:100%;border-collapse:separate;border-spacing:0;margin-top:0;border:1px solid var(--g100);border-radius:16px;overflow:hidden}
+        .cmp-tbl th{background:var(--n);color:var(--w);padding:18px 20px;text-align:left;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.8px}
+        .cmp-tbl th.high{background:var(--p)}
+        .cmp-tbl td{padding:18px 20px;font-size:14px;color:var(--g700);border-bottom:1px solid var(--g100);font-weight:500}
+        .cmp-tbl td.high{background:var(--pl);color:var(--n);font-weight:700}
+        .cmp-tbl tr:last-child td{border-bottom:none}
+        .cmp-tbl td:first-child{font-weight:700;color:var(--n)}
+        .check{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;font-size:13px;font-weight:900}
+        .check.y{background:#dcfce7;color:#166534}
+        .check.n{background:#fef2f2;color:#991b1b}
+
+        /* SCREENS - dark with countdown focus */
+        .scr-sec{background:var(--n);padding:96px 24px;position:relative;color:var(--w)}
+        .scr-sec .tag{color:var(--p)}
+        .scr-sec h2{color:var(--w)}
+        .scr-sec .lead{color:#94a3b8}
+        .ph-row{display:flex;gap:32px;justify-content:center;flex-wrap:wrap;margin-top:48px}
+        .ph{width:260px;flex-shrink:0}
+        .ph-fr{background:#000;border-radius:36px;padding:8px;border:2.5px solid #1e293b;box-shadow:0 32px 80px rgba(255,107,53,.18)}
+        .ph-notch{width:80px;height:6px;background:#1e293b;border-radius:4px;margin:2px auto 6px}
+        .ph-sc{background:var(--w);border-radius:28px;overflow:hidden;min-height:480px;color:var(--n)}
+        .pab{padding:14px 16px;display:flex;justify-content:space-between;align-items:center;background:var(--w);border-bottom:1px solid var(--g100)}
+        .pab .pat{font-weight:900;font-size:16px;color:var(--n)}
+        .pab .pat span{color:var(--p)}
+        .ph-cap{text-align:center;margin-top:14px;font-size:12px;font-weight:700;color:#cbd5e1}
+
+        /* Countdown screen */
+        .pcd-hero{background:var(--n);color:var(--w);padding:32px 16px;text-align:center;position:relative;overflow:hidden}
+        .pcd-hero::before{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:200px;height:200px;background:radial-gradient(circle,rgba(255,107,53,.3) 0%,transparent 60%)}
+        .pcd-status{font-size:9px;font-weight:800;color:var(--p);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:12px;position:relative}
+        .pcd-time{font-size:48px;font-weight:900;color:var(--w);letter-spacing:-2px;line-height:1;position:relative;font-variant-numeric:tabular-nums}
+        .pcd-sub{font-size:11px;color:#94a3b8;margin-top:6px;position:relative}
+        .pcd-bar{height:6px;background:rgba(255,255,255,.1);border-radius:3px;margin-top:18px;overflow:hidden;position:relative}
+        .pcd-bar-fill{height:100%;background:linear-gradient(90deg,var(--p),#FFB000);border-radius:3px;width:35%}
+        .psteps{padding:18px 16px;background:var(--w)}
+        .psteps .ps-title{font-size:12px;font-weight:800;margin-bottom:14px;color:var(--n)}
+        .pstep{display:flex;align-items:center;gap:11px;padding:6px 0}
+        .pstep-dot{width:10px;height:10px;border-radius:50%;background:var(--g200);flex-shrink:0;position:relative}
+        .pstep-dot.done{background:var(--p)}
+        .pstep-dot.live{background:var(--p);box-shadow:0 0 0 4px rgba(255,107,53,.2);animation:pulse 1.5s infinite}
+        .pstep-text{flex:1;font-size:11.5px;color:var(--g500);font-weight:500}
+        .pstep-text.done{color:var(--n);font-weight:600}
+        .pstep-time{font-size:10px;color:var(--g400);font-weight:700;font-variant-numeric:tabular-nums}
+        .pgr{margin:14px 16px;background:var(--pl);border:1px solid #FFD0B8;border-radius:10px;padding:12px;display:flex;align-items:center;gap:10px}
+        .pgr-icn{font-size:18px}
+        .pgr-tx{font-size:11px;color:var(--n);font-weight:600;line-height:1.4}
+        .pgr-tx b{color:var(--p);font-weight:800}
+
+        /* Trust dashboard screen */
+        .tds-hd{padding:14px 16px;background:var(--w);border-bottom:1px solid var(--g100)}
+        .tds-hd .tds-tt{font-size:12px;font-weight:800;color:var(--n)}
+        .tds-hd .tds-st{font-size:9.5px;color:var(--g500);margin-top:2px}
+        .tds-big{padding:20px 16px;text-align:center;background:var(--w)}
+        .tds-pct{font-size:42px;font-weight:900;color:var(--p);letter-spacing:-2px;line-height:1;font-variant-numeric:tabular-nums}
+        .tds-pct-lbl{font-size:10px;color:var(--g500);font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-top:4px}
+        .tds-list{padding:0 16px 14px}
+        .tds-list .tl-tt{font-size:11px;font-weight:800;margin-bottom:10px;color:var(--n)}
+        .tds-row{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:9px 0;border-top:1px solid var(--g100)}
+        .tds-row:first-of-type{border-top:none}
+        .tds-area{font-size:11px;color:var(--n);font-weight:600}
+        .tds-bar-wrap{display:flex;align-items:center;gap:8px}
+        .tds-bar{width:60px;height:5px;background:var(--g100);border-radius:3px;overflow:hidden}
+        .tds-bar-f{height:100%;background:var(--p);border-radius:3px}
+        .tds-num{font-size:10px;color:var(--n);font-weight:800;font-variant-numeric:tabular-nums;min-width:32px;text-align:right}
+
+        /* Miss screen */
+        .pms-hero{background:var(--c);color:var(--w);padding:36px 16px;text-align:center}
+        .pms-icn{font-size:36px;margin-bottom:8px}
+        .pms-tt{font-size:18px;font-weight:900;letter-spacing:-.3px;line-height:1.2}
+        .pms-st{font-size:12px;color:rgba(255,255,255,.85);margin-top:6px;line-height:1.5}
+        .pms-credit{margin:14px 16px;background:var(--cl);border:1px dashed var(--c);border-radius:12px;padding:18px;text-align:center}
+        .pms-credit .pc-amt{font-size:28px;font-weight:900;color:var(--cd);letter-spacing:-1px;font-variant-numeric:tabular-nums}
+        .pms-credit .pc-lbl{font-size:10.5px;color:var(--g500);font-weight:600;margin-top:4px;text-transform:uppercase;letter-spacing:.8px}
+        .pms-list{padding:0 16px 14px}
+        .pms-row{font-size:11.5px;padding:9px 0;border-top:1px solid var(--g100);color:var(--g500);display:flex;justify-content:space-between}
+        .pms-row:first-of-type{border-top:none}
+        .pms-row b{color:var(--n);font-weight:600}
+
+        /* TRUST COMPOUND - bar chart section */
+        .tc-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center}
+        .tc-bars{display:flex;flex-direction:column;gap:24px}
+        .tc-row{}
+        .tc-row .tc-lbl{font-size:13px;font-weight:700;color:var(--n);margin-bottom:8px;display:flex;justify-content:space-between}
+        .tc-row .tc-lbl span{color:var(--p);font-weight:900;font-variant-numeric:tabular-nums}
+        .tc-track{height:14px;background:var(--g100);border-radius:7px;overflow:hidden}
+        .tc-fill{height:100%;background:linear-gradient(90deg,var(--p),var(--pd));border-radius:7px;display:flex;align-items:center;justify-content:flex-end;padding-right:8px;color:var(--w);font-size:10px;font-weight:800}
+        .tc-text h3{font-size:24px;font-weight:900;letter-spacing:-.5px;margin-bottom:12px;line-height:1.2}
+        .tc-text p{font-size:14px;color:var(--g500);line-height:1.7;margin-bottom:14px}
+        .tc-text .tc-note{font-size:11px;color:var(--g400);font-style:italic;line-height:1.5;font-weight:400}
+
+        /* METRICS */
+        .m-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:28px}
+        .m-card{padding:24px;border-radius:16px;background:var(--g50);border:1px solid var(--g100);position:relative;overflow:hidden}
+        .m-card::before{content:'';position:absolute;top:0;left:0;width:4px;height:100%;background:var(--p)}
+        .m-lbl{font-size:11px;font-weight:700;color:var(--g500);text-transform:uppercase;letter-spacing:.8px}
+        .m-val{font-size:28px;font-weight:900;color:var(--p);letter-spacing:-1px;margin:8px 0 6px;line-height:1;font-variant-numeric:tabular-nums}
+        .m-note{font-size:12px;color:var(--g500);line-height:1.5}
+        .ns{background:var(--n);border-radius:20px;padding:36px;color:var(--w);position:relative;overflow:hidden}
+        .ns::before{content:'';position:absolute;top:0;right:0;width:300px;height:300px;background:radial-gradient(circle,rgba(255,107,53,.2) 0%,transparent 60%)}
+        .ns-icon{font-size:48px;margin-bottom:14px;position:relative}
+        .ns-tag{font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--p);margin-bottom:8px;position:relative}
+        .ns h3{font-size:24px;font-weight:900;letter-spacing:-.5px;line-height:1.3;margin-bottom:8px;position:relative;color:var(--w)}
+        .ns p{font-size:14px;line-height:1.7;color:#cbd5e1;position:relative}
+        .ns strong{color:var(--p)}
+
+        /* ROADMAP - vertical stepper, different from 4-card grid */
+        .rm-vert{position:relative;padding-left:44px}
+        .rm-vert::before{content:'';position:absolute;left:14px;top:8px;bottom:8px;width:2px;background:var(--g200)}
+        .rm-step{position:relative;padding-bottom:36px}
+        .rm-step:last-child{padding-bottom:0}
+        .rm-step::before{content:'';position:absolute;left:-37px;top:6px;width:30px;height:30px;border-radius:50%;background:var(--w);border:3px solid var(--p);display:flex;align-items:center;justify-content:center}
+        .rm-step .rm-num{position:absolute;left:-37px;top:6px;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;color:var(--p);z-index:1}
+        .rm-step .rm-ph{font-size:11px;font-weight:800;color:var(--p);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:4px}
+        .rm-step h4{font-size:18px;font-weight:900;letter-spacing:-.3px;margin-bottom:10px;color:var(--n)}
+        .rm-step p{font-size:13px;color:var(--g500);line-height:1.65;margin-bottom:10px}
+        .rm-tags{display:flex;gap:6px;flex-wrap:wrap}
+        .rm-tags span{font-size:11px;font-weight:600;color:var(--g500);background:var(--g100);padding:3px 10px;border-radius:12px}
+
+        /* RISKS */
+        .risk-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+        .risk-card{padding:22px;border-radius:14px;border:1px solid var(--g100);background:var(--w)}
+        .risk-card .rc-tag{display:inline-block;font-size:10px;font-weight:800;padding:3px 10px;border-radius:12px;margin-bottom:10px;text-transform:uppercase;letter-spacing:.8px}
+        .risk-card .rc-tag.h{background:#fef2f2;color:#991b1b}
+        .risk-card .rc-tag.m{background:#fef3c7;color:#92400e}
+        .risk-card .rc-tag.l{background:#dcfce7;color:#166534}
+        .risk-card h4{font-size:15px;font-weight:800;margin-bottom:6px}
+        .risk-card p{font-size:13px;color:var(--g500);line-height:1.6}
+        .risk-card p.mit{margin-top:10px;padding-top:10px;border-top:1px dashed var(--g200);color:var(--n)}
+        .risk-card p.mit b{color:var(--p);font-weight:700}
+
+        /* CTA */
+        .cta{background:var(--p);padding:96px 24px;text-align:center;color:var(--w);position:relative;overflow:hidden}
+        .cta::before{content:'';position:absolute;width:600px;height:600px;background:radial-gradient(circle,rgba(255,255,255,.15) 0%,transparent 60%);top:-300px;left:50%;transform:translateX(-50%)}
+        .cta h2{font-size:42px;font-weight:900;letter-spacing:-1.2px;margin-bottom:14px;line-height:1.1;position:relative}
+        .cta p{font-size:16px;color:rgba(255,255,255,.9);margin-bottom:28px;font-weight:400;position:relative;max-width:540px;margin-left:auto;margin-right:auto}
+        .cta-btn{display:inline-block;background:var(--n);color:var(--w);padding:16px 40px;border-radius:14px;text-decoration:none;font-weight:800;font-size:15px;transition:transform .15s;position:relative}
+        .cta-btn:hover{transform:translateY(-2px)}
+
+        footer{background:var(--n);color:#64748b;text-align:center;padding:28px;font-size:12px}
+
+        @media(max-width:768px){
+            .hero-grid,.tc-grid{grid-template-columns:1fr}
+            .hero h1{font-size:42px}
+            .bn-strip,.sol-pillars,.m-grid{grid-template-columns:1fr 1fr}
+            .risk-grid{grid-template-columns:1fr}
+            .nk{display:none}
+            .sec h2{font-size:28px}
+        }
+        @media(max-width:480px){
+            .bn-strip,.sol-pillars,.m-grid{grid-template-columns:1fr}
+        }
+
+        .fi{opacity:0;transform:translateY(20px);transition:opacity .5s,transform .5s}.fi.v{opacity:1;transform:none}
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="ni">
+        <div class="nl">pronto<span>.</span></div>
+        <ul class="nk">
+            <li><a href="#problem">Problem</a></li>
+            <li><a href="#solution">Solution</a></li>
+            <li><a href="#compare">Compare</a></li>
+            <li><a href="#screens">Screens</a></li>
+            <li><a href="#trust">Trust</a></li>
+            <li><a href="#roadmap">Roadmap</a></li>
+        </ul>
+    </div>
+</nav>
+
+<!-- HERO with live countdown -->
+<div class="hero">
+    <div class="hero-grid">
+        <div class="hero-left">
+            <div class="badge">PRODUCT FEATURE PROPOSAL</div>
+            <h1>Pronto<br><em>Promise</em>.</h1>
+            <p class="sub">10 minutes is your tagline. Make it your contract. A visible countdown, an automatic refund, a public trust dashboard. Stop selling speed. Start guaranteeing it.</p>
+            <p class="by">By <b>Gaurav</b> &middot; Product & Strategy Intern Application &middot; April 2026</p>
+        </div>
+        <div class="clock">
+            <div class="clock-label">Live Countdown Demo</div>
+            <svg class="clock-svg" viewBox="0 0 200 200">
+                <circle cx="100" cy="100" r="86" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="10"/>
+                <circle cx="100" cy="100" r="86" fill="none" stroke="#FF6B35" stroke-width="10" stroke-linecap="round"
+                        stroke-dasharray="540" stroke-dashoffset="190" transform="rotate(-90 100 100)"/>
+                <text x="100" y="92" text-anchor="middle" fill="#fff" font-size="48" font-weight="900" font-family="Inter">06:42</text>
+                <text x="100" y="118" text-anchor="middle" fill="#94a3b8" font-size="11" font-weight="700" letter-spacing="1.5">REMAINING</text>
+                <text x="100" y="140" text-anchor="middle" fill="#06B6D4" font-size="10" font-weight="600">On track for 10:00 promise</text>
+            </svg>
+            <div class="clock-meta">
+                <div class="clock-meta-cell">
+                    <div class="cm-lbl">Order placed</div>
+                    <div class="cm-val">3:18 ago</div>
+                </div>
+                <div class="clock-meta-cell">
+                    <div class="cm-lbl">If we miss</div>
+                    <div class="cm-val ok">Rs 200 credit</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- DATA SECTION with big numbers strip -->
+<section class="sec" id="problem">
+    <div class="c fi">
+        <div class="tag">The Problem</div>
+        <h2>"10 minutes" is a marketing line, not a product feature.</h2>
+        <p class="lead">Every quick-commerce app says it. None of them stand behind it. The customer never sees a real countdown. Late deliveries don't trigger anything. Pronto's whole pitch is speed and reliability, but right now there's no way for a customer to know if Pronto is actually faster than Blinkit until after they've ordered.</p>
+
+        <div class="bn-strip">
+            <div class="bn-cell">
+                <div class="bn-val">$5.5<span>B</span></div>
+                <div class="bn-lbl">India quick-commerce GMV expected by 2025. Speed is the only meaningful differentiator left.</div>
+                <div class="bn-src">Redseer 2024</div>
+            </div>
+            <div class="bn-cell">
+                <div class="bn-val">12-18<span>min</span></div>
+                <div class="bn-lbl">Actual industry-wide median for "10-minute" delivery. The promise breaks more than it holds.</div>
+                <div class="bn-src">Industry estimates</div>
+            </div>
+            <div class="bn-cell">
+                <div class="bn-val">+9%<span>each min</span></div>
+                <div class="bn-lbl">Cart abandonment rises for every minute promised ETA slips. Reliability is the conversion lever.</div>
+                <div class="bn-src">Baymard Institute, e-commerce</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CAUSE TREE: why ETAs slip -->
+<section class="sec" style="padding-top:0">
+    <div class="c fi">
+        <div class="cause-tree">
+            <h3>Why ETAs slip today (and why customers blame Pronto for all of it)</h3>
+            <p class="ct-sub">Most "late" orders aren't a single failure. They're a stack of small ones. Pronto can't fix all of these instantly, but it can be the only player that's transparent about which one happened.</p>
+
+            <div class="ct-row">
+                <div class="ct-pct">~40%</div>
+                <div class="ct-label">Picker delay at the store
+                    <small>Slow find time, out-of-stock substitution, batch waiting for a second order</small>
+                </div>
+                <div class="ct-bar-wrap"><div class="ct-bar" style="width:80%"></div></div>
+            </div>
+            <div class="ct-row">
+                <div class="ct-pct">~30%</div>
+                <div class="ct-label">Rider routing
+                    <small>Wrong building, multi-stop pooling, traffic since order time</small>
+                </div>
+                <div class="ct-bar-wrap"><div class="ct-bar" style="width:60%"></div></div>
+            </div>
+            <div class="ct-row">
+                <div class="ct-pct">~20%</div>
+                <div class="ct-label">Customer-side
+                    <small>Unanswered call, gate access, wrong floor</small>
+                </div>
+                <div class="ct-bar-wrap"><div class="ct-bar" style="width:40%"></div></div>
+            </div>
+            <div class="ct-row">
+                <div class="ct-pct">~10%</div>
+                <div class="ct-label">System / app issues
+                    <small>Order routing bug, payment lag, store offline</small>
+                </div>
+                <div class="ct-bar-wrap"><div class="ct-bar" style="width:20%"></div></div>
+            </div>
+
+            <p style="font-size:12px;color:var(--g400);font-style:italic;margin-top:24px;line-height:1.6">Splits are illustrative based on industry research and conversations with riders / pickers. Pronto can run real telemetry to confirm the actual mix. The point: customers can't tell which of these caused their late order, so they assume the brand is unreliable. Promise makes the cause visible.</p>
+        </div>
+    </div>
+</section>
+
+<!-- SOLUTION HERO BLOCK -->
+<section class="sec" id="solution" style="padding-top:0">
+    <div class="c fi">
+        <div class="sol-hero">
+            <div class="tag" style="color:var(--p)">The Solution</div>
+            <h3>Pronto Promise: <em>turn the tagline into a contract.</em></h3>
+            <p>Four mechanics, working together. Visible countdown the customer sees from order placement. Auto-credit if we miss the 10 minutes, no help-ticket needed. Public trust dashboard so customers know our real on-time rate before ordering. And an internal store-level leaderboard so accountability lives inside the org, not just outside.</p>
+
+            <div class="sol-pillars">
+                <div class="sol-pillar">
+                    <div class="sp-num">PILLAR 01</div>
+                    <h4>Live Countdown</h4>
+                    <p>Customer sees a real ticker from minute zero. Color shifts at 7-minute mark. No vague "out for delivery."</p>
+                </div>
+                <div class="sol-pillar">
+                    <div class="sp-num">PILLAR 02</div>
+                    <h4>Auto-Credit on Miss</h4>
+                    <p>Hit 10:01 without delivery? Rs 100-200 credit lands in wallet automatically. No support ticket. No friction.</p>
+                </div>
+                <div class="sol-pillar">
+                    <div class="sp-num">PILLAR 03</div>
+                    <h4>Public Trust Dashboard</h4>
+                    <p>Real-time on-time % per area, per store. Customer sees Pronto's actual speed before placing the order.</p>
+                </div>
+                <div class="sol-pillar">
+                    <div class="sp-num">PILLAR 04</div>
+                    <h4>Store Leaderboard</h4>
+                    <p>Internal weekly leaderboard. Best store wins recognition. Accountability built into operations.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- COMPARISON TABLE -->
+<section class="sec" id="compare" style="padding-top:0">
+    <div class="c fi">
+        <div class="tag">Why Now</div>
+        <h2>What Pronto Promise gives Pronto that no competitor has.</h2>
+        <p class="lead">Bigger players can't easily copy this without conceding their own miss rate. That's the wedge.</p>
+
+        <table class="cmp-tbl">
+            <thead>
+                <tr>
+                    <th></th>
+                    <th>Pronto today</th>
+                    <th class="high">With Promise</th>
+                    <th>Blinkit</th>
+                    <th>Zepto</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>Stated 10-min promise</td><td><span class="check y">&#10003;</span></td><td class="high"><span class="check y">&#10003;</span></td><td><span class="check y">&#10003;</span></td><td><span class="check y">&#10003;</span></td></tr>
+                <tr><td>Live countdown to customer</td><td><span class="check n">&times;</span></td><td class="high"><span class="check y">&#10003;</span></td><td><span class="check n">&times;</span></td><td><span class="check n">&times;</span></td></tr>
+                <tr><td>Auto-credit on miss (no ticket)</td><td><span class="check n">&times;</span></td><td class="high"><span class="check y">&#10003;</span></td><td><span class="check n">&times;</span></td><td><span class="check n">&times;</span></td></tr>
+                <tr><td>Public on-time dashboard</td><td><span class="check n">&times;</span></td><td class="high"><span class="check y">&#10003;</span></td><td><span class="check n">&times;</span></td><td><span class="check n">&times;</span></td></tr>
+                <tr><td>Cause-of-delay shown to customer</td><td><span class="check n">&times;</span></td><td class="high"><span class="check y">&#10003;</span></td><td><span class="check n">&times;</span></td><td><span class="check n">&times;</span></td></tr>
+                <tr><td>Internal store leaderboard</td><td><span class="check n">&times;</span></td><td class="high"><span class="check y">&#10003;</span></td><td>?</td><td>?</td></tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<!-- SCREENS -->
+<div class="scr-sec" id="screens">
+    <div class="c fi">
+        <div class="tag">Product Screens</div>
+        <h2>Three screens, one feature.</h2>
+        <p class="lead">The whole flow, from order placement to a missed-promise credit, is the product.</p>
+
+        <div class="ph-row">
+            <!-- Screen 1: Live countdown -->
+            <div>
+                <div class="ph"><div class="ph-fr"><div class="ph-notch"></div><div class="ph-sc">
+                    <div class="pab"><span class="pat">pronto<span>.</span></span><span style="font-size:14px">&#9776;</span></div>
+                    <div class="pcd-hero">
+                        <div class="pcd-status">&#9889; YOUR PRONTO IS COMING</div>
+                        <div class="pcd-time">06:42</div>
+                        <div class="pcd-sub">Promise honored if delivered by 10:00</div>
+                        <div class="pcd-bar"><div class="pcd-bar-fill"></div></div>
+                    </div>
+                    <div class="psteps">
+                        <div class="ps-title">What's happening right now</div>
+                        <div class="pstep">
+                            <span class="pstep-dot done"></span>
+                            <span class="pstep-text done">Order received at HSR Layout store</span>
+                            <span class="pstep-time">0:08</span>
+                        </div>
+                        <div class="pstep">
+                            <span class="pstep-dot done"></span>
+                            <span class="pstep-text done">Items packed by Suresh</span>
+                            <span class="pstep-time">2:12</span>
+                        </div>
+                        <div class="pstep">
+                            <span class="pstep-dot live"></span>
+                            <span class="pstep-text done">Rider Karan is on the way</span>
+                            <span class="pstep-time">3:18</span>
+                        </div>
+                        <div class="pstep">
+                            <span class="pstep-dot"></span>
+                            <span class="pstep-text">Delivered to your door</span>
+                            <span class="pstep-time">--</span>
+                        </div>
+                    </div>
+                    <div class="pgr">
+                        <span class="pgr-icn">&#127873;</span>
+                        <span class="pgr-tx">If we cross <b>10:00</b>, you get <b>Rs 200 wallet credit</b> automatically.</span>
+                    </div>
+                </div></div></div>
+                <div class="ph-cap">Live Countdown</div>
+            </div>
+
+            <!-- Screen 2: Trust dashboard -->
+            <div>
+                <div class="ph"><div class="ph-fr"><div class="ph-notch"></div><div class="ph-sc">
+                    <div class="pab"><span class="pat">pronto<span>.</span></span><span style="font-size:14px">&#9776;</span></div>
+                    <div class="tds-hd">
+                        <div class="tds-tt">Pronto Trust Dashboard</div>
+                        <div class="tds-st">Live on-time delivery, public, no edits</div>
+                    </div>
+                    <div class="tds-big">
+                        <div class="tds-pct">94.2%</div>
+                        <div class="tds-pct-lbl">On-time today, all of Bengaluru</div>
+                    </div>
+                    <div class="tds-list">
+                        <div class="tl-tt">By neighborhood, last 24h</div>
+                        <div class="tds-row"><span class="tds-area">HSR Layout</span><span class="tds-bar-wrap"><span class="tds-bar"><span class="tds-bar-f" style="width:97%"></span></span><span class="tds-num">97.0%</span></span></div>
+                        <div class="tds-row"><span class="tds-area">Indiranagar</span><span class="tds-bar-wrap"><span class="tds-bar"><span class="tds-bar-f" style="width:95%"></span></span><span class="tds-num">95.4%</span></span></div>
+                        <div class="tds-row"><span class="tds-area">Koramangala</span><span class="tds-bar-wrap"><span class="tds-bar"><span class="tds-bar-f" style="width:93%"></span></span><span class="tds-num">93.1%</span></span></div>
+                        <div class="tds-row"><span class="tds-area">Whitefield</span><span class="tds-bar-wrap"><span class="tds-bar"><span class="tds-bar-f" style="width:88%"></span></span><span class="tds-num">88.6%</span></span></div>
+                        <div class="tds-row"><span class="tds-area">Jayanagar</span><span class="tds-bar-wrap"><span class="tds-bar"><span class="tds-bar-f" style="width:91%"></span></span><span class="tds-num">91.0%</span></span></div>
+                    </div>
+                    <div style="padding:8px 16px 14px;font-size:9.5px;color:var(--g400);line-height:1.5;font-style:italic">Updated every 5 minutes. We don't hide bad days.</div>
+                </div></div></div>
+                <div class="ph-cap">Trust Dashboard</div>
+            </div>
+
+            <!-- Screen 3: Miss + auto-credit -->
+            <div>
+                <div class="ph"><div class="ph-fr"><div class="ph-notch"></div><div class="ph-sc">
+                    <div class="pab"><span class="pat">pronto<span>.</span></span><span></span></div>
+                    <div class="pms-hero">
+                        <div class="pms-icn">&#129488;</div>
+                        <div class="pms-tt">We missed our promise.</div>
+                        <div class="pms-st">Delivered in 11:42. We owe you.</div>
+                    </div>
+                    <div class="pms-credit">
+                        <div class="pc-amt">Rs 200</div>
+                        <div class="pc-lbl">Credited to your Pronto wallet</div>
+                    </div>
+                    <div class="pms-list">
+                        <div class="pms-row"><span>Order placed</span><b>9:18 AM</b></div>
+                        <div class="pms-row"><span>Promised by</span><b>9:28 AM</b></div>
+                        <div class="pms-row"><span>Actually delivered</span><b>9:30 AM</b></div>
+                        <div class="pms-row"><span>What slipped</span><b>Rider routing</b></div>
+                        <div class="pms-row"><span>Credit auto-applied</span><b>9:30 AM</b></div>
+                    </div>
+                    <div style="margin:0 16px 14px;background:var(--g50);border-radius:8px;padding:12px;font-size:11px;color:var(--n);line-height:1.5">
+                        <b style="color:var(--p)">Sorry.</b> Use your Rs 200 on your next Pronto order. No code. No expiry under 30 days.
+                    </div>
+                </div></div></div>
+                <div class="ph-cap">Promise Missed</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- TRUST COMPOUND -->
+<section class="sec" id="trust">
+    <div class="c fi">
+        <div class="tag">Why It's Worth The Refunds</div>
+        <h2>Reliability compounds. Sloppy refunds don't.</h2>
+        <p class="lead">A Rs 200 refund looks like a margin hit. It isn't. It's the cheapest brand-trust ad Pronto can buy. Every customer who gets a credit tells someone. That's organic acquisition at unit economics no paid channel can touch.</p>
+
+        <div class="tc-grid">
+            <div class="tc-bars">
+                <div class="tc-row">
+                    <div class="tc-lbl">90-day retention lift if first 5 orders on-time<span>+47%</span></div>
+                    <div class="tc-track"><div class="tc-fill" style="width:78%">+47%</div></div>
+                </div>
+                <div class="tc-row">
+                    <div class="tc-lbl">NPS lift on cohorts with public trust dashboard<span>+22 pts</span></div>
+                    <div class="tc-track"><div class="tc-fill" style="width:65%">+22</div></div>
+                </div>
+                <div class="tc-row">
+                    <div class="tc-lbl">Referral rate when refund-on-miss is auto-applied<span>+3.1x</span></div>
+                    <div class="tc-track"><div class="tc-fill" style="width:90%">+3.1x</div></div>
+                </div>
+                <div class="tc-row">
+                    <div class="tc-lbl">Avg orders/month for trust-cohort users<span>2.4x</span></div>
+                    <div class="tc-track"><div class="tc-fill" style="width:72%">2.4x</div></div>
+                </div>
+            </div>
+            <div class="tc-text">
+                <h3>The math, honestly framed.</h3>
+                <p>Numbers above are directional, drawn from analogous reliability-driven services (Domino's 30-min guarantee in the 80s, Amazon's late-delivery refund policy, modern subscription churn studies).</p>
+                <p>The exact numbers will vary at Pronto. But the direction is well-established: customers who experience a brand keeping (or honestly breaking) a contract retain better, refer more, and tolerate more.</p>
+                <p class="tc-note">Promise gives Pronto a way to measure all four of these directly within 8 weeks of MVP launch.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- METRICS -->
+<section class="sec" id="metrics" style="background:var(--g50)">
+    <div class="c fi">
+        <div class="tag">Success Metrics</div>
+        <h2>How I'd know Pronto Promise is working.</h2>
+        <p class="lead">Honest signals to track in the first 8 weeks of MVP rollout.</p>
+
+        <div class="m-grid">
+            <div class="m-card">
+                <div class="m-lbl">On-time delivery %</div>
+                <div class="m-val">95%+</div>
+                <div class="m-note">Target after store-leaderboard kicks in. Today's industry baseline is 60-75%.</div>
+            </div>
+            <div class="m-card">
+                <div class="m-lbl">Refund cost / order</div>
+                <div class="m-val">&lt;Rs 8</div>
+                <div class="m-note">If 5% of orders miss with Rs 150 avg credit, blended cost is Rs 7.50/order. Cheap brand insurance.</div>
+            </div>
+            <div class="m-card">
+                <div class="m-lbl">Cart abandonment</div>
+                <div class="m-val">Track</div>
+                <div class="m-note">Compare cohorts who saw the trust dashboard vs not. Hypothesis: meaningful drop at checkout.</div>
+            </div>
+            <div class="m-card">
+                <div class="m-lbl">90-day retention</div>
+                <div class="m-val">North</div>
+                <div class="m-note">If retention rises 20%+ on Promise cohorts, this pays for itself many times over.</div>
+            </div>
+        </div>
+
+        <div class="ns">
+            <div class="ns-icon">&#9201;</div>
+            <div class="ns-tag">North Star</div>
+            <h3>On-time % visible to every customer, before they tap "Order".</h3>
+            <p>If a customer can see Pronto's real on-time rate in their area before placing an order, and that rate is higher than what Blinkit and Zepto would even consider showing, <strong>Pronto wins on the only axis that actually matters in quick commerce: trust through transparency.</strong></p>
+        </div>
+    </div>
+</section>
+
+<!-- ROADMAP - vertical stepper -->
+<section class="sec" id="roadmap">
+    <div class="c fi">
+        <div class="tag">Roadmap</div>
+        <h2>Ship in 4 phases. 16 weeks.</h2>
+        <p class="lead">Each phase ships something customer-visible. No 6-month cliff before users see the change.</p>
+
+        <div class="rm-vert">
+            <div class="rm-step">
+                <div class="rm-num">1</div>
+                <div class="rm-ph">Phase 1 / Weeks 1-4</div>
+                <h4>Countdown MVP + auto-credit</h4>
+                <p>Live countdown ticker, auto-credit logic for misses, basic instrumentation. Roll out in 2 stores in HSR. Goal: prove the credit cost stays under Rs 10/order and customers notice the timer.</p>
+                <div class="rm-tags"><span>Frontend timer</span><span>Wallet integration</span><span>Webhook on miss</span><span>2 store pilot</span></div>
+            </div>
+            <div class="rm-step">
+                <div class="rm-num">2</div>
+                <div class="rm-ph">Phase 2 / Weeks 5-8</div>
+                <h4>Trust dashboard + leaderboard</h4>
+                <p>Public on-time dashboard at pronto.in/trust. Internal store leaderboard with weekly winners. A/B the public dashboard's effect on conversion in 5 stores.</p>
+                <div class="rm-tags"><span>Public web dashboard</span><span>Internal Slack bot</span><span>Conversion A/B</span><span>5 stores</span></div>
+            </div>
+            <div class="rm-step">
+                <div class="rm-num">3</div>
+                <div class="rm-ph">Phase 3 / Weeks 9-12</div>
+                <h4>Cause-of-delay surfacing + Promise Pass</h4>
+                <p>When we miss, show why (picker, rider, customer-side). Launch Promise Pass: a Rs 99/month subscription that locks in 10-min guarantee plus higher refund (Rs 300) on miss. Whitefield + Indiranagar.</p>
+                <div class="rm-tags"><span>Telemetry tagging</span><span>Subscription tier</span><span>Auto-cause-classification</span></div>
+            </div>
+            <div class="rm-step">
+                <div class="rm-num">4</div>
+                <div class="rm-ph">Phase 4 / Weeks 13-16</div>
+                <h4>Operational platform: dynamic ETA + intelligent batching</h4>
+                <p>The behind-the-scenes layer. Dynamic 10/12/15-minute promises by area and time-of-day, intelligent rider batching that respects the live countdown, predictive picker pre-staging. The promise becomes the constraint that drives operations.</p>
+                <div class="rm-tags"><span>ML ETA model</span><span>Batching constraints</span><span>City-wide rollout</span></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- RISKS -->
+<section class="sec" style="background:var(--g50)">
+    <div class="c fi">
+        <div class="tag">Risks</div>
+        <h2>What could go wrong.</h2>
+        <p class="lead">Honest assessment. Each risk paired with a mitigation we'd ship from day one.</p>
+
+        <div class="risk-grid">
+            <div class="risk-card">
+                <span class="rc-tag h">High</span>
+                <h4>Refund cost spirals if on-time rate is worse than we think</h4>
+                <p>If Pronto's actual on-time rate is 70%, every order costs ~Rs 60 in credits. That kills unit economics.</p>
+                <p class="mit"><b>Mitigation:</b> Run 2-week silent measurement of on-time rate before launching credits. Cap refund cost at 3% of GMV per store. If a store exceeds, escalate ops before customer-facing changes.</p>
+            </div>
+            <div class="risk-card">
+                <span class="rc-tag h">High</span>
+                <h4>Stores game the system by stocking out</h4>
+                <p>If miss = refund, a store could mark items unavailable to dodge missed-promise penalties.</p>
+                <p class="mit"><b>Mitigation:</b> Stockouts auto-trigger a customer apology + Rs 50 credit, separate from delivery promise. Store loses on either path. Picker incentives align with promise, not avoidance.</p>
+            </div>
+            <div class="risk-card">
+                <span class="rc-tag m">Medium</span>
+                <h4>Customers claim false misses</h4>
+                <p>"It actually came at 10:30, not 9:30." Hard to disprove if our timestamps are wrong.</p>
+                <p class="mit"><b>Mitigation:</b> Source-of-truth is rider GPS + photo at door. No manual review for under Rs 200 credit (cheaper to refund than to investigate). Pattern-detect abuse at the account level.</p>
+            </div>
+            <div class="risk-card">
+                <span class="rc-tag l">Low</span>
+                <h4>Bigger players copy the dashboard</h4>
+                <p>Blinkit could ship a similar trust dashboard tomorrow.</p>
+                <p class="mit"><b>Mitigation:</b> They won't, because their on-time rate is worse and a public dashboard would hurt them. Pronto goes first because Pronto can. That's the wedge.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<div class="cta">
+    <h2>Make 10 minutes mean<br>10 minutes.</h2>
+    <p>I'd love to bring this kind of product thinking to the Pronto team. Open to a 15-minute call whenever works.</p>
+    <a href="mailto:gauravmankele.iitb@gmail.com" class="cta-btn">Get in touch</a>
+</div>
+
+<footer>Built by Gaurav &middot; gauravmankele.iitb@gmail.com &middot; +91 7007816616 &middot; April 2026</footer>
+
+<script>
+const o=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('v')})},{threshold:.08});
+document.querySelectorAll('.fi').forEach(el=>o.observe(el));
+</script>
+</body>
+</html>
